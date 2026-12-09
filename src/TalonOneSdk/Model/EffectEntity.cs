@@ -113,7 +113,7 @@ namespace TalonOneSdk.Model
         /// <value>See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).</value>
         /* <example>rejectCoupon</example> */
         [JsonPropertyName("effectType")]
-        public string EffectType { get; set; }
+        public string EffectType { get; protected set; }
 
         /// <summary>
         /// Used to track the state of ExperimentId

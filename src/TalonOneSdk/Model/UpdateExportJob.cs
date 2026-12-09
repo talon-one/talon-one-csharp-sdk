@@ -38,8 +38,9 @@ namespace TalonOneSdk.Model
         /// <param name="timezone">A string containing an IANA timezone descriptor. (default to &quot;UTC&quot;)</param>
         /// <param name="enabled">Whether the export job is enabled. (default to false)</param>
         /// <param name="allowConcurrentRuns">Whether to allow concurrent runs of the job. (default to false)</param>
+        /// <param name="overrideFilename">Filename that replaces the generated export filename, without extension.</param>
         [JsonConstructor]
-        public UpdateExportJob(ExportJobType type, Dictionary<string, Object> args, List<ExportJobDestination> destination, string cronSchedule, Option<string> timezone = default, Option<bool?> enabled = default, Option<bool?> allowConcurrentRuns = default)
+        public UpdateExportJob(ExportJobType type, Dictionary<string, Object> args, List<ExportJobDestination> destination, string cronSchedule, Option<string> timezone = default, Option<bool?> enabled = default, Option<bool?> allowConcurrentRuns = default, Option<string> overrideFilename = default)
         {
             Type = type;
             Args = args;
@@ -48,6 +49,7 @@ namespace TalonOneSdk.Model
             TimezoneOption = timezone;
             EnabledOption = enabled;
             AllowConcurrentRunsOption = allowConcurrentRuns;
+            OverrideFilenameOption = overrideFilename;
             OnCreated();
         }
 
@@ -128,6 +130,21 @@ namespace TalonOneSdk.Model
         public bool? AllowConcurrentRuns { get { return this.AllowConcurrentRunsOption.Value; } set { this.AllowConcurrentRunsOption = new Option<bool?>(value); } }
 
         /// <summary>
+        /// Used to track the state of OverrideFilename
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> OverrideFilenameOption { get; private set; }
+
+        /// <summary>
+        /// Filename that replaces the generated export filename, without extension.
+        /// </summary>
+        /// <value>Filename that replaces the generated export filename, without extension.</value>
+        /* <example>acme-exports</example> */
+        [JsonPropertyName("overrideFilename")]
+        public string OverrideFilename { get { return this.OverrideFilenameOption.Value; } set { this.OverrideFilenameOption = new Option<string>(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -148,6 +165,7 @@ namespace TalonOneSdk.Model
             sb.Append("  Timezone: ").Append(Timezone).Append("\n");
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
             sb.Append("  AllowConcurrentRuns: ").Append(AllowConcurrentRuns).Append("\n");
+            sb.Append("  OverrideFilename: ").Append(OverrideFilename).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -182,6 +200,22 @@ namespace TalonOneSdk.Model
             if (this.Timezone != null && this.Timezone.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Timezone, length must be greater than 1.", new [] { "Timezone" });
+            }
+
+            // OverrideFilename (string) maxLength
+            if (this.OverrideFilename != null && this.OverrideFilename.Length > 255)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OverrideFilename, length must be less than 255.", new [] { "OverrideFilename" });
+            }
+
+            if (this.OverrideFilenameOption.Value != null) {
+                // OverrideFilename (string) pattern
+                Regex regexOverrideFilename = new Regex(@"^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$", RegexOptions.CultureInvariant);
+
+                if (this.OverrideFilenameOption.Value != null &&!regexOverrideFilename.Match(this.OverrideFilenameOption.Value).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OverrideFilename, must match a pattern of " + regexOverrideFilename, new [] { "OverrideFilename" });
+                }
             }
 
             yield break;
@@ -227,6 +261,7 @@ namespace TalonOneSdk.Model
             Option<string> timezone = default;
             Option<bool?> enabled = default;
             Option<bool?> allowConcurrentRuns = default;
+            Option<string> overrideFilename = default;
 
             while (utf8JsonReader.Read())
             {
@@ -264,6 +299,9 @@ namespace TalonOneSdk.Model
                         case "allowConcurrentRuns":
                             allowConcurrentRuns = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "overrideFilename":
+                            overrideFilename = new Option<string>(utf8JsonReader.GetString());
+                            break;
                         default:
                             break;
                     }
@@ -294,7 +332,7 @@ namespace TalonOneSdk.Model
             if (cronSchedule.IsSet && cronSchedule.Value == null)
                 throw new JsonException("Property is not nullable for class UpdateExportJob: cronSchedule.");
 
-            return new UpdateExportJob(type.Value.Value, args.Value, destination.Value, cronSchedule.Value, timezone, enabled, allowConcurrentRuns);
+            return new UpdateExportJob(type.Value.Value, args.Value, destination.Value, cronSchedule.Value, timezone, enabled, allowConcurrentRuns, overrideFilename);
         }
 
         /// <summary>
@@ -345,6 +383,9 @@ namespace TalonOneSdk.Model
 
             if (updateExportJob.AllowConcurrentRunsOption.IsSet)
                 writer.WriteBoolean("allowConcurrentRuns", updateExportJob.AllowConcurrentRunsOption.Value.Value);
+
+            if (updateExportJob.OverrideFilenameOption.IsSet)
+                writer.WriteString("overrideFilename", updateExportJob.OverrideFilename);
         }
     }
 }

@@ -637,10 +637,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("ReservationLimit", integrationHubEventPayloadCouponBasedNotifications.ReservationLimitOption.Value.Value);
 
             if (integrationHubEventPayloadCouponBasedNotifications.StartDateOption.IsSet)
-            writer.WriteString("StartDate", integrationHubEventPayloadCouponBasedNotifications.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("StartDate", integrationHubEventPayloadCouponBasedNotifications.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (integrationHubEventPayloadCouponBasedNotifications.ExpiryDateOption.IsSet)
-            writer.WriteString("ExpiryDate", integrationHubEventPayloadCouponBasedNotifications.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("ExpiryDate", integrationHubEventPayloadCouponBasedNotifications.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (integrationHubEventPayloadCouponBasedNotifications.DiscountCounterOption.IsSet)
                 writer.WriteNumber("DiscountCounter", integrationHubEventPayloadCouponBasedNotifications.DiscountCounterOption.Value.Value);

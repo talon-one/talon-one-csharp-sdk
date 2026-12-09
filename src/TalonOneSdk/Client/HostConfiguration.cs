@@ -136,6 +136,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new AwardItemBlockJsonConverter());
             _jsonOptions.Converters.Add(new AwardLoyaltyPointsAllItemsTargetJsonConverter());
             _jsonOptions.Converters.Add(new AwardLoyaltyPointsBlockJsonConverter());
+            _jsonOptions.Converters.Add(new AwardLoyaltyPointsBlock1ProgramJsonConverter());
             _jsonOptions.Converters.Add(new AwardLoyaltyPointsBlock1ValueJsonConverter());
             _jsonOptions.Converters.Add(new AwardLoyaltyPointsBundleTargetJsonConverter());
             _jsonOptions.Converters.Add(new AwardLoyaltyPointsCartTargetJsonConverter());
@@ -240,14 +241,12 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new CheckAchievementBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckAttributeBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckAttributeBlockBaseJsonConverter());
-            _jsonOptions.Converters.Add(new CheckAttributeBlockBase1EndJsonConverter());
-            _jsonOptions.Converters.Add(new CheckAttributeBlockBase1StartJsonConverter());
             _jsonOptions.Converters.Add(new CheckAudienceBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckBudgetBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckCouponBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckEventBlockJsonConverter());
-            _jsonOptions.Converters.Add(new CheckEventBlockBaseJsonConverter());
             _jsonOptions.Converters.Add(new CheckLoyaltyBalanceBlockJsonConverter());
+            _jsonOptions.Converters.Add(new CheckLoyaltyBalanceBlock1ProgramJsonConverter());
             _jsonOptions.Converters.Add(new CheckLoyaltyCardBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckReferralBlockJsonConverter());
             _jsonOptions.Converters.Add(new CheckTierBlockJsonConverter());
@@ -256,7 +255,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new CollectionItemJsonConverter());
             _jsonOptions.Converters.Add(new CollectionWithoutPayloadJsonConverter());
             _jsonOptions.Converters.Add(new ConfirmRisksRequestJsonConverter());
-            _jsonOptions.Converters.Add(new ConnectedToSessionCheckEventBlockJsonConverter());
             _jsonOptions.Converters.Add(new CouponJsonConverter());
             _jsonOptions.Converters.Add(new CouponCodeExpiringNotificationJsonConverter());
             _jsonOptions.Converters.Add(new CouponCodeExpiringNotificationDataJsonConverter());
@@ -587,8 +585,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ListCatalogItems200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListCheckAttributeBlockJsonConverter());
             _jsonOptions.Converters.Add(new ListExperiments200ResponseJsonConverter());
-            _jsonOptions.Converters.Add(new ListExportJobLogsJsonConverter());
-            _jsonOptions.Converters.Add(new ListExportJobsJsonConverter());
             _jsonOptions.Converters.Add(new ListGiveawaysPool200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListStores200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListWithCountCheckAttributeBlockJsonConverter());
@@ -633,7 +629,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new LoyaltyPointsPendingToActiveNotificationPolicyJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyProgramJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyProgramBalanceJsonConverter());
-            _jsonOptions.Converters.Add(new LoyaltyProgramBlockReferenceJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyProgramEntityJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyProgramLedgersJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyProgramTransactionJsonConverter());
@@ -654,7 +649,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ManagementKeyJsonConverter());
             _jsonOptions.Converters.Add(new ManagerConfigJsonConverter());
             _jsonOptions.Converters.Add(new MapSelectorStepJsonConverter());
-            _jsonOptions.Converters.Add(new MaskedTimeJsonConverter());
             _jsonOptions.Converters.Add(new MessageLogEntriesJsonConverter());
             _jsonOptions.Converters.Add(new MessageLogEntryJsonConverter());
             _jsonOptions.Converters.Add(new MessageLogRequestJsonConverter());
@@ -751,7 +745,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new NotificationJsonConverter());
             _jsonOptions.Converters.Add(new NotificationActivationJsonConverter());
             _jsonOptions.Converters.Add(new NotificationListItemJsonConverter());
-            _jsonOptions.Converters.Add(new OfTypeCheckEventBlockJsonConverter());
             _jsonOptions.Converters.Add(new OktaEventJsonConverter());
             _jsonOptions.Converters.Add(new OktaEventPayloadJsonConverter());
             _jsonOptions.Converters.Add(new OktaEventPayloadDataJsonConverter());
@@ -808,6 +801,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ProjectedTierJsonConverter());
             _jsonOptions.Converters.Add(new PromoteExperimentJsonConverter());
             _jsonOptions.Converters.Add(new RedeemLoyaltyPointsBlockJsonConverter());
+            _jsonOptions.Converters.Add(new RedeemLoyaltyPointsBlock1ProgramJsonConverter());
             _jsonOptions.Converters.Add(new RedeemLoyaltyPointsBlock1ValueJsonConverter());
             _jsonOptions.Converters.Add(new RedeemReferralEffectPropsJsonConverter());
             _jsonOptions.Converters.Add(new RedeemableCouponJsonConverter());
@@ -1009,8 +1003,10 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new UpdateLoyaltyCardJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyCardRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyPointsExpiryBlockJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateLoyaltyPointsExpiryBlock1ProgramJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyProgramJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyProgramMembershipBlockJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateLoyaltyProgramMembershipBlock1ProgramJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyProgramTierJsonConverter());
             _jsonOptions.Converters.Add(new UpdatePicklistJsonConverter());
             _jsonOptions.Converters.Add(new UpdatePriceTypeJsonConverter());
@@ -1042,8 +1038,6 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new WebhookWithOutgoingIntegrationDetailsJsonConverter());
             _jsonOptions.Converters.Add(new WillAwardGiveawayEffectPropsJsonConverter());
             _jsonOptions.Converters.Add(new WithinCheckAttributeBlockJsonConverter());
-            _jsonOptions.Converters.Add(new WithinCheckAttributeBlock1EndJsonConverter());
-            _jsonOptions.Converters.Add(new WithinCheckAttributeBlock1StartJsonConverter());
             JsonSerializerOptionsProvider jsonSerializerOptionsProvider = new JsonSerializerOptionsProvider(_jsonOptions);
             _services.AddSingleton(jsonSerializerOptionsProvider);
             _services.AddSingleton<IApiFactory, ApiFactory>();

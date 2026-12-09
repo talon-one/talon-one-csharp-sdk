@@ -220,7 +220,7 @@ namespace TalonOneSdk.Model
         public void WriteProperties(Utf8JsonWriter writer, MessageLogResponse messageLogResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             if (messageLogResponse.CreatedAtOption.IsSet)
-            writer.WriteString("createdAt", messageLogResponse.CreatedAtOption.Value.Value.ToString(CreatedAtFormat));
+                writer.WriteString("createdAt", messageLogResponse.CreatedAtOption.Value.Value.ToString(CreatedAtFormat));
 
             if (messageLogResponse.ResponseOption.IsSet)
             {

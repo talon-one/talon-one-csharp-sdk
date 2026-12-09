@@ -412,10 +412,10 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("poolId", giveaway.PoolId);
 
             if (giveaway.StartDateOption.IsSet)
-            writer.WriteString("startDate", giveaway.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", giveaway.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (giveaway.EndDateOption.IsSet)
-            writer.WriteString("endDate", giveaway.EndDateOption.Value.Value.ToString(EndDateFormat));
+                writer.WriteString("endDate", giveaway.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (giveaway.AttributesOption.IsSet)
             {

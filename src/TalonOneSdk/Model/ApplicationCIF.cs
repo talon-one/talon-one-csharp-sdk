@@ -375,7 +375,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("createdBy", applicationCIF.CreatedByOption.Value.Value);
 
             if (applicationCIF.ModifiedOption.IsSet)
-            writer.WriteString("modified", applicationCIF.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", applicationCIF.ModifiedOption.Value.Value.ToString(ModifiedFormat));
         }
     }
 }

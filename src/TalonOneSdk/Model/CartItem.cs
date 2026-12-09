@@ -685,10 +685,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("adjustmentReferenceId", cartItem.AdjustmentReferenceIdOption.Value.Value);
 
             if (cartItem.AdjustmentEffectiveFromOption.IsSet)
-            writer.WriteString("adjustmentEffectiveFrom", cartItem.AdjustmentEffectiveFromOption.Value.Value.ToString(AdjustmentEffectiveFromFormat));
+                writer.WriteString("adjustmentEffectiveFrom", cartItem.AdjustmentEffectiveFromOption.Value.Value.ToString(AdjustmentEffectiveFromFormat));
 
             if (cartItem.AdjustmentEffectiveUntilOption.IsSet)
-            writer.WriteString("adjustmentEffectiveUntil", cartItem.AdjustmentEffectiveUntilOption.Value.Value.ToString(AdjustmentEffectiveUntilFormat));
+                writer.WriteString("adjustmentEffectiveUntil", cartItem.AdjustmentEffectiveUntilOption.Value.Value.ToString(AdjustmentEffectiveUntilFormat));
 
             if (cartItem.PricesOption.IsSet)
             {

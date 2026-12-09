@@ -691,10 +691,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", integrationCampaign.Description);
 
             if (integrationCampaign.StartTimeOption.IsSet)
-            writer.WriteString("startTime", integrationCampaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", integrationCampaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (integrationCampaign.EndTimeOption.IsSet)
-            writer.WriteString("endTime", integrationCampaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", integrationCampaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (integrationCampaign.AttributesOption.IsSet)
             {

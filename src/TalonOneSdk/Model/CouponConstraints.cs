@@ -314,10 +314,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", couponConstraints.ReservationLimitOption.Value.Value);
 
             if (couponConstraints.StartDateOption.IsSet)
-            writer.WriteString("startDate", couponConstraints.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", couponConstraints.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (couponConstraints.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", couponConstraints.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", couponConstraints.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

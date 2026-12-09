@@ -903,13 +903,13 @@ namespace TalonOneSdk.Model
             var achievementActivationPolicyRawValue = AchievementProgressWithDefinition.AchievementActivationPolicyEnumToJsonValue(achievementProgressWithDefinition.AchievementActivationPolicy);
             writer.WriteString("achievementActivationPolicy", achievementActivationPolicyRawValue);
             if (achievementProgressWithDefinition.StartDateOption.IsSet)
-            writer.WriteString("startDate", achievementProgressWithDefinition.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", achievementProgressWithDefinition.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (achievementProgressWithDefinition.CompletionDateOption.IsSet)
-            writer.WriteString("completionDate", achievementProgressWithDefinition.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
+                writer.WriteString("completionDate", achievementProgressWithDefinition.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
 
             if (achievementProgressWithDefinition.EndDateOption.IsSet)
-            writer.WriteString("endDate", achievementProgressWithDefinition.EndDateOption.Value.Value.ToString(EndDateFormat));
+                writer.WriteString("endDate", achievementProgressWithDefinition.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (achievementProgressWithDefinition.CampaignIdOption.IsSet)
                 writer.WriteNumber("campaignId", achievementProgressWithDefinition.CampaignIdOption.Value.Value);
@@ -921,10 +921,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("achievementPeriod", achievementProgressWithDefinition.AchievementPeriod);
 
             if (achievementProgressWithDefinition.AchievementFixedStartDateOption.IsSet)
-            writer.WriteString("achievementFixedStartDate", achievementProgressWithDefinition.AchievementFixedStartDateOption.Value.Value.ToString(AchievementFixedStartDateFormat));
+                writer.WriteString("achievementFixedStartDate", achievementProgressWithDefinition.AchievementFixedStartDateOption.Value.Value.ToString(AchievementFixedStartDateFormat));
 
             if (achievementProgressWithDefinition.AchievementEndDateOption.IsSet)
-            writer.WriteString("achievementEndDate", achievementProgressWithDefinition.AchievementEndDateOption.Value.Value.ToString(AchievementEndDateFormat));
+                writer.WriteString("achievementEndDate", achievementProgressWithDefinition.AchievementEndDateOption.Value.Value.ToString(AchievementEndDateFormat));
 
             if (achievementProgressWithDefinition.AchievementAllowRollbackAfterCompletionOption.IsSet)
                 writer.WriteBoolean("achievementAllowRollbackAfterCompletion", achievementProgressWithDefinition.AchievementAllowRollbackAfterCompletionOption.Value.Value);

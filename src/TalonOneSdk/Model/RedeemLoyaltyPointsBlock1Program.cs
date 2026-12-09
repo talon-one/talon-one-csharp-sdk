@@ -24,60 +24,64 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// ListExportJobLogs
+    /// The loyalty program whose balance points are deducted from.
     /// </summary>
-    public partial class ListExportJobLogs : IValidatableObject
+    public partial class RedeemLoyaltyPointsBlock1Program : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ListExportJobLogs" /> class.
+        /// Initializes a new instance of the <see cref="RedeemLoyaltyPointsBlock1Program" /> class.
         /// </summary>
-        /// <param name="data">data</param>
-        /// <param name="totalResultSize">The total number of items.</param>
-        /// <param name="hasMore">hasMore</param>
+        /// <param name="id">The ID of the loyalty program.</param>
+        /// <param name="name">The internal name of the loyalty program.</param>
+        /// <param name="title">The display name of the loyalty program.</param>
         [JsonConstructor]
-        public ListExportJobLogs(List<ExportJobLog> data, Option<long?> totalResultSize = default, Option<bool?> hasMore = default)
+        public RedeemLoyaltyPointsBlock1Program(long id, Option<string> name = default, Option<string> title = default)
         {
-            Data = data;
-            TotalResultSizeOption = totalResultSize;
-            HasMoreOption = hasMore;
+            Id = id;
+            NameOption = name;
+            TitleOption = title;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets Data
+        /// The ID of the loyalty program.
         /// </summary>
-        [JsonPropertyName("data")]
-        public List<ExportJobLog> Data { get; set; }
+        /// <value>The ID of the loyalty program.</value>
+        /* <example>10</example> */
+        [JsonPropertyName("id")]
+        public long Id { get; set; }
 
         /// <summary>
-        /// Used to track the state of TotalResultSize
+        /// Used to track the state of Name
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<long?> TotalResultSizeOption { get; private set; }
+        public Option<string> NameOption { get; }
 
         /// <summary>
-        /// The total number of items.
+        /// The internal name of the loyalty program.
         /// </summary>
-        /// <value>The total number of items.</value>
-        /* <example>1</example> */
-        [JsonPropertyName("totalResultSize")]
-        public long? TotalResultSize { get { return this.TotalResultSizeOption.Value; } set { this.TotalResultSizeOption = new Option<long?>(value); } }
+        /// <value>The internal name of the loyalty program.</value>
+        /* <example>MainProgram</example> */
+        [JsonPropertyName("name")]
+        public string Name { get { return this.NameOption.Value; } }
 
         /// <summary>
-        /// Used to track the state of HasMore
+        /// Used to track the state of Title
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<bool?> HasMoreOption { get; private set; }
+        public Option<string> TitleOption { get; }
 
         /// <summary>
-        /// Gets or Sets HasMore
+        /// The display name of the loyalty program.
         /// </summary>
-        [JsonPropertyName("hasMore")]
-        public bool? HasMore { get { return this.HasMoreOption.Value; } set { this.HasMoreOption = new Option<bool?>(value); } }
+        /// <value>The display name of the loyalty program.</value>
+        /* <example>Main Loyalty Program</example> */
+        [JsonPropertyName("title")]
+        public string Title { get { return this.TitleOption.Value; } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -92,10 +96,10 @@ namespace TalonOneSdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ListExportJobLogs {\n");
-            sb.Append("  Data: ").Append(Data).Append("\n");
-            sb.Append("  TotalResultSize: ").Append(TotalResultSize).Append("\n");
-            sb.Append("  HasMore: ").Append(HasMore).Append("\n");
+            sb.Append("class RedeemLoyaltyPointsBlock1Program {\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Title: ").Append(Title).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -113,29 +117,29 @@ namespace TalonOneSdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="ListExportJobLogs" />
+    /// A Json converter for type <see cref="RedeemLoyaltyPointsBlock1Program" />
     /// </summary>
-    public partial class ListExportJobLogsJsonConverter : JsonConverter<ListExportJobLogs>
+    public partial class RedeemLoyaltyPointsBlock1ProgramJsonConverter : JsonConverter<RedeemLoyaltyPointsBlock1Program>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ListExportJobLogsJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="RedeemLoyaltyPointsBlock1ProgramJsonConverter" /> class.
         /// </summary>
-        public ListExportJobLogsJsonConverter()
+        public RedeemLoyaltyPointsBlock1ProgramJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="ListExportJobLogs" />
+        /// Deserializes json to <see cref="RedeemLoyaltyPointsBlock1Program" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override ListExportJobLogs Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override RedeemLoyaltyPointsBlock1Program Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -144,9 +148,9 @@ namespace TalonOneSdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<List<ExportJobLog>> data = default;
-            Option<long?> totalResultSize = default;
-            Option<bool?> hasMore = default;
+            Option<long?> id = default;
+            Option<string> name = default;
+            Option<string> title = default;
 
             while (utf8JsonReader.Read())
             {
@@ -163,14 +167,14 @@ namespace TalonOneSdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "data":
-                            data = new Option<List<ExportJobLog>>(JsonSerializer.Deserialize<List<ExportJobLog>>(ref utf8JsonReader, jsonSerializerOptions));
+                        case "id":
+                            id = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
-                        case "totalResultSize":
-                            totalResultSize = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
+                        case "name":
+                            name = new Option<string>(utf8JsonReader.GetString());
                             break;
-                        case "hasMore":
-                            hasMore = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                        case "title":
+                            title = new Option<string>(utf8JsonReader.GetString());
                             break;
                         default:
                             break;
@@ -178,47 +182,44 @@ namespace TalonOneSdk.Model
                 }
             }
 
-            if (!data.IsSet)
-                throw new JsonException("Property is required for class ListExportJobLogs: data.");
+            if (!id.IsSet)
+                throw new JsonException("Property is required for class RedeemLoyaltyPointsBlock1Program: id.");
 
-            if (data.IsSet && data.Value == null)
-                throw new JsonException("Property is not nullable for class ListExportJobLogs: data.");
+            if (id.IsSet && id.Value == null)
+                throw new JsonException("Property is not nullable for class RedeemLoyaltyPointsBlock1Program: id.");
 
-            return new ListExportJobLogs(data.Value, totalResultSize, hasMore);
+            return new RedeemLoyaltyPointsBlock1Program(id.Value.Value, name, title);
         }
 
         /// <summary>
-        /// Serializes a <see cref="ListExportJobLogs" />
+        /// Serializes a <see cref="RedeemLoyaltyPointsBlock1Program" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="listExportJobLogs"></param>
+        /// <param name="redeemLoyaltyPointsBlock1Program"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, ListExportJobLogs listExportJobLogs, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, RedeemLoyaltyPointsBlock1Program redeemLoyaltyPointsBlock1Program, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, listExportJobLogs, jsonSerializerOptions);
+            WriteProperties(writer, redeemLoyaltyPointsBlock1Program, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="ListExportJobLogs" />
+        /// Serializes the properties of <see cref="RedeemLoyaltyPointsBlock1Program" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="listExportJobLogs"></param>
+        /// <param name="redeemLoyaltyPointsBlock1Program"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, ListExportJobLogs listExportJobLogs, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, RedeemLoyaltyPointsBlock1Program redeemLoyaltyPointsBlock1Program, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (listExportJobLogs.Data == null)
-                throw new JsonException("Cannot write null property ListExportJobLogs.Data to non-nullable JSON property 'data'.");
+            writer.WriteNumber("id", redeemLoyaltyPointsBlock1Program.Id);
 
-            writer.WritePropertyName("data");
-            JsonSerializer.Serialize(writer, listExportJobLogs.Data, jsonSerializerOptions);
-            if (listExportJobLogs.TotalResultSizeOption.IsSet)
-                writer.WriteNumber("totalResultSize", listExportJobLogs.TotalResultSizeOption.Value.Value);
+            if (redeemLoyaltyPointsBlock1Program.NameOption.IsSet)
+                writer.WriteString("name", redeemLoyaltyPointsBlock1Program.Name);
 
-            if (listExportJobLogs.HasMoreOption.IsSet)
-                writer.WriteBoolean("hasMore", listExportJobLogs.HasMoreOption.Value.Value);
+            if (redeemLoyaltyPointsBlock1Program.TitleOption.IsSet)
+                writer.WriteString("title", redeemLoyaltyPointsBlock1Program.Title);
         }
     }
 }

@@ -378,13 +378,13 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("progress", achievementProgress.Progress);
 
             if (achievementProgress.StartDateOption.IsSet)
-            writer.WriteString("startDate", achievementProgress.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", achievementProgress.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (achievementProgress.CompletionDateOption.IsSet)
-            writer.WriteString("completionDate", achievementProgress.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
+                writer.WriteString("completionDate", achievementProgress.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
 
             if (achievementProgress.EndDateOption.IsSet)
-            writer.WriteString("endDate", achievementProgress.EndDateOption.Value.Value.ToString(EndDateFormat));
+                writer.WriteString("endDate", achievementProgress.EndDateOption.Value.Value.ToString(EndDateFormat));
         }
     }
 }

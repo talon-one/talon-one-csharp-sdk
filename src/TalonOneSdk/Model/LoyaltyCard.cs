@@ -643,7 +643,7 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, loyaltyCard.Subledgers, jsonSerializerOptions);
             }
             if (loyaltyCard.ModifiedOption.IsSet)
-            writer.WriteString("modified", loyaltyCard.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", loyaltyCard.ModifiedOption.Value.Value.ToString(ModifiedFormat));
 
             if (loyaltyCard.OldCardIdentifierOption.IsSet)
                 writer.WriteString("oldCardIdentifier", loyaltyCard.OldCardIdentifier);

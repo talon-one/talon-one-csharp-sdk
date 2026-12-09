@@ -482,10 +482,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("NextTier", integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.NextTier);
 
             if (integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TierExpirationDateOption.IsSet)
-            writer.WriteString("TierExpirationDate", integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TierExpirationDateOption.Value.Value.ToString(TierExpirationDateFormat));
+                writer.WriteString("TierExpirationDate", integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TierExpirationDateOption.Value.Value.ToString(TierExpirationDateFormat));
 
             if (integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TimestampOfTierChangeOption.IsSet)
-            writer.WriteString("TimestampOfTierChange", integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TimestampOfTierChangeOption.Value.Value.ToString(TimestampOfTierChangeFormat));
+                writer.WriteString("TimestampOfTierChange", integrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.TimestampOfTierChangeOption.Value.Value.ToString(TimestampOfTierChangeFormat));
         }
     }
 }

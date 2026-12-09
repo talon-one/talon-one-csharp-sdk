@@ -631,7 +631,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", blueprint.Description);
 
             if (blueprint.ModifiedOption.IsSet)
-            writer.WriteString("modified", blueprint.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", blueprint.ModifiedOption.Value.Value.ToString(ModifiedFormat));
 
             if (blueprint.ModifiedByOption.IsSet)
                 writer.WriteNumber("modifiedBy", blueprint.ModifiedByOption.Value.Value);

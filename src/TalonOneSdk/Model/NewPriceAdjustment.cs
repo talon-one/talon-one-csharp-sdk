@@ -338,13 +338,13 @@ namespace TalonOneSdk.Model
                     writer.WriteNull("price");
 
             if (newPriceAdjustment.CalculatedAtOption.IsSet)
-            writer.WriteString("calculatedAt", newPriceAdjustment.CalculatedAtOption.Value.Value.ToString(CalculatedAtFormat));
+                writer.WriteString("calculatedAt", newPriceAdjustment.CalculatedAtOption.Value.Value.ToString(CalculatedAtFormat));
 
             if (newPriceAdjustment.EffectiveFromOption.IsSet)
-            writer.WriteString("effectiveFrom", newPriceAdjustment.EffectiveFromOption.Value.Value.ToString(EffectiveFromFormat));
+                writer.WriteString("effectiveFrom", newPriceAdjustment.EffectiveFromOption.Value.Value.ToString(EffectiveFromFormat));
 
             if (newPriceAdjustment.EffectiveUntilOption.IsSet)
-            writer.WriteString("effectiveUntil", newPriceAdjustment.EffectiveUntilOption.Value.Value.ToString(EffectiveUntilFormat));
+                writer.WriteString("effectiveUntil", newPriceAdjustment.EffectiveUntilOption.Value.Value.ToString(EffectiveUntilFormat));
 
             if (newPriceAdjustment.ContextIdOption.IsSet)
                 writer.WriteString("contextId", newPriceAdjustment.ContextId);

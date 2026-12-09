@@ -199,7 +199,7 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("loyaltyProgramId", loyaltyMembership.LoyaltyProgramId);
 
             if (loyaltyMembership.JoinedOption.IsSet)
-            writer.WriteString("joined", loyaltyMembership.JoinedOption.Value.Value.ToString(JoinedFormat));
+                writer.WriteString("joined", loyaltyMembership.JoinedOption.Value.Value.ToString(JoinedFormat));
         }
     }
 }

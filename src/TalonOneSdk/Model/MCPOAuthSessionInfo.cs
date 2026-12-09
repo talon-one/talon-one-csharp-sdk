@@ -227,7 +227,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("client");
             JsonSerializer.Serialize(writer, mCPOAuthSessionInfo.VarClient, jsonSerializerOptions);
             if (mCPOAuthSessionInfo.ExpiresAtOption.IsSet)
-            writer.WriteString("expires_at", mCPOAuthSessionInfo.ExpiresAtOption.Value.Value.ToString(ExpiresAtFormat));
+                writer.WriteString("expires_at", mCPOAuthSessionInfo.ExpiresAtOption.Value.Value.ToString(ExpiresAtFormat));
         }
     }
 }

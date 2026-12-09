@@ -750,7 +750,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("requestValue", supportRequest.RequestValueOption.Value.Value);
 
             if (supportRequest.ProcessedAtOption.IsSet)
-            writer.WriteString("processedAt", supportRequest.ProcessedAtOption.Value.Value.ToString(ProcessedAtFormat));
+                writer.WriteString("processedAt", supportRequest.ProcessedAtOption.Value.Value.ToString(ProcessedAtFormat));
 
             if (supportRequest.ProcessingNoteOption.IsSet)
                 writer.WriteString("processingNote", supportRequest.ProcessingNote);

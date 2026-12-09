@@ -460,7 +460,7 @@ namespace TalonOneSdk.Model
                 writer.WriteBoolean("sandbox", customerReservation.SandboxOption.Value.Value);
 
             if (customerReservation.ReservedAtOption.IsSet)
-            writer.WriteString("reservedAt", customerReservation.ReservedAtOption.Value.Value.ToString(ReservedAtFormat));
+                writer.WriteString("reservedAt", customerReservation.ReservedAtOption.Value.Value.ToString(ReservedAtFormat));
         }
     }
 }

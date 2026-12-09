@@ -673,13 +673,13 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, user.ApplicationNotificationSubscriptions, jsonSerializerOptions);
             }
             if (user.LastSignedInOption.IsSet)
-            writer.WriteString("lastSignedIn", user.LastSignedInOption.Value.Value.ToString(LastSignedInFormat));
+                writer.WriteString("lastSignedIn", user.LastSignedInOption.Value.Value.ToString(LastSignedInFormat));
 
             if (user.LastAccessedOption.IsSet)
-            writer.WriteString("lastAccessed", user.LastAccessedOption.Value.Value.ToString(LastAccessedFormat));
+                writer.WriteString("lastAccessed", user.LastAccessedOption.Value.Value.ToString(LastAccessedFormat));
 
             if (user.LatestFeedTimestampOption.IsSet)
-            writer.WriteString("latestFeedTimestamp", user.LatestFeedTimestampOption.Value.Value.ToString(LatestFeedTimestampFormat));
+                writer.WriteString("latestFeedTimestamp", user.LatestFeedTimestampOption.Value.Value.ToString(LatestFeedTimestampFormat));
 
             if (user.AdditionalAttributesOption.IsSet)
             {

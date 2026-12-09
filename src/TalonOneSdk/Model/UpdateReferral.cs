@@ -289,10 +289,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("friendProfileIntegrationId", updateReferral.FriendProfileIntegrationId);
 
             if (updateReferral.StartDateOption.IsSet)
-            writer.WriteString("startDate", updateReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", updateReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (updateReferral.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", updateReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", updateReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (updateReferral.UsageLimitOption.IsSet)
                 writer.WriteNumber("usageLimit", updateReferral.UsageLimitOption.Value.Value);

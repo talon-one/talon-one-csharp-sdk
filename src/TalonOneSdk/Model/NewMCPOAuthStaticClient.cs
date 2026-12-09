@@ -228,7 +228,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("redirect_uris");
             JsonSerializer.Serialize(writer, newMCPOAuthStaticClient.RedirectUris, jsonSerializerOptions);
             if (newMCPOAuthStaticClient.ExpiryDateOption.IsSet)
-            writer.WriteString("expiry_date", newMCPOAuthStaticClient.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiry_date", newMCPOAuthStaticClient.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

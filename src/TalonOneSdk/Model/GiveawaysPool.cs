@@ -393,7 +393,7 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, giveawaysPool.SubscribedApplicationsIds, jsonSerializerOptions);
             }
             if (giveawaysPool.ModifiedOption.IsSet)
-            writer.WriteString("modified", giveawaysPool.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", giveawaysPool.ModifiedOption.Value.Value.ToString(ModifiedFormat));
 
             if (giveawaysPool.ModifiedByOption.IsSet)
                 writer.WriteNumber("modifiedBy", giveawaysPool.ModifiedByOption.Value.Value);

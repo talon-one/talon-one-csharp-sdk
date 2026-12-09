@@ -412,13 +412,13 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("Attributes");
             JsonSerializer.Serialize(writer, couponCodeExpiringNotificationData.Attributes, jsonSerializerOptions);
             if (couponCodeExpiringNotificationData.CreatedDateOption.IsSet)
-            writer.WriteString("CreatedDate", couponCodeExpiringNotificationData.CreatedDateOption.Value.Value.ToString(CreatedDateFormat));
+                writer.WriteString("CreatedDate", couponCodeExpiringNotificationData.CreatedDateOption.Value.Value.ToString(CreatedDateFormat));
 
             if (couponCodeExpiringNotificationData.ValidFromOption.IsSet)
-            writer.WriteString("ValidFrom", couponCodeExpiringNotificationData.ValidFromOption.Value.Value.ToString(ValidFromFormat));
+                writer.WriteString("ValidFrom", couponCodeExpiringNotificationData.ValidFromOption.Value.Value.ToString(ValidFromFormat));
 
             if (couponCodeExpiringNotificationData.ValidUntilOption.IsSet)
-            writer.WriteString("ValidUntil", couponCodeExpiringNotificationData.ValidUntilOption.Value.Value.ToString(ValidUntilFormat));
+                writer.WriteString("ValidUntil", couponCodeExpiringNotificationData.ValidUntilOption.Value.Value.ToString(ValidUntilFormat));
 
             if (couponCodeExpiringNotificationData.CustomerProfileIdOption.IsSet)
                 writer.WriteString("CustomerProfileId", couponCodeExpiringNotificationData.CustomerProfileId);

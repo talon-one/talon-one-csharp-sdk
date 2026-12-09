@@ -512,10 +512,10 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("referredCustomers");
             JsonSerializer.Serialize(writer, inventoryReferral.ReferredCustomers, jsonSerializerOptions);
             if (inventoryReferral.StartDateOption.IsSet)
-            writer.WriteString("startDate", inventoryReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", inventoryReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (inventoryReferral.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", inventoryReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", inventoryReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (inventoryReferral.FriendProfileIntegrationIdOption.IsSet)
                 writer.WriteString("friendProfileIntegrationId", inventoryReferral.FriendProfileIntegrationId);

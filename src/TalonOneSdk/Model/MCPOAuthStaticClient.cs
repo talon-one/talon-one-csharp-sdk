@@ -328,7 +328,7 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("created_by", mCPOAuthStaticClient.CreatedBy);
 
             if (mCPOAuthStaticClient.ExpiryDateOption.IsSet)
-            writer.WriteString("expiry_date", mCPOAuthStaticClient.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiry_date", mCPOAuthStaticClient.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

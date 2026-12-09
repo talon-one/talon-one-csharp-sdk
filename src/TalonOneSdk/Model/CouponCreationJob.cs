@@ -749,10 +749,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", couponCreationJob.ReservationLimitOption.Value.Value);
 
             if (couponCreationJob.StartDateOption.IsSet)
-            writer.WriteString("startDate", couponCreationJob.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", couponCreationJob.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (couponCreationJob.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", couponCreationJob.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", couponCreationJob.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (couponCreationJob.CouponSettingsOption.IsSet)
             {

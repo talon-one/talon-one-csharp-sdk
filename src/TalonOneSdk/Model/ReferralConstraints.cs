@@ -237,10 +237,10 @@ namespace TalonOneSdk.Model
         public void WriteProperties(Utf8JsonWriter writer, ReferralConstraints referralConstraints, JsonSerializerOptions jsonSerializerOptions)
         {
             if (referralConstraints.StartDateOption.IsSet)
-            writer.WriteString("startDate", referralConstraints.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", referralConstraints.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (referralConstraints.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", referralConstraints.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", referralConstraints.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (referralConstraints.UsageLimitOption.IsSet)
                 writer.WriteNumber("usageLimit", referralConstraints.UsageLimitOption.Value.Value);

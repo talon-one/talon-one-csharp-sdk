@@ -72,24 +72,6 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Start'
-        /// </summary>
-        [Fact]
-        public void StartTest()
-        {
-            // TODO unit test for the property 'Start'
-        }
-
-        /// <summary>
-        /// Test the property 'End'
-        /// </summary>
-        [Fact]
-        public void EndTest()
-        {
-            // TODO unit test for the property 'End'
-        }
-
-        /// <summary>
         /// Test the property 'Id'
         /// </summary>
         [Fact]
@@ -141,6 +123,24 @@ namespace TalonOneSdk.Test.Model
         public void MaxTest()
         {
             // TODO unit test for the property 'Max'
+        }
+
+        /// <summary>
+        /// Test the property 'Start'
+        /// </summary>
+        [Fact]
+        public void StartTest()
+        {
+            // TODO unit test for the property 'Start'
+        }
+
+        /// <summary>
+        /// Test the property 'End'
+        /// </summary>
+        [Fact]
+        public void EndTest()
+        {
+            // TODO unit test for the property 'End'
         }
 
         /// <summary>

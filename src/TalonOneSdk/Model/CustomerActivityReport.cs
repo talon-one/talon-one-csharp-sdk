@@ -461,7 +461,7 @@ namespace TalonOneSdk.Model
             writer.WriteString("campaignName", customerActivityReport.CampaignName);
 
             if (customerActivityReport.LastActivityOption.IsSet)
-            writer.WriteString("lastActivity", customerActivityReport.LastActivityOption.Value.Value.ToString(LastActivityFormat));
+                writer.WriteString("lastActivity", customerActivityReport.LastActivityOption.Value.Value.ToString(LastActivityFormat));
         }
     }
 }

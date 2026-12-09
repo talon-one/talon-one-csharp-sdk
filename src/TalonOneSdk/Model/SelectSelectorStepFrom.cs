@@ -119,25 +119,34 @@ namespace TalonOneSdk.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
+            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
+                throw new JsonException();
+
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
-            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             string varString = default;
             int? varInt = default;
 
-            if (isScalarToken)
+            Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
+            while (utf8JsonReaderOneOf.Read())
             {
-                Utf8JsonReader utf8JsonReaderString = utf8JsonReader;
-                ClientUtils.TryDeserialize<string>(ref utf8JsonReaderString, jsonSerializerOptions, out varString);
+                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
+                    break;
+
+                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
+                    break;
+
+                if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
+                {
+                    Utf8JsonReader utf8JsonReaderString = utf8JsonReader;
+                    ClientUtils.TryDeserialize<string>(ref utf8JsonReaderString, jsonSerializerOptions, out varString);
+
+                    Utf8JsonReader utf8JsonReaderInt = utf8JsonReader;
+                    ClientUtils.TryDeserialize<int?>(ref utf8JsonReaderInt, jsonSerializerOptions, out varInt);
+                }
             }
 
-            if (isScalarToken)
-            {
-                Utf8JsonReader utf8JsonReaderInt = utf8JsonReader;
-                ClientUtils.TryDeserialize<int?>(ref utf8JsonReaderInt, jsonSerializerOptions, out varInt);
-            }
-
-            while (!isScalarToken && utf8JsonReader.Read())
+            while (utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -180,13 +189,11 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, selectSelectorStepFrom.String, jsonSerializerOptions);
                 return;
             }
-
             if (selectSelectorStepFrom.Int != null)
             {
                 JsonSerializer.Serialize(writer, selectSelectorStepFrom.Int, jsonSerializerOptions);
                 return;
             }
-
             writer.WriteStartObject();
 
             WriteProperties(writer, selectSelectorStepFrom, jsonSerializerOptions);
