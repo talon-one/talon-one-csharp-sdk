@@ -35,7 +35,7 @@ namespace TalonOneSdk.Model
         /// <param name="passTemplateId">The ID of the digital pass template used to generate the pass.</param>
         /// <param name="profileIntegrationId">The integration ID of the customer profile the pass is issued for.</param>
         /// <param name="platform">The wallet platform the pass is generated for. Possible values:  - &#x60;apple&#x60;: The digital pass is generated for Apple Wallet. - &#x60;google&#x60;: The digital pass is generated for Google Wallet. </param>
-        /// <param name="loyaltyCardId">The identifier of the loyalty card the pass is issued for.  **Note**: Only applicable for card-based loyalty programs. </param>
+        /// <param name="loyaltyCardId">The identifier of the loyalty card the pass is issued for.   **Note**: Required for card-based loyalty programs. The card must be active   and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile). </param>
         /// <param name="attributes">A map of placeholder values that you provide to fill in the pass template. Pass templates reference each value as &#x60;CustomerProfile.Attributes.&lt;key&gt;&#x60;.  Each key must start with a letter or an underscore and can contain only letters, digits, and underscores. If the template requires a value that is missing, the request fails with a &#x60;422&#x60; error. </param>
         [JsonConstructor]
         public NewDigitalPass(long loyaltyProgramId, Guid passTemplateId, string profileIntegrationId, PlatformEnum platform, Option<string> loyaltyCardId = default, Option<Dictionary<string, string>> attributes = default)
@@ -158,9 +158,9 @@ namespace TalonOneSdk.Model
         public Option<string> LoyaltyCardIdOption { get; private set; }
 
         /// <summary>
-        /// The identifier of the loyalty card the pass is issued for.  **Note**: Only applicable for card-based loyalty programs. 
+        /// The identifier of the loyalty card the pass is issued for.   **Note**: Required for card-based loyalty programs. The card must be active   and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile). 
         /// </summary>
-        /// <value>The identifier of the loyalty card the pass is issued for.  **Note**: Only applicable for card-based loyalty programs. </value>
+        /// <value>The identifier of the loyalty card the pass is issued for.   **Note**: Required for card-based loyalty programs. The card must be active   and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile). </value>
         /* <example>summer-loyalty-0e2f</example> */
         [JsonPropertyName("loyaltyCardId")]
         public string LoyaltyCardId { get { return this.LoyaltyCardIdOption.Value; } set { this.LoyaltyCardIdOption = new Option<string>(value); } }

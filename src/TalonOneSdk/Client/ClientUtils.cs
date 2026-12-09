@@ -214,6 +214,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.AwardDiscountAdditionalCostTargetTarget.TypeEnumToJsonValue(awardDiscountAdditionalCostTargetTargetTypeEnum);
             if (obj is TalonOneSdk.Model.AwardDiscountAllItemsTarget.TypeEnum awardDiscountAllItemsTargetTypeEnum)
                 return TalonOneSdk.Model.AwardDiscountAllItemsTarget.TypeEnumToJsonValue(awardDiscountAllItemsTargetTypeEnum);
+            if (obj is TalonOneSdk.Model.AwardDiscountBlock.ScopeEnum awardDiscountBlockScopeEnum)
+                return TalonOneSdk.Model.AwardDiscountBlock.ScopeEnumToJsonValue(awardDiscountBlockScopeEnum);
             if (obj is TalonOneSdk.Model.AwardDiscountBundleItem.TypeEnum awardDiscountBundleItemTypeEnum)
                 return TalonOneSdk.Model.AwardDiscountBundleItem.TypeEnumToJsonValue(awardDiscountBundleItemTypeEnum);
             if (obj is TalonOneSdk.Model.AwardDiscountBundleItemByAttribute.TypeEnum awardDiscountBundleItemByAttributeTypeEnum)
@@ -380,6 +382,12 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.CheckBudgetBlock.ActionEnumToJsonValue(checkBudgetBlockActionEnum);
             if (obj is TalonOneSdk.Model.CheckCouponBlock.TypeEnum checkCouponBlockTypeEnum)
                 return TalonOneSdk.Model.CheckCouponBlock.TypeEnumToJsonValue(checkCouponBlockTypeEnum);
+            if (obj is TalonOneSdk.Model.CheckEventBlock.TypeEnum checkEventBlockTypeEnum)
+                return TalonOneSdk.Model.CheckEventBlock.TypeEnumToJsonValue(checkEventBlockTypeEnum);
+            if (obj is TalonOneSdk.Model.CheckEventBlock.OperatorEnum checkEventBlockOperatorEnum)
+                return TalonOneSdk.Model.CheckEventBlock.OperatorEnumToJsonValue(checkEventBlockOperatorEnum);
+            if (obj is TalonOneSdk.Model.CheckEventBlockBase.OperatorEnum checkEventBlockBaseOperatorEnum)
+                return TalonOneSdk.Model.CheckEventBlockBase.OperatorEnumToJsonValue(checkEventBlockBaseOperatorEnum);
             if (obj is TalonOneSdk.Model.CheckLoyaltyBalanceBlock.OperatorEnum checkLoyaltyBalanceBlockOperatorEnum)
                 return TalonOneSdk.Model.CheckLoyaltyBalanceBlock.OperatorEnumToJsonValue(checkLoyaltyBalanceBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.CheckLoyaltyBalanceBlock.BalanceEnum checkLoyaltyBalanceBlockBalanceEnum)
@@ -390,6 +398,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.CheckReferralBlock.TypeEnumToJsonValue(checkReferralBlockTypeEnum);
             if (obj is TalonOneSdk.Model.CheckTierBlock.OperatorEnum checkTierBlockOperatorEnum)
                 return TalonOneSdk.Model.CheckTierBlock.OperatorEnumToJsonValue(checkTierBlockOperatorEnum);
+            if (obj is TalonOneSdk.Model.ConnectedToSessionCheckEventBlock.OperatorEnum connectedToSessionCheckEventBlockOperatorEnum)
+                return TalonOneSdk.Model.ConnectedToSessionCheckEventBlock.OperatorEnumToJsonValue(connectedToSessionCheckEventBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.CouponCodeExpiringNotification.NotificationTypeEnum couponCodeExpiringNotificationNotificationTypeEnum)
                 return TalonOneSdk.Model.CouponCodeExpiringNotification.NotificationTypeEnumToJsonValue(couponCodeExpiringNotificationNotificationTypeEnum);
             if (obj is TalonOneSdk.Model.CouponCodeExpiringNotificationTrigger.PeriodEnum couponCodeExpiringNotificationTriggerPeriodEnum)
@@ -786,6 +796,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.NewRiskNotification.TimeFrameEnumToJsonValue(newRiskNotificationTimeFrameEnum);
             if (obj is TalonOneSdk.Model.NewWebhook.VerbEnum newWebhookVerbEnum)
                 return TalonOneSdk.Model.NewWebhook.VerbEnumToJsonValue(newWebhookVerbEnum);
+            if (obj is TalonOneSdk.Model.OfTypeCheckEventBlock.OperatorEnum ofTypeCheckEventBlockOperatorEnum)
+                return TalonOneSdk.Model.OfTypeCheckEventBlock.OperatorEnumToJsonValue(ofTypeCheckEventBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.OutboundLogStreamEntryType outboundLogStreamEntryType)
                 return TalonOneSdk.Model.OutboundLogStreamEntryTypeValueConverter.ToJsonValue(outboundLogStreamEntryType);
             if (obj is TalonOneSdk.Model.OutboundLogsFormat outboundLogsFormat)
@@ -872,6 +884,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.RiskNotification.TimeFrameEnumToJsonValue(riskNotificationTimeFrameEnum);
             if (obj is TalonOneSdk.Model.RuleEligibilityFailureDetails.FailureCodeEnum ruleEligibilityFailureDetailsFailureCodeEnum)
                 return TalonOneSdk.Model.RuleEligibilityFailureDetails.FailureCodeEnumToJsonValue(ruleEligibilityFailureDetailsFailureCodeEnum);
+            if (obj is TalonOneSdk.Model.RuleFailureReason.BudgetEntitiesEnum ruleFailureReasonBudgetEntitiesEnum)
+                return TalonOneSdk.Model.RuleFailureReason.BudgetEntitiesEnumToJsonValue(ruleFailureReasonBudgetEntitiesEnum);
             if (obj is TalonOneSdk.Model.ScalarCheckAttributeBlock.TypeEnum scalarCheckAttributeBlockTypeEnum)
                 return TalonOneSdk.Model.ScalarCheckAttributeBlock.TypeEnumToJsonValue(scalarCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.ScalarCheckAttributeBlock.OperatorEnum scalarCheckAttributeBlockOperatorEnum)

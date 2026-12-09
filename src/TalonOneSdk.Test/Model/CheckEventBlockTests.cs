@@ -63,12 +63,12 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'EventType'
+        /// Test the property 'Operator'
         /// </summary>
         [Fact]
-        public void EventTypeTest()
+        public void OperatorTest()
         {
-            // TODO unit test for the property 'EventType'
+            // TODO unit test for the property 'Operator'
         }
 
         /// <summary>
@@ -87,15 +87,6 @@ namespace TalonOneSdk.Test.Model
         public void TagsTest()
         {
             // TODO unit test for the property 'Tags'
-        }
-
-        /// <summary>
-        /// Test the property 'Matchers'
-        /// </summary>
-        [Fact]
-        public void MatchersTest()
-        {
-            // TODO unit test for the property 'Matchers'
         }
 
         /// <summary>

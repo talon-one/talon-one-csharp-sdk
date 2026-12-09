@@ -24,20 +24,25 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// Result of an export job run.
+    /// Result of an export job run. A run that has not finished yet has the result &#x60;running&#x60;.
     /// </summary>
-    /// <value>Result of an export job run.</value>
+    /// <value>Result of an export job run. A run that has not finished yet has the result &#x60;running&#x60;.</value>
     public enum ExportJobLogResult
     {
         /// <summary>
+        /// Enum Running for value: running
+        /// </summary>
+        Running = 1,
+
+        /// <summary>
         /// Enum Success for value: success
         /// </summary>
-        Success = 1,
+        Success = 2,
 
         /// <summary>
         /// Enum Failed for value: failed
         /// </summary>
-        Failed = 2
+        Failed = 3
     }
 
     /// <summary>
@@ -52,6 +57,9 @@ namespace TalonOneSdk.Model
         /// <returns></returns>
         public static ExportJobLogResult FromString(string value)
         {
+            if (value.Equals("running"))
+                return ExportJobLogResult.Running;
+
             if (value.Equals("success"))
                 return ExportJobLogResult.Success;
 
@@ -68,6 +76,9 @@ namespace TalonOneSdk.Model
         /// <returns></returns>
         public static ExportJobLogResult? FromStringOrDefault(string value)
         {
+            if (value.Equals("running"))
+                return ExportJobLogResult.Running;
+
             if (value.Equals("success"))
                 return ExportJobLogResult.Success;
 
@@ -85,6 +96,9 @@ namespace TalonOneSdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public static string ToJsonValue(ExportJobLogResult value)
         {
+            if (value == ExportJobLogResult.Running)
+                return "running";
+
             if (value == ExportJobLogResult.Success)
                 return "success";
 

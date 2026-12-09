@@ -323,10 +323,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", campaignCopy.Description);
 
             if (campaignCopy.StartTimeOption.IsSet)
-                writer.WriteString("startTime", campaignCopy.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+            writer.WriteString("startTime", campaignCopy.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (campaignCopy.EndTimeOption.IsSet)
-                writer.WriteString("endTime", campaignCopy.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+            writer.WriteString("endTime", campaignCopy.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (campaignCopy.TagsOption.IsSet)
             {

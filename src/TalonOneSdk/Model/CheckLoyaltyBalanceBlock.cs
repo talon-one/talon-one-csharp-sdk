@@ -33,7 +33,7 @@ namespace TalonOneSdk.Model
         /// </summary>
         /// <param name="type">Identifies the block variant and determines which additional properties are present in it.</param>
         /// <param name="operator">An indicator of how the block compares the balance to the value.</param>
-        /// <param name="program">program</param>
+        /// <param name="program">The loyalty program whose ledger balance is checked.</param>
         /// <param name="subledger">The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program&#39;s main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.</param>
         /// <param name="balance">The type of balance to check:  - &#x60;current&#x60; is the sum of currently active points  - &#x60;pending&#x60; is the sum of pending points.  - &#x60;negative&#x60; is the sum of negative points. It cannot be used with a subledger.  - &#x60;tentativeCurrent&#x60; is the tentative points balance within the current open customer session.</param>
         /// <param name="value">The numeric value to compare the balance against.</param>
@@ -41,7 +41,7 @@ namespace TalonOneSdk.Model
         /// <param name="tags">Semantic labels attached to this block.</param>
         /// <param name="onFailure">Promotion blocks evaluated when this block fails or returns false.</param>
         [JsonConstructor]
-        public CheckLoyaltyBalanceBlock(string type, OperatorEnum @operator, CheckLoyaltyBalanceBlock1Program program, string subledger, BalanceEnum balance, decimal value, Option<string> id = default, Option<List<string>> tags = default, Option<List<Block>> onFailure = default)
+        public CheckLoyaltyBalanceBlock(string type, OperatorEnum @operator, LoyaltyProgramBlockReference program, string subledger, BalanceEnum balance, decimal value, Option<string> id = default, Option<List<string>> tags = default, Option<List<Block>> onFailure = default)
         {
             Type = type;
             Operator = @operator;
@@ -299,10 +299,11 @@ namespace TalonOneSdk.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// Gets or Sets Program
+        /// The loyalty program whose ledger balance is checked.
         /// </summary>
+        /// <value>The loyalty program whose ledger balance is checked.</value>
         [JsonPropertyName("program")]
-        public CheckLoyaltyBalanceBlock1Program Program { get; set; }
+        public LoyaltyProgramBlockReference Program { get; set; }
 
         /// <summary>
         /// The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program&#39;s main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.
@@ -435,7 +436,7 @@ namespace TalonOneSdk.Model
 
             Option<string> type = default;
             Option<CheckLoyaltyBalanceBlock.OperatorEnum?> varOperator = default;
-            Option<CheckLoyaltyBalanceBlock1Program> program = default;
+            Option<LoyaltyProgramBlockReference> program = default;
             Option<string> subledger = default;
             Option<CheckLoyaltyBalanceBlock.BalanceEnum?> balance = default;
             Option<decimal?> value = default;
@@ -472,7 +473,7 @@ namespace TalonOneSdk.Model
                             }
                             break;
                         case "program":
-                            program = new Option<CheckLoyaltyBalanceBlock1Program>(JsonSerializer.Deserialize<CheckLoyaltyBalanceBlock1Program>(ref utf8JsonReader, jsonSerializerOptions));
+                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "subledger":
                             subledger = new Option<string>(utf8JsonReader.GetString());

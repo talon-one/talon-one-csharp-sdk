@@ -31,7 +31,7 @@ namespace TalonOneSdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CampaignEligibilityFailureDetails" /> class.
         /// </summary>
-        /// <param name="failureCode">A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets. </param>
+        /// <param name="failureCode">A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets.  - &#x60;STORE_NOT_MATCHED&#x60;: The campaign was not evaluated because it is linked to specific stores, and the session contains no &#x60;storeIntegrationId&#x60; or the store is not linked to the campaign. </param>
         [JsonConstructor]
         public CampaignEligibilityFailureDetails(FailureCodeEnum failureCode)
         {
@@ -42,9 +42,9 @@ namespace TalonOneSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets. 
+        /// A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets.  - &#x60;STORE_NOT_MATCHED&#x60;: The campaign was not evaluated because it is linked to specific stores, and the session contains no &#x60;storeIntegrationId&#x60; or the store is not linked to the campaign. 
         /// </summary>
-        /// <value>A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets. </value>
+        /// <value>A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets.  - &#x60;STORE_NOT_MATCHED&#x60;: The campaign was not evaluated because it is linked to specific stores, and the session contains no &#x60;storeIntegrationId&#x60; or the store is not linked to the campaign. </value>
         public enum FailureCodeEnum
         {
             /// <summary>
@@ -60,7 +60,12 @@ namespace TalonOneSdk.Model
             /// <summary>
             /// Enum AUDIENCENOTMATCHED for value: AUDIENCE_NOT_MATCHED
             /// </summary>
-            AUDIENCENOTMATCHED = 3
+            AUDIENCENOTMATCHED = 3,
+
+            /// <summary>
+            /// Enum STORENOTMATCHED for value: STORE_NOT_MATCHED
+            /// </summary>
+            STORENOTMATCHED = 4
         }
 
         /// <summary>
@@ -80,6 +85,9 @@ namespace TalonOneSdk.Model
             if (value.Equals("AUDIENCE_NOT_MATCHED"))
                 return FailureCodeEnum.AUDIENCENOTMATCHED;
 
+            if (value.Equals("STORE_NOT_MATCHED"))
+                return FailureCodeEnum.STORENOTMATCHED;
+
             throw new NotImplementedException($"Could not convert value to type FailureCodeEnum: '{value}'");
         }
 
@@ -98,6 +106,9 @@ namespace TalonOneSdk.Model
 
             if (value.Equals("AUDIENCE_NOT_MATCHED"))
                 return FailureCodeEnum.AUDIENCENOTMATCHED;
+
+            if (value.Equals("STORE_NOT_MATCHED"))
+                return FailureCodeEnum.STORENOTMATCHED;
 
             return null;
         }
@@ -119,13 +130,16 @@ namespace TalonOneSdk.Model
             if (value == FailureCodeEnum.AUDIENCENOTMATCHED)
                 return "AUDIENCE_NOT_MATCHED";
 
+            if (value == FailureCodeEnum.STORENOTMATCHED)
+                return "STORE_NOT_MATCHED";
+
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
         /// <summary>
-        /// A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets. 
+        /// A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets.  - &#x60;STORE_NOT_MATCHED&#x60;: The campaign was not evaluated because it is linked to specific stores, and the session contains no &#x60;storeIntegrationId&#x60; or the store is not linked to the campaign. 
         /// </summary>
-        /// <value>A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets. </value>
+        /// <value>A code identifying why the customer was not eligible for the campaign.  - &#x60;ALL_RULES_FAILED&#x60;: Every rule in the campaign failed for the customer,  so they are not eligible for the campaign.  - &#x60;SKIPPED&#x60;: The campaign was not applied in the current session because  it was not selected for evaluation. For example, another campaign in the  same evaluation group took precedence.  - &#x60;AUDIENCE_NOT_MATCHED&#x60;: The campaign was not evaluated because the  customer profile is not a member of any audience that the campaign targets.  - &#x60;STORE_NOT_MATCHED&#x60;: The campaign was not evaluated because it is linked to specific stores, and the session contains no &#x60;storeIntegrationId&#x60; or the store is not linked to the campaign. </value>
         [JsonPropertyName("failureCode")]
         public FailureCodeEnum FailureCode { get; set; }
 

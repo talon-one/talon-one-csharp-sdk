@@ -85,7 +85,7 @@ namespace TalonOneSdk.Model
         /// The arbitrary properties associated with this trigger type.
         /// </summary>
         /// <value>The arbitrary properties associated with this trigger type.</value>
-        /* <example>{catalogId&#x3D;2, catalogVersion&#x3D;100}</example> */
+        /* <example>{accountId&#x3D;1, catalogId&#x3D;10, catalogVersion&#x3D;10}</example> */
         [JsonPropertyName("payload")]
         public Object Payload { get; set; }
 

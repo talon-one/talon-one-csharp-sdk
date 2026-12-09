@@ -32,7 +32,7 @@ namespace TalonOneSdk.Model
         /// Initializes a new instance of the <see cref="UpdateReward" /> class.
         /// </summary>
         /// <param name="name">The name of the reward.</param>
-        /// <param name="status">The status of the reward.</param>
+        /// <param name="status">The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. </param>
         /// <param name="description">A description of the reward.</param>
         /// <param name="eligibilityConditions">An optional rule that manages who can see this reward. If not specified, the reward is visible to all customers.  **Note:** Only the &#x60;condition&#x60; field is evaluated within this rule. The &#x60;effects&#x60; field must be an empty array, and &#x60;bindings&#x60; are not supported. </param>
         /// <param name="rule">Rule to apply.  **Note**: The &#x60;bindings&#x60; field inside the rule must not be used in this endpoint. All bindings should be defined at the reward level via the top-level &#x60;bindings&#x60; field. </param>
@@ -58,9 +58,9 @@ namespace TalonOneSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// The status of the reward.
+        /// The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. 
         /// </summary>
-        /// <value>The status of the reward.</value>
+        /// <value>The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. </value>
         public enum StatusEnum
         {
             /// <summary>
@@ -125,9 +125,9 @@ namespace TalonOneSdk.Model
         }
 
         /// <summary>
-        /// The status of the reward.
+        /// The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. 
         /// </summary>
-        /// <value>The status of the reward.</value>
+        /// <value>The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. </value>
         /* <example>active</example> */
         [JsonPropertyName("status")]
         public StatusEnum Status { get; set; }
@@ -460,7 +460,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", updateReward.ValidityDuration);
 
             if (updateReward.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", updateReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", updateReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

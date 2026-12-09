@@ -715,7 +715,7 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, experiment.Campaign, jsonSerializerOptions);
             }
             if (experiment.ActivatedOption.IsSet)
-                writer.WriteString("activated", experiment.ActivatedOption.Value.Value.ToString(ActivatedFormat));
+            writer.WriteString("activated", experiment.ActivatedOption.Value.Value.ToString(ActivatedFormat));
 
             var stateRawValue = Experiment.StateEnumToJsonValue(experiment.State);
             writer.WriteString("state", stateRawValue);
@@ -728,7 +728,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("goalDescription", experiment.GoalDescription);
 
             if (experiment.DeletedatOption.IsSet)
-                writer.WriteString("deletedat", experiment.DeletedatOption.Value.Value.ToString(DeletedatFormat));
+            writer.WriteString("deletedat", experiment.DeletedatOption.Value.Value.ToString(DeletedatFormat));
         }
     }
 }

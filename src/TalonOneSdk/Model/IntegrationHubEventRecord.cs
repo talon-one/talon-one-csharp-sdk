@@ -416,10 +416,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("instanceName", integrationHubEventRecord.InstanceName);
 
             if (integrationHubEventRecord.ProcessedAtOption.IsSet)
-                writer.WriteString("processedAt", integrationHubEventRecord.ProcessedAtOption.Value.Value.ToString(ProcessedAtFormat));
+            writer.WriteString("processedAt", integrationHubEventRecord.ProcessedAtOption.Value.Value.ToString(ProcessedAtFormat));
 
             if (integrationHubEventRecord.DeliveredAtOption.IsSet)
-                writer.WriteString("deliveredAt", integrationHubEventRecord.DeliveredAtOption.Value.Value.ToString(DeliveredAtFormat));
+            writer.WriteString("deliveredAt", integrationHubEventRecord.DeliveredAtOption.Value.Value.ToString(DeliveredAtFormat));
         }
     }
 }

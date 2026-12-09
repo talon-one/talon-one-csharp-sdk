@@ -603,13 +603,13 @@ namespace TalonOneSdk.Model
 
             if (newRevisionVersion.StartTimeOption.IsSet)
                 if (newRevisionVersion.StartTimeOption.Value != null)
-                    writer.WriteString("startTime", newRevisionVersion.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", newRevisionVersion.StartTimeOption.Value.Value.ToString(StartTimeFormat));
                 else
                     writer.WriteNull("startTime");
 
             if (newRevisionVersion.EndTimeOption.IsSet)
                 if (newRevisionVersion.EndTimeOption.Value != null)
-                    writer.WriteString("endTime", newRevisionVersion.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", newRevisionVersion.EndTimeOption.Value.Value.ToString(EndTimeFormat));
                 else
                     writer.WriteNull("endTime");
 

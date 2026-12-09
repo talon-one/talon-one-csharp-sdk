@@ -898,10 +898,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", updateCampaign.Description);
 
             if (updateCampaign.StartTimeOption.IsSet)
-                writer.WriteString("startTime", updateCampaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+            writer.WriteString("startTime", updateCampaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (updateCampaign.EndTimeOption.IsSet)
-                writer.WriteString("endTime", updateCampaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+            writer.WriteString("endTime", updateCampaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (updateCampaign.AttributesOption.IsSet)
             {

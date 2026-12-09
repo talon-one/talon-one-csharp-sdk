@@ -196,5 +196,50 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'EvaluationGroupMode'
         }
+
+        /// <summary>
+        /// Test the property 'BudgetAction'
+        /// </summary>
+        [Fact]
+        public void BudgetActionTest()
+        {
+            // TODO unit test for the property 'BudgetAction'
+        }
+
+        /// <summary>
+        /// Test the property 'BudgetLimit'
+        /// </summary>
+        [Fact]
+        public void BudgetLimitTest()
+        {
+            // TODO unit test for the property 'BudgetLimit'
+        }
+
+        /// <summary>
+        /// Test the property 'BudgetCounter'
+        /// </summary>
+        [Fact]
+        public void BudgetCounterTest()
+        {
+            // TODO unit test for the property 'BudgetCounter'
+        }
+
+        /// <summary>
+        /// Test the property 'BudgetDelta'
+        /// </summary>
+        [Fact]
+        public void BudgetDeltaTest()
+        {
+            // TODO unit test for the property 'BudgetDelta'
+        }
+
+        /// <summary>
+        /// Test the property 'BudgetEntities'
+        /// </summary>
+        [Fact]
+        public void BudgetEntitiesTest()
+        {
+            // TODO unit test for the property 'BudgetEntities'
+        }
     }
 }

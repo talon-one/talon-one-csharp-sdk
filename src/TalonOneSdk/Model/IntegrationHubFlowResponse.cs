@@ -366,7 +366,7 @@ namespace TalonOneSdk.Model
 
             if (integrationHubFlowResponse.DisabledUntilOption.IsSet)
                 if (integrationHubFlowResponse.DisabledUntilOption.Value != null)
-                    writer.WriteString("disabledUntil", integrationHubFlowResponse.DisabledUntilOption.Value.Value.ToString(DisabledUntilFormat));
+                writer.WriteString("disabledUntil", integrationHubFlowResponse.DisabledUntilOption.Value.Value.ToString(DisabledUntilFormat));
                 else
                     writer.WriteNull("disabledUntil");
 

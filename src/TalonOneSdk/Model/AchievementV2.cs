@@ -958,10 +958,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("period", achievementV2.Period);
 
             if (achievementV2.FixedStartDateOption.IsSet)
-                writer.WriteString("fixedStartDate", achievementV2.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
+            writer.WriteString("fixedStartDate", achievementV2.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
 
             if (achievementV2.EndDateOption.IsSet)
-                writer.WriteString("endDate", achievementV2.EndDateOption.Value.Value.ToString(EndDateFormat));
+            writer.WriteString("endDate", achievementV2.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (achievementV2.AllowRollbackAfterCompletionOption.IsSet)
                 writer.WriteBoolean("allowRollbackAfterCompletion", achievementV2.AllowRollbackAfterCompletionOption.Value.Value);

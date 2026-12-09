@@ -113,7 +113,6 @@ docs/models/AwardGiveawayEffectProps.md
 docs/models/AwardItemBlock.md
 docs/models/AwardLoyaltyPointsAllItemsTarget.md
 docs/models/AwardLoyaltyPointsBlock.md
-docs/models/AwardLoyaltyPointsBlock1Program.md
 docs/models/AwardLoyaltyPointsBlock1Value.md
 docs/models/AwardLoyaltyPointsBundleTarget.md
 docs/models/AwardLoyaltyPointsCartTarget.md
@@ -218,12 +217,14 @@ docs/models/ChangeProfilePassword.md
 docs/models/CheckAchievementBlock.md
 docs/models/CheckAttributeBlock.md
 docs/models/CheckAttributeBlockBase.md
+docs/models/CheckAttributeBlockBase1End.md
+docs/models/CheckAttributeBlockBase1Start.md
 docs/models/CheckAudienceBlock.md
 docs/models/CheckBudgetBlock.md
 docs/models/CheckCouponBlock.md
 docs/models/CheckEventBlock.md
+docs/models/CheckEventBlockBase.md
 docs/models/CheckLoyaltyBalanceBlock.md
-docs/models/CheckLoyaltyBalanceBlock1Program.md
 docs/models/CheckLoyaltyCardBlock.md
 docs/models/CheckReferralBlock.md
 docs/models/CheckTierBlock.md
@@ -232,6 +233,7 @@ docs/models/Collection.md
 docs/models/CollectionItem.md
 docs/models/CollectionWithoutPayload.md
 docs/models/ConfirmRisksRequest.md
+docs/models/ConnectedToSessionCheckEventBlock.md
 docs/models/Coupon.md
 docs/models/CouponCodeExpiringNotification.md
 docs/models/CouponCodeExpiringNotificationData.md
@@ -558,6 +560,8 @@ docs/models/ListCampaignStoreBudgetsStore.md
 docs/models/ListCatalogItems200Response.md
 docs/models/ListCheckAttributeBlock.md
 docs/models/ListExperiments200Response.md
+docs/models/ListExportJobLogs.md
+docs/models/ListExportJobs.md
 docs/models/ListGiveawaysPool200Response.md
 docs/models/ListStores200Response.md
 docs/models/ListWithCountCheckAttributeBlock.md
@@ -602,6 +606,7 @@ docs/models/LoyaltyPointsPendingToActiveNotification.md
 docs/models/LoyaltyPointsPendingToActiveNotificationPolicy.md
 docs/models/LoyaltyProgram.md
 docs/models/LoyaltyProgramBalance.md
+docs/models/LoyaltyProgramBlockReference.md
 docs/models/LoyaltyProgramEntity.md
 docs/models/LoyaltyProgramLedgers.md
 docs/models/LoyaltyProgramTransaction.md
@@ -622,6 +627,7 @@ docs/models/MCPOAuthTokenRequest.md
 docs/models/ManagementKey.md
 docs/models/ManagerConfig.md
 docs/models/MapSelectorStep.md
+docs/models/MaskedTime.md
 docs/models/MessageLogEntries.md
 docs/models/MessageLogEntry.md
 docs/models/MessageLogRequest.md
@@ -718,6 +724,7 @@ docs/models/NewWebhook.md
 docs/models/Notification.md
 docs/models/NotificationActivation.md
 docs/models/NotificationListItem.md
+docs/models/OfTypeCheckEventBlock.md
 docs/models/OktaEvent.md
 docs/models/OktaEventPayload.md
 docs/models/OktaEventPayloadData.md
@@ -772,7 +779,6 @@ docs/models/ProfileAudiencesChanges.md
 docs/models/ProjectedTier.md
 docs/models/PromoteExperiment.md
 docs/models/RedeemLoyaltyPointsBlock.md
-docs/models/RedeemLoyaltyPointsBlock1Program.md
 docs/models/RedeemLoyaltyPointsBlock1Value.md
 docs/models/RedeemReferralEffectProps.md
 docs/models/RedeemableCoupon.md
@@ -972,10 +978,8 @@ docs/models/UpdateExportJob.md
 docs/models/UpdateLoyaltyCard.md
 docs/models/UpdateLoyaltyCardRequest.md
 docs/models/UpdateLoyaltyPointsExpiryBlock.md
-docs/models/UpdateLoyaltyPointsExpiryBlock1Program.md
 docs/models/UpdateLoyaltyProgram.md
 docs/models/UpdateLoyaltyProgramMembershipBlock.md
-docs/models/UpdateLoyaltyProgramMembershipBlock1Program.md
 docs/models/UpdateLoyaltyProgramTier.md
 docs/models/UpdatePicklist.md
 docs/models/UpdatePriceType.md
@@ -1007,6 +1011,8 @@ docs/models/WebhookBlockReference.md
 docs/models/WebhookWithOutgoingIntegrationDetails.md
 docs/models/WillAwardGiveawayEffectProps.md
 docs/models/WithinCheckAttributeBlock.md
+docs/models/WithinCheckAttributeBlock1End.md
+docs/models/WithinCheckAttributeBlock1Start.md
 docs/scripts/git_push.ps1
 docs/scripts/git_push.sh
 src/TalonOneSdk.Test/Api/ApiTestsBase.cs
@@ -1110,7 +1116,6 @@ src/TalonOneSdk.Test/Model/AwardGiveawayBlockTests.cs
 src/TalonOneSdk.Test/Model/AwardGiveawayEffectPropsTests.cs
 src/TalonOneSdk.Test/Model/AwardItemBlockTests.cs
 src/TalonOneSdk.Test/Model/AwardLoyaltyPointsAllItemsTargetTests.cs
-src/TalonOneSdk.Test/Model/AwardLoyaltyPointsBlock1ProgramTests.cs
 src/TalonOneSdk.Test/Model/AwardLoyaltyPointsBlock1ValueTests.cs
 src/TalonOneSdk.Test/Model/AwardLoyaltyPointsBlockTests.cs
 src/TalonOneSdk.Test/Model/AwardLoyaltyPointsBundleTargetTests.cs
@@ -1214,13 +1219,15 @@ src/TalonOneSdk.Test/Model/ChangeLoyaltyTierLevelEffectPropsTests.cs
 src/TalonOneSdk.Test/Model/ChangeProfilePasswordTests.cs
 src/TalonOneSdk.Test/Model/ChangeTests.cs
 src/TalonOneSdk.Test/Model/CheckAchievementBlockTests.cs
+src/TalonOneSdk.Test/Model/CheckAttributeBlockBase1EndTests.cs
+src/TalonOneSdk.Test/Model/CheckAttributeBlockBase1StartTests.cs
 src/TalonOneSdk.Test/Model/CheckAttributeBlockBaseTests.cs
 src/TalonOneSdk.Test/Model/CheckAttributeBlockTests.cs
 src/TalonOneSdk.Test/Model/CheckAudienceBlockTests.cs
 src/TalonOneSdk.Test/Model/CheckBudgetBlockTests.cs
 src/TalonOneSdk.Test/Model/CheckCouponBlockTests.cs
+src/TalonOneSdk.Test/Model/CheckEventBlockBaseTests.cs
 src/TalonOneSdk.Test/Model/CheckEventBlockTests.cs
-src/TalonOneSdk.Test/Model/CheckLoyaltyBalanceBlock1ProgramTests.cs
 src/TalonOneSdk.Test/Model/CheckLoyaltyBalanceBlockTests.cs
 src/TalonOneSdk.Test/Model/CheckLoyaltyCardBlockTests.cs
 src/TalonOneSdk.Test/Model/CheckReferralBlockTests.cs
@@ -1230,6 +1237,7 @@ src/TalonOneSdk.Test/Model/CollectionItemTests.cs
 src/TalonOneSdk.Test/Model/CollectionTests.cs
 src/TalonOneSdk.Test/Model/CollectionWithoutPayloadTests.cs
 src/TalonOneSdk.Test/Model/ConfirmRisksRequestTests.cs
+src/TalonOneSdk.Test/Model/ConnectedToSessionCheckEventBlockTests.cs
 src/TalonOneSdk.Test/Model/CouponCodeExpiringNotificationDataTests.cs
 src/TalonOneSdk.Test/Model/CouponCodeExpiringNotificationPolicyTests.cs
 src/TalonOneSdk.Test/Model/CouponCodeExpiringNotificationTests.cs
@@ -1556,6 +1564,8 @@ src/TalonOneSdk.Test/Model/ListCampaignStoreBudgetsTests.cs
 src/TalonOneSdk.Test/Model/ListCatalogItems200ResponseTests.cs
 src/TalonOneSdk.Test/Model/ListCheckAttributeBlockTests.cs
 src/TalonOneSdk.Test/Model/ListExperiments200ResponseTests.cs
+src/TalonOneSdk.Test/Model/ListExportJobLogsTests.cs
+src/TalonOneSdk.Test/Model/ListExportJobsTests.cs
 src/TalonOneSdk.Test/Model/ListGiveawaysPool200ResponseTests.cs
 src/TalonOneSdk.Test/Model/ListStores200ResponseTests.cs
 src/TalonOneSdk.Test/Model/ListWithCountCheckAttributeBlockTests.cs
@@ -1598,6 +1608,7 @@ src/TalonOneSdk.Test/Model/LoyaltyPointsExpiringNotificationTriggerTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyPointsPendingToActiveNotificationPolicyTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyPointsPendingToActiveNotificationTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyProgramBalanceTests.cs
+src/TalonOneSdk.Test/Model/LoyaltyProgramBlockReferenceTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyProgramEntityTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyProgramLedgersTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyProgramTests.cs
@@ -1620,6 +1631,7 @@ src/TalonOneSdk.Test/Model/MCPOAuthTokenTests.cs
 src/TalonOneSdk.Test/Model/ManagementKeyTests.cs
 src/TalonOneSdk.Test/Model/ManagerConfigTests.cs
 src/TalonOneSdk.Test/Model/MapSelectorStepTests.cs
+src/TalonOneSdk.Test/Model/MaskedTimeTests.cs
 src/TalonOneSdk.Test/Model/MessageLogEntriesTests.cs
 src/TalonOneSdk.Test/Model/MessageLogEntryTests.cs
 src/TalonOneSdk.Test/Model/MessageLogRequestTests.cs
@@ -1716,6 +1728,7 @@ src/TalonOneSdk.Test/Model/NewWebhookTests.cs
 src/TalonOneSdk.Test/Model/NotificationActivationTests.cs
 src/TalonOneSdk.Test/Model/NotificationListItemTests.cs
 src/TalonOneSdk.Test/Model/NotificationTests.cs
+src/TalonOneSdk.Test/Model/OfTypeCheckEventBlockTests.cs
 src/TalonOneSdk.Test/Model/OktaEventPayloadDataTests.cs
 src/TalonOneSdk.Test/Model/OktaEventPayloadTests.cs
 src/TalonOneSdk.Test/Model/OktaEventTargetTests.cs
@@ -1769,7 +1782,6 @@ src/TalonOneSdk.Test/Model/ProductUnitAnalyticsTotalsTests.cs
 src/TalonOneSdk.Test/Model/ProfileAudiencesChangesTests.cs
 src/TalonOneSdk.Test/Model/ProjectedTierTests.cs
 src/TalonOneSdk.Test/Model/PromoteExperimentTests.cs
-src/TalonOneSdk.Test/Model/RedeemLoyaltyPointsBlock1ProgramTests.cs
 src/TalonOneSdk.Test/Model/RedeemLoyaltyPointsBlock1ValueTests.cs
 src/TalonOneSdk.Test/Model/RedeemLoyaltyPointsBlockTests.cs
 src/TalonOneSdk.Test/Model/RedeemReferralEffectPropsTests.cs
@@ -1969,9 +1981,7 @@ src/TalonOneSdk.Test/Model/UpdateExperimentVariantTests.cs
 src/TalonOneSdk.Test/Model/UpdateExportJobTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyCardRequestTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyCardTests.cs
-src/TalonOneSdk.Test/Model/UpdateLoyaltyPointsExpiryBlock1ProgramTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyPointsExpiryBlockTests.cs
-src/TalonOneSdk.Test/Model/UpdateLoyaltyProgramMembershipBlock1ProgramTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyProgramMembershipBlockTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyProgramTests.cs
 src/TalonOneSdk.Test/Model/UpdateLoyaltyProgramTierTests.cs
@@ -2004,6 +2014,8 @@ src/TalonOneSdk.Test/Model/WebhookBlockReferenceTests.cs
 src/TalonOneSdk.Test/Model/WebhookTests.cs
 src/TalonOneSdk.Test/Model/WebhookWithOutgoingIntegrationDetailsTests.cs
 src/TalonOneSdk.Test/Model/WillAwardGiveawayEffectPropsTests.cs
+src/TalonOneSdk.Test/Model/WithinCheckAttributeBlock1EndTests.cs
+src/TalonOneSdk.Test/Model/WithinCheckAttributeBlock1StartTests.cs
 src/TalonOneSdk.Test/Model/WithinCheckAttributeBlockTests.cs
 src/TalonOneSdk.Test/README.md
 src/TalonOneSdk.Test/TalonOneSdk.Test.csproj
@@ -2130,7 +2142,6 @@ src/TalonOneSdk/Model/AwardGiveawayEffectProps.cs
 src/TalonOneSdk/Model/AwardItemBlock.cs
 src/TalonOneSdk/Model/AwardLoyaltyPointsAllItemsTarget.cs
 src/TalonOneSdk/Model/AwardLoyaltyPointsBlock.cs
-src/TalonOneSdk/Model/AwardLoyaltyPointsBlock1Program.cs
 src/TalonOneSdk/Model/AwardLoyaltyPointsBlock1Value.cs
 src/TalonOneSdk/Model/AwardLoyaltyPointsBundleTarget.cs
 src/TalonOneSdk/Model/AwardLoyaltyPointsCartTarget.cs
@@ -2235,12 +2246,14 @@ src/TalonOneSdk/Model/ChangeProfilePassword.cs
 src/TalonOneSdk/Model/CheckAchievementBlock.cs
 src/TalonOneSdk/Model/CheckAttributeBlock.cs
 src/TalonOneSdk/Model/CheckAttributeBlockBase.cs
+src/TalonOneSdk/Model/CheckAttributeBlockBase1End.cs
+src/TalonOneSdk/Model/CheckAttributeBlockBase1Start.cs
 src/TalonOneSdk/Model/CheckAudienceBlock.cs
 src/TalonOneSdk/Model/CheckBudgetBlock.cs
 src/TalonOneSdk/Model/CheckCouponBlock.cs
 src/TalonOneSdk/Model/CheckEventBlock.cs
+src/TalonOneSdk/Model/CheckEventBlockBase.cs
 src/TalonOneSdk/Model/CheckLoyaltyBalanceBlock.cs
-src/TalonOneSdk/Model/CheckLoyaltyBalanceBlock1Program.cs
 src/TalonOneSdk/Model/CheckLoyaltyCardBlock.cs
 src/TalonOneSdk/Model/CheckReferralBlock.cs
 src/TalonOneSdk/Model/CheckTierBlock.cs
@@ -2249,6 +2262,7 @@ src/TalonOneSdk/Model/Collection.cs
 src/TalonOneSdk/Model/CollectionItem.cs
 src/TalonOneSdk/Model/CollectionWithoutPayload.cs
 src/TalonOneSdk/Model/ConfirmRisksRequest.cs
+src/TalonOneSdk/Model/ConnectedToSessionCheckEventBlock.cs
 src/TalonOneSdk/Model/Coupon.cs
 src/TalonOneSdk/Model/CouponCodeExpiringNotification.cs
 src/TalonOneSdk/Model/CouponCodeExpiringNotificationData.cs
@@ -2575,6 +2589,8 @@ src/TalonOneSdk/Model/ListCampaignStoreBudgetsStore.cs
 src/TalonOneSdk/Model/ListCatalogItems200Response.cs
 src/TalonOneSdk/Model/ListCheckAttributeBlock.cs
 src/TalonOneSdk/Model/ListExperiments200Response.cs
+src/TalonOneSdk/Model/ListExportJobLogs.cs
+src/TalonOneSdk/Model/ListExportJobs.cs
 src/TalonOneSdk/Model/ListGiveawaysPool200Response.cs
 src/TalonOneSdk/Model/ListStores200Response.cs
 src/TalonOneSdk/Model/ListWithCountCheckAttributeBlock.cs
@@ -2619,6 +2635,7 @@ src/TalonOneSdk/Model/LoyaltyPointsPendingToActiveNotification.cs
 src/TalonOneSdk/Model/LoyaltyPointsPendingToActiveNotificationPolicy.cs
 src/TalonOneSdk/Model/LoyaltyProgram.cs
 src/TalonOneSdk/Model/LoyaltyProgramBalance.cs
+src/TalonOneSdk/Model/LoyaltyProgramBlockReference.cs
 src/TalonOneSdk/Model/LoyaltyProgramEntity.cs
 src/TalonOneSdk/Model/LoyaltyProgramLedgers.cs
 src/TalonOneSdk/Model/LoyaltyProgramTransaction.cs
@@ -2639,6 +2656,7 @@ src/TalonOneSdk/Model/MCPOAuthTokenRequest.cs
 src/TalonOneSdk/Model/ManagementKey.cs
 src/TalonOneSdk/Model/ManagerConfig.cs
 src/TalonOneSdk/Model/MapSelectorStep.cs
+src/TalonOneSdk/Model/MaskedTime.cs
 src/TalonOneSdk/Model/MessageLogEntries.cs
 src/TalonOneSdk/Model/MessageLogEntry.cs
 src/TalonOneSdk/Model/MessageLogRequest.cs
@@ -2735,6 +2753,7 @@ src/TalonOneSdk/Model/NewWebhook.cs
 src/TalonOneSdk/Model/Notification.cs
 src/TalonOneSdk/Model/NotificationActivation.cs
 src/TalonOneSdk/Model/NotificationListItem.cs
+src/TalonOneSdk/Model/OfTypeCheckEventBlock.cs
 src/TalonOneSdk/Model/OktaEvent.cs
 src/TalonOneSdk/Model/OktaEventPayload.cs
 src/TalonOneSdk/Model/OktaEventPayloadData.cs
@@ -2789,7 +2808,6 @@ src/TalonOneSdk/Model/ProfileAudiencesChanges.cs
 src/TalonOneSdk/Model/ProjectedTier.cs
 src/TalonOneSdk/Model/PromoteExperiment.cs
 src/TalonOneSdk/Model/RedeemLoyaltyPointsBlock.cs
-src/TalonOneSdk/Model/RedeemLoyaltyPointsBlock1Program.cs
 src/TalonOneSdk/Model/RedeemLoyaltyPointsBlock1Value.cs
 src/TalonOneSdk/Model/RedeemReferralEffectProps.cs
 src/TalonOneSdk/Model/RedeemableCoupon.cs
@@ -2989,10 +3007,8 @@ src/TalonOneSdk/Model/UpdateExportJob.cs
 src/TalonOneSdk/Model/UpdateLoyaltyCard.cs
 src/TalonOneSdk/Model/UpdateLoyaltyCardRequest.cs
 src/TalonOneSdk/Model/UpdateLoyaltyPointsExpiryBlock.cs
-src/TalonOneSdk/Model/UpdateLoyaltyPointsExpiryBlock1Program.cs
 src/TalonOneSdk/Model/UpdateLoyaltyProgram.cs
 src/TalonOneSdk/Model/UpdateLoyaltyProgramMembershipBlock.cs
-src/TalonOneSdk/Model/UpdateLoyaltyProgramMembershipBlock1Program.cs
 src/TalonOneSdk/Model/UpdateLoyaltyProgramTier.cs
 src/TalonOneSdk/Model/UpdatePicklist.cs
 src/TalonOneSdk/Model/UpdatePriceType.cs
@@ -3024,5 +3040,7 @@ src/TalonOneSdk/Model/WebhookBlockReference.cs
 src/TalonOneSdk/Model/WebhookWithOutgoingIntegrationDetails.cs
 src/TalonOneSdk/Model/WillAwardGiveawayEffectProps.cs
 src/TalonOneSdk/Model/WithinCheckAttributeBlock.cs
+src/TalonOneSdk/Model/WithinCheckAttributeBlock1End.cs
+src/TalonOneSdk/Model/WithinCheckAttributeBlock1Start.cs
 src/TalonOneSdk/README.md
 src/TalonOneSdk/TalonOneSdk.csproj

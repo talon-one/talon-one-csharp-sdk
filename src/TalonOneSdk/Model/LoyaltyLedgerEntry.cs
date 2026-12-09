@@ -555,10 +555,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("eventID", loyaltyLedgerEntry.EventIDOption.Value.Value);
 
             if (loyaltyLedgerEntry.StartDateOption.IsSet)
-                writer.WriteString("startDate", loyaltyLedgerEntry.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", loyaltyLedgerEntry.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (loyaltyLedgerEntry.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", loyaltyLedgerEntry.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", loyaltyLedgerEntry.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (loyaltyLedgerEntry.UserIDOption.IsSet)
                 writer.WriteNumber("userID", loyaltyLedgerEntry.UserIDOption.Value.Value);

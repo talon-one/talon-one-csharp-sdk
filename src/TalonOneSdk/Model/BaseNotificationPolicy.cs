@@ -297,10 +297,8 @@ namespace TalonOneSdk.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             CouponCodeExpiringNotificationPolicy couponCodeExpiringNotificationPolicy = default;
             LoyaltyCardPointsExpiringNotificationPolicy loyaltyCardPointsExpiringNotificationPolicy = default;
@@ -317,62 +315,91 @@ namespace TalonOneSdk.Model
             TierUpgradeNotificationPolicy tierUpgradeNotificationPolicy = default;
             TierWillDowngradeNotificationPolicy tierWillDowngradeNotificationPolicy = default;
 
-            Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
-            while (utf8JsonReaderOneOf.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
             {
-                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
-                {
-                    Utf8JsonReader utf8JsonReaderCouponCodeExpiringNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<CouponCodeExpiringNotificationPolicy>(ref utf8JsonReaderCouponCodeExpiringNotificationPolicy, jsonSerializerOptions, out couponCodeExpiringNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyCardPointsExpiringNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyCardPointsExpiringNotificationPolicy>(ref utf8JsonReaderLoyaltyCardPointsExpiringNotificationPolicy, jsonSerializerOptions, out loyaltyCardPointsExpiringNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyPointsExpiringNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyPointsExpiringNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsExpiringNotificationPolicy, jsonSerializerOptions, out loyaltyPointsExpiringNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyPointsAddedDeductedNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyPointsAddedDeductedNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsAddedDeductedNotificationPolicy, jsonSerializerOptions, out loyaltyPointsAddedDeductedNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyCardPointsAddedDeductedNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyCardPointsAddedDeductedNotificationPolicy>(ref utf8JsonReaderLoyaltyCardPointsAddedDeductedNotificationPolicy, jsonSerializerOptions, out loyaltyCardPointsAddedDeductedNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyAddedDeductedPointsBalancesNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyAddedDeductedPointsBalancesNotificationPolicy>(ref utf8JsonReaderLoyaltyAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions, out loyaltyAddedDeductedPointsBalancesNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy>(ref utf8JsonReaderLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions, out loyaltyCardAddedDeductedPointsBalancesNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderCouponsNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<CouponsNotificationPolicy>(ref utf8JsonReaderCouponsNotificationPolicy, jsonSerializerOptions, out couponsNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderStrikethroughPriceNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<StrikethroughPriceNotificationPolicy>(ref utf8JsonReaderStrikethroughPriceNotificationPolicy, jsonSerializerOptions, out strikethroughPriceNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderLoyaltyPointsPendingToActiveNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<LoyaltyPointsPendingToActiveNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsPendingToActiveNotificationPolicy, jsonSerializerOptions, out loyaltyPointsPendingToActiveNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderCampaignNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<CampaignNotificationPolicy>(ref utf8JsonReaderCampaignNotificationPolicy, jsonSerializerOptions, out campaignNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderTierDowngradeNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TierDowngradeNotificationPolicy>(ref utf8JsonReaderTierDowngradeNotificationPolicy, jsonSerializerOptions, out tierDowngradeNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderTierUpgradeNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TierUpgradeNotificationPolicy>(ref utf8JsonReaderTierUpgradeNotificationPolicy, jsonSerializerOptions, out tierUpgradeNotificationPolicy);
-
-                    Utf8JsonReader utf8JsonReaderTierWillDowngradeNotificationPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TierWillDowngradeNotificationPolicy>(ref utf8JsonReaderTierWillDowngradeNotificationPolicy, jsonSerializerOptions, out tierWillDowngradeNotificationPolicy);
-                }
+                Utf8JsonReader utf8JsonReaderCouponCodeExpiringNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<CouponCodeExpiringNotificationPolicy>(ref utf8JsonReaderCouponCodeExpiringNotificationPolicy, jsonSerializerOptions, out couponCodeExpiringNotificationPolicy);
             }
 
-            while (utf8JsonReader.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyCardPointsExpiringNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyCardPointsExpiringNotificationPolicy>(ref utf8JsonReaderLoyaltyCardPointsExpiringNotificationPolicy, jsonSerializerOptions, out loyaltyCardPointsExpiringNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyPointsExpiringNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyPointsExpiringNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsExpiringNotificationPolicy, jsonSerializerOptions, out loyaltyPointsExpiringNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyPointsAddedDeductedNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyPointsAddedDeductedNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsAddedDeductedNotificationPolicy, jsonSerializerOptions, out loyaltyPointsAddedDeductedNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyCardPointsAddedDeductedNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyCardPointsAddedDeductedNotificationPolicy>(ref utf8JsonReaderLoyaltyCardPointsAddedDeductedNotificationPolicy, jsonSerializerOptions, out loyaltyCardPointsAddedDeductedNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyAddedDeductedPointsBalancesNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyAddedDeductedPointsBalancesNotificationPolicy>(ref utf8JsonReaderLoyaltyAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions, out loyaltyAddedDeductedPointsBalancesNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy>(ref utf8JsonReaderLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions, out loyaltyCardAddedDeductedPointsBalancesNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderCouponsNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<CouponsNotificationPolicy>(ref utf8JsonReaderCouponsNotificationPolicy, jsonSerializerOptions, out couponsNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderStrikethroughPriceNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<StrikethroughPriceNotificationPolicy>(ref utf8JsonReaderStrikethroughPriceNotificationPolicy, jsonSerializerOptions, out strikethroughPriceNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderLoyaltyPointsPendingToActiveNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<LoyaltyPointsPendingToActiveNotificationPolicy>(ref utf8JsonReaderLoyaltyPointsPendingToActiveNotificationPolicy, jsonSerializerOptions, out loyaltyPointsPendingToActiveNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderCampaignNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<CampaignNotificationPolicy>(ref utf8JsonReaderCampaignNotificationPolicy, jsonSerializerOptions, out campaignNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderTierDowngradeNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<TierDowngradeNotificationPolicy>(ref utf8JsonReaderTierDowngradeNotificationPolicy, jsonSerializerOptions, out tierDowngradeNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderTierUpgradeNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<TierUpgradeNotificationPolicy>(ref utf8JsonReaderTierUpgradeNotificationPolicy, jsonSerializerOptions, out tierUpgradeNotificationPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderTierWillDowngradeNotificationPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<TierWillDowngradeNotificationPolicy>(ref utf8JsonReaderTierWillDowngradeNotificationPolicy, jsonSerializerOptions, out tierWillDowngradeNotificationPolicy);
+            }
+
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -447,6 +474,90 @@ namespace TalonOneSdk.Model
         public override void Write(Utf8JsonWriter writer, BaseNotificationPolicy baseNotificationPolicy, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
+
+            if (baseNotificationPolicy.CouponCodeExpiringNotificationPolicy != null)
+            {
+                CouponCodeExpiringNotificationPolicyJsonConverter couponCodeExpiringNotificationPolicyJsonConverter = (CouponCodeExpiringNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.CouponCodeExpiringNotificationPolicy.GetType()));
+                couponCodeExpiringNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.CouponCodeExpiringNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyCardPointsExpiringNotificationPolicy != null)
+            {
+                LoyaltyCardPointsExpiringNotificationPolicyJsonConverter loyaltyCardPointsExpiringNotificationPolicyJsonConverter = (LoyaltyCardPointsExpiringNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyCardPointsExpiringNotificationPolicy.GetType()));
+                loyaltyCardPointsExpiringNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyCardPointsExpiringNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyPointsExpiringNotificationPolicy != null)
+            {
+                LoyaltyPointsExpiringNotificationPolicyJsonConverter loyaltyPointsExpiringNotificationPolicyJsonConverter = (LoyaltyPointsExpiringNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyPointsExpiringNotificationPolicy.GetType()));
+                loyaltyPointsExpiringNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyPointsExpiringNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyPointsAddedDeductedNotificationPolicy != null)
+            {
+                LoyaltyPointsAddedDeductedNotificationPolicyJsonConverter loyaltyPointsAddedDeductedNotificationPolicyJsonConverter = (LoyaltyPointsAddedDeductedNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyPointsAddedDeductedNotificationPolicy.GetType()));
+                loyaltyPointsAddedDeductedNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyPointsAddedDeductedNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyCardPointsAddedDeductedNotificationPolicy != null)
+            {
+                LoyaltyCardPointsAddedDeductedNotificationPolicyJsonConverter loyaltyCardPointsAddedDeductedNotificationPolicyJsonConverter = (LoyaltyCardPointsAddedDeductedNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyCardPointsAddedDeductedNotificationPolicy.GetType()));
+                loyaltyCardPointsAddedDeductedNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyCardPointsAddedDeductedNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyAddedDeductedPointsBalancesNotificationPolicy != null)
+            {
+                LoyaltyAddedDeductedPointsBalancesNotificationPolicyJsonConverter loyaltyAddedDeductedPointsBalancesNotificationPolicyJsonConverter = (LoyaltyAddedDeductedPointsBalancesNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyAddedDeductedPointsBalancesNotificationPolicy.GetType()));
+                loyaltyAddedDeductedPointsBalancesNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy != null)
+            {
+                LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyJsonConverter loyaltyCardAddedDeductedPointsBalancesNotificationPolicyJsonConverter = (LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy.GetType()));
+                loyaltyCardAddedDeductedPointsBalancesNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.CouponsNotificationPolicy != null)
+            {
+                CouponsNotificationPolicyJsonConverter couponsNotificationPolicyJsonConverter = (CouponsNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.CouponsNotificationPolicy.GetType()));
+                couponsNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.CouponsNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.StrikethroughPriceNotificationPolicy != null)
+            {
+                StrikethroughPriceNotificationPolicyJsonConverter strikethroughPriceNotificationPolicyJsonConverter = (StrikethroughPriceNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.StrikethroughPriceNotificationPolicy.GetType()));
+                strikethroughPriceNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.StrikethroughPriceNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.LoyaltyPointsPendingToActiveNotificationPolicy != null)
+            {
+                LoyaltyPointsPendingToActiveNotificationPolicyJsonConverter loyaltyPointsPendingToActiveNotificationPolicyJsonConverter = (LoyaltyPointsPendingToActiveNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.LoyaltyPointsPendingToActiveNotificationPolicy.GetType()));
+                loyaltyPointsPendingToActiveNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.LoyaltyPointsPendingToActiveNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.CampaignNotificationPolicy != null)
+            {
+                CampaignNotificationPolicyJsonConverter campaignNotificationPolicyJsonConverter = (CampaignNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.CampaignNotificationPolicy.GetType()));
+                campaignNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.CampaignNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.TierDowngradeNotificationPolicy != null)
+            {
+                TierDowngradeNotificationPolicyJsonConverter tierDowngradeNotificationPolicyJsonConverter = (TierDowngradeNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.TierDowngradeNotificationPolicy.GetType()));
+                tierDowngradeNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.TierDowngradeNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.TierUpgradeNotificationPolicy != null)
+            {
+                TierUpgradeNotificationPolicyJsonConverter tierUpgradeNotificationPolicyJsonConverter = (TierUpgradeNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.TierUpgradeNotificationPolicy.GetType()));
+                tierUpgradeNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.TierUpgradeNotificationPolicy, jsonSerializerOptions);
+            }
+
+            if (baseNotificationPolicy.TierWillDowngradeNotificationPolicy != null)
+            {
+                TierWillDowngradeNotificationPolicyJsonConverter tierWillDowngradeNotificationPolicyJsonConverter = (TierWillDowngradeNotificationPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(baseNotificationPolicy.TierWillDowngradeNotificationPolicy.GetType()));
+                tierWillDowngradeNotificationPolicyJsonConverter.WriteProperties(writer, baseNotificationPolicy.TierWillDowngradeNotificationPolicy, jsonSerializerOptions);
+            }
 
             WriteProperties(writer, baseNotificationPolicy, jsonSerializerOptions);
             writer.WriteEndObject();

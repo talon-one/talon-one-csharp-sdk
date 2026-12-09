@@ -356,10 +356,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", updateCouponBatch.ReservationLimitOption.Value.Value);
 
             if (updateCouponBatch.StartDateOption.IsSet)
-                writer.WriteString("startDate", updateCouponBatch.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", updateCouponBatch.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (updateCouponBatch.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", updateCouponBatch.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", updateCouponBatch.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (updateCouponBatch.AttributesOption.IsSet)
             {

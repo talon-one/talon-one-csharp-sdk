@@ -346,7 +346,7 @@ namespace TalonOneSdk.Model
             writer.WriteString("startedAt", exportJobLog.StartedAt.ToString(StartedAtFormat));
 
             if (exportJobLog.FinishedAtOption.IsSet)
-                writer.WriteString("finishedAt", exportJobLog.FinishedAtOption.Value.Value.ToString(FinishedAtFormat));
+            writer.WriteString("finishedAt", exportJobLog.FinishedAtOption.Value.Value.ToString(FinishedAtFormat));
         }
     }
 }

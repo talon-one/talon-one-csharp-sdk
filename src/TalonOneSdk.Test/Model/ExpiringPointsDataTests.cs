@@ -124,5 +124,14 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'ValidityDuration'
         }
+
+        /// <summary>
+        /// Test the property 'TransactionUUID'
+        /// </summary>
+        [Fact]
+        public void TransactionUUIDTest()
+        {
+            // TODO unit test for the property 'TransactionUUID'
+        }
     }
 }

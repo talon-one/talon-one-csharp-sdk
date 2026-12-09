@@ -115,14 +115,5 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'AllowConcurrentRuns'
         }
-
-        /// <summary>
-        /// Test the property 'OverrideFilename'
-        /// </summary>
-        [Fact]
-        public void OverrideFilenameTest()
-        {
-            // TODO unit test for the property 'OverrideFilename'
-        }
     }
 }

@@ -441,13 +441,13 @@ namespace TalonOneSdk.Model
             writer.WriteString("TransactionUUID", addedDeductedPointsBalancesAction.TransactionUUID);
 
             if (addedDeductedPointsBalancesAction.StartDateOption.IsSet)
-                writer.WriteString("StartDate", addedDeductedPointsBalancesAction.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("StartDate", addedDeductedPointsBalancesAction.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (addedDeductedPointsBalancesAction.ExpiryDateOption.IsSet)
-                writer.WriteString("ExpiryDate", addedDeductedPointsBalancesAction.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("ExpiryDate", addedDeductedPointsBalancesAction.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (addedDeductedPointsBalancesAction.CreatedOption.IsSet)
-                writer.WriteString("Created", addedDeductedPointsBalancesAction.CreatedOption.Value.Value.ToString(CreatedFormat));
+            writer.WriteString("Created", addedDeductedPointsBalancesAction.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (addedDeductedPointsBalancesAction.AwaitsActivationOption.IsSet)
                 writer.WriteBoolean("AwaitsActivation", addedDeductedPointsBalancesAction.AwaitsActivationOption.Value.Value);

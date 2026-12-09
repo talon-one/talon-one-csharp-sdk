@@ -471,13 +471,13 @@ namespace TalonOneSdk.Model
             writer.WriteString("createdAt", secondaryDeployment.CreatedAt.ToString(CreatedAtFormat));
 
             if (secondaryDeployment.ActiveAtOption.IsSet)
-                writer.WriteString("activeAt", secondaryDeployment.ActiveAtOption.Value.Value.ToString(ActiveAtFormat));
+            writer.WriteString("activeAt", secondaryDeployment.ActiveAtOption.Value.Value.ToString(ActiveAtFormat));
 
             if (secondaryDeployment.FailedAtOption.IsSet)
-                writer.WriteString("failedAt", secondaryDeployment.FailedAtOption.Value.Value.ToString(FailedAtFormat));
+            writer.WriteString("failedAt", secondaryDeployment.FailedAtOption.Value.Value.ToString(FailedAtFormat));
 
             if (secondaryDeployment.DeletedAtOption.IsSet)
-                writer.WriteString("deletedAt", secondaryDeployment.DeletedAtOption.Value.Value.ToString(DeletedAtFormat));
+            writer.WriteString("deletedAt", secondaryDeployment.DeletedAtOption.Value.Value.ToString(DeletedAtFormat));
         }
     }
 }

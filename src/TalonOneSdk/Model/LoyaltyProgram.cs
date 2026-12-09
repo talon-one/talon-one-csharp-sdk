@@ -1134,7 +1134,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("tiersExpirationPolicy", tiersExpirationPolicyRawValue);
             }
             if (loyaltyProgram.TierCycleStartDateOption.IsSet)
-                writer.WriteString("tierCycleStartDate", loyaltyProgram.TierCycleStartDateOption.Value.Value.ToString(TierCycleStartDateFormat));
+            writer.WriteString("tierCycleStartDate", loyaltyProgram.TierCycleStartDateOption.Value.Value.ToString(TierCycleStartDateFormat));
 
             if (loyaltyProgram.TiersExpireInOption.IsSet)
                 writer.WriteString("tiersExpireIn", loyaltyProgram.TiersExpireIn);

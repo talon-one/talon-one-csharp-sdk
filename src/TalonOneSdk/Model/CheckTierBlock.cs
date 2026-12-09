@@ -37,9 +37,10 @@ namespace TalonOneSdk.Model
         /// <param name="tier">The tier to check for.</param>
         /// <param name="id">Unique identifier for this block.</param>
         /// <param name="tags">Semantic labels attached to this block.</param>
+        /// <param name="program">The loyalty program to which the the tier belongs.</param>
         /// <param name="onFailure">Promotion blocks evaluated when this block fails or returns false.</param>
         [JsonConstructor]
-        public CheckTierBlock(string type, OperatorEnum @operator, string subledger, TierBlockReference tier, Option<string> id = default, Option<List<string>> tags = default, Option<List<Block>> onFailure = default)
+        public CheckTierBlock(string type, OperatorEnum @operator, string subledger, TierBlockReference tier, Option<string> id = default, Option<List<string>> tags = default, Option<LoyaltyProgramBlockReference> program = default, Option<List<Block>> onFailure = default)
         {
             Type = type;
             Operator = @operator;
@@ -47,6 +48,7 @@ namespace TalonOneSdk.Model
             Tier = tier;
             IdOption = id;
             TagsOption = tags;
+            ProgramOption = program;
             OnFailureOption = onFailure;
             OnCreated();
         }
@@ -179,6 +181,20 @@ namespace TalonOneSdk.Model
         public List<string> Tags { get { return this.TagsOption.Value; } }
 
         /// <summary>
+        /// Used to track the state of Program
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<LoyaltyProgramBlockReference> ProgramOption { get; }
+
+        /// <summary>
+        /// The loyalty program to which the the tier belongs.
+        /// </summary>
+        /// <value>The loyalty program to which the the tier belongs.</value>
+        [JsonPropertyName("program")]
+        public LoyaltyProgramBlockReference Program { get { return this.ProgramOption.Value; } }
+
+        /// <summary>
         /// Used to track the state of OnFailure
         /// </summary>
         [JsonIgnore]
@@ -212,6 +228,7 @@ namespace TalonOneSdk.Model
             sb.Append("  Tier: ").Append(Tier).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Program: ").Append(Program).Append("\n");
             sb.Append("  OnFailure: ").Append(OnFailure).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -267,6 +284,7 @@ namespace TalonOneSdk.Model
             Option<TierBlockReference> tier = default;
             Option<string> id = default;
             Option<List<string>> tags = default;
+            Option<LoyaltyProgramBlockReference> program = default;
             Option<List<Block>> onFailure = default;
 
             while (utf8JsonReader.Read())
@@ -309,6 +327,9 @@ namespace TalonOneSdk.Model
                         case "tags":
                             tags = new Option<List<string>>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "program":
+                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "onFailure":
                             onFailure = new Option<List<Block>>(JsonSerializer.Deserialize<List<Block>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -342,7 +363,7 @@ namespace TalonOneSdk.Model
             if (tier.IsSet && tier.Value == null)
                 throw new JsonException("Property is not nullable for class CheckTierBlock: tier.");
 
-            return new CheckTierBlock(type.Value, varOperator.Value.Value, subledger.Value, tier.Value, id, tags, onFailure);
+            return new CheckTierBlock(type.Value, varOperator.Value.Value, subledger.Value, tier.Value, id, tags, program, onFailure);
         }
 
         /// <summary>
@@ -391,6 +412,11 @@ namespace TalonOneSdk.Model
             {
                 writer.WritePropertyName("tags");
                 JsonSerializer.Serialize(writer, checkTierBlock.Tags, jsonSerializerOptions);
+            }
+            if (checkTierBlock.ProgramOption.IsSet)
+            {
+                writer.WritePropertyName("program");
+                JsonSerializer.Serialize(writer, checkTierBlock.Program, jsonSerializerOptions);
             }
             if (checkTierBlock.OnFailureOption.IsSet)
             {

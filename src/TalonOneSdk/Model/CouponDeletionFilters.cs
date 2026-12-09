@@ -561,16 +561,16 @@ namespace TalonOneSdk.Model
         public void WriteProperties(Utf8JsonWriter writer, CouponDeletionFilters couponDeletionFilters, JsonSerializerOptions jsonSerializerOptions)
         {
             if (couponDeletionFilters.CreatedBeforeOption.IsSet)
-                writer.WriteString("createdBefore", couponDeletionFilters.CreatedBeforeOption.Value.Value.ToString(CreatedBeforeFormat));
+            writer.WriteString("createdBefore", couponDeletionFilters.CreatedBeforeOption.Value.Value.ToString(CreatedBeforeFormat));
 
             if (couponDeletionFilters.CreatedAfterOption.IsSet)
-                writer.WriteString("createdAfter", couponDeletionFilters.CreatedAfterOption.Value.Value.ToString(CreatedAfterFormat));
+            writer.WriteString("createdAfter", couponDeletionFilters.CreatedAfterOption.Value.Value.ToString(CreatedAfterFormat));
 
             if (couponDeletionFilters.StartsAfterOption.IsSet)
-                writer.WriteString("startsAfter", couponDeletionFilters.StartsAfterOption.Value.Value.ToString(StartsAfterFormat));
+            writer.WriteString("startsAfter", couponDeletionFilters.StartsAfterOption.Value.Value.ToString(StartsAfterFormat));
 
             if (couponDeletionFilters.StartsBeforeOption.IsSet)
-                writer.WriteString("startsBefore", couponDeletionFilters.StartsBeforeOption.Value.Value.ToString(StartsBeforeFormat));
+            writer.WriteString("startsBefore", couponDeletionFilters.StartsBeforeOption.Value.Value.ToString(StartsBeforeFormat));
 
             if (couponDeletionFilters.ValidOption.IsSet)
             {
@@ -599,10 +599,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("referralId", couponDeletionFilters.ReferralIdOption.Value.Value);
 
             if (couponDeletionFilters.ExpiresAfterOption.IsSet)
-                writer.WriteString("expiresAfter", couponDeletionFilters.ExpiresAfterOption.Value.Value.ToString(ExpiresAfterFormat));
+            writer.WriteString("expiresAfter", couponDeletionFilters.ExpiresAfterOption.Value.Value.ToString(ExpiresAfterFormat));
 
             if (couponDeletionFilters.ExpiresBeforeOption.IsSet)
-                writer.WriteString("expiresBefore", couponDeletionFilters.ExpiresBeforeOption.Value.Value.ToString(ExpiresBeforeFormat));
+            writer.WriteString("expiresBefore", couponDeletionFilters.ExpiresBeforeOption.Value.Value.ToString(ExpiresBeforeFormat));
         }
     }
 }

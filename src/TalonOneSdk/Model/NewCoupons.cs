@@ -606,10 +606,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", newCoupons.ReservationLimitOption.Value.Value);
 
             if (newCoupons.StartDateOption.IsSet)
-                writer.WriteString("startDate", newCoupons.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", newCoupons.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (newCoupons.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", newCoupons.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", newCoupons.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (newCoupons.LimitsOption.IsSet)
             {

@@ -401,13 +401,13 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("progressTrackerId", customerAchievementHistoryEntry.ProgressTrackerId);
 
             if (customerAchievementHistoryEntry.StartDateOption.IsSet)
-                writer.WriteString("startDate", customerAchievementHistoryEntry.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", customerAchievementHistoryEntry.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (customerAchievementHistoryEntry.CompletionDateOption.IsSet)
-                writer.WriteString("completionDate", customerAchievementHistoryEntry.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
+            writer.WriteString("completionDate", customerAchievementHistoryEntry.CompletionDateOption.Value.Value.ToString(CompletionDateFormat));
 
             if (customerAchievementHistoryEntry.EndDateOption.IsSet)
-                writer.WriteString("endDate", customerAchievementHistoryEntry.EndDateOption.Value.Value.ToString(EndDateFormat));
+            writer.WriteString("endDate", customerAchievementHistoryEntry.EndDateOption.Value.Value.ToString(EndDateFormat));
         }
     }
 }

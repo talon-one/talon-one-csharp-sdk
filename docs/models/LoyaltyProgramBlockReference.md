@@ -1,5 +1,4 @@
-# TalonOneSdk.Model.UpdateLoyaltyProgramMembershipBlock1Program
-The loyalty program the customer joins.
+# TalonOneSdk.Model.LoyaltyProgramBlockReference
 
 ## Properties
 

@@ -470,7 +470,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("NextTier", tierWillDowngradeData.NextTier);
 
             if (tierWillDowngradeData.TierExpirationDateOption.IsSet)
-                writer.WriteString("TierExpirationDate", tierWillDowngradeData.TierExpirationDateOption.Value.Value.ToString(TierExpirationDateFormat));
+            writer.WriteString("TierExpirationDate", tierWillDowngradeData.TierExpirationDateOption.Value.Value.ToString(TierExpirationDateFormat));
 
             if (tierWillDowngradeData.SourceOption.IsSet)
             {

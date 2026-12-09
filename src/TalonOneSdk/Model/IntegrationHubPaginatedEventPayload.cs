@@ -242,7 +242,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("Data");
             JsonSerializer.Serialize(writer, integrationHubPaginatedEventPayload.Data, jsonSerializerOptions);
             if (integrationHubPaginatedEventPayload.BatchedAtOption.IsSet)
-                writer.WriteString("BatchedAt", integrationHubPaginatedEventPayload.BatchedAtOption.Value.Value.ToString(BatchedAtFormat));
+            writer.WriteString("BatchedAt", integrationHubPaginatedEventPayload.BatchedAtOption.Value.Value.ToString(BatchedAtFormat));
         }
     }
 }

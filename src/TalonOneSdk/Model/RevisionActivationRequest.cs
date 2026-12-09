@@ -202,7 +202,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("userIds");
             JsonSerializer.Serialize(writer, revisionActivationRequest.UserIds, jsonSerializerOptions);
             if (revisionActivationRequest.ActivateAtOption.IsSet)
-                writer.WriteString("activateAt", revisionActivationRequest.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
+            writer.WriteString("activateAt", revisionActivationRequest.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
         }
     }
 }

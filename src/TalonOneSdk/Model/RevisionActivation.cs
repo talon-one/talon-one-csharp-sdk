@@ -176,7 +176,7 @@ namespace TalonOneSdk.Model
         public void WriteProperties(Utf8JsonWriter writer, RevisionActivation revisionActivation, JsonSerializerOptions jsonSerializerOptions)
         {
             if (revisionActivation.ActivateAtOption.IsSet)
-                writer.WriteString("activateAt", revisionActivation.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
+            writer.WriteString("activateAt", revisionActivation.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
         }
     }
 }

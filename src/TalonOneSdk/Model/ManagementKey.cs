@@ -404,7 +404,7 @@ namespace TalonOneSdk.Model
                 writer.WriteBoolean("disabled", managementKey.DisabledOption.Value.Value);
 
             if (managementKey.LastUsedOption.IsSet)
-                writer.WriteString("lastUsed", managementKey.LastUsedOption.Value.Value.ToString(LastUsedFormat));
+            writer.WriteString("lastUsed", managementKey.LastUsedOption.Value.Value.ToString(LastUsedFormat));
         }
     }
 }

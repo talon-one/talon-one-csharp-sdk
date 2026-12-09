@@ -666,10 +666,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("activationPolicy", activationPolicyRawValue);
             }
             if (createAchievementV2.FixedStartDateOption.IsSet)
-                writer.WriteString("fixedStartDate", createAchievementV2.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
+            writer.WriteString("fixedStartDate", createAchievementV2.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
 
             if (createAchievementV2.EndDateOption.IsSet)
-                writer.WriteString("endDate", createAchievementV2.EndDateOption.Value.Value.ToString(EndDateFormat));
+            writer.WriteString("endDate", createAchievementV2.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (createAchievementV2.AllowRollbackAfterCompletionOption.IsSet)
                 writer.WriteBoolean("allowRollbackAfterCompletion", createAchievementV2.AllowRollbackAfterCompletionOption.Value.Value);

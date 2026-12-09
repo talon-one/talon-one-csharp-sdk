@@ -289,10 +289,10 @@ namespace TalonOneSdk.Model
                 JsonSerializer.Serialize(writer, updateReferralBatch.Attributes, jsonSerializerOptions);
             }
             if (updateReferralBatch.StartDateOption.IsSet)
-                writer.WriteString("startDate", updateReferralBatch.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", updateReferralBatch.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (updateReferralBatch.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", updateReferralBatch.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", updateReferralBatch.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (updateReferralBatch.UsageLimitOption.IsSet)
                 writer.WriteNumber("usageLimit", updateReferralBatch.UsageLimitOption.Value.Value);

@@ -290,7 +290,7 @@ namespace TalonOneSdk.Model
             writer.WriteString("sku", analyticsSKU.Sku);
 
             if (analyticsSKU.LastUpdatedOption.IsSet)
-                writer.WriteString("lastUpdated", analyticsSKU.LastUpdatedOption.Value.Value.ToString(LastUpdatedFormat));
+            writer.WriteString("lastUpdated", analyticsSKU.LastUpdatedOption.Value.Value.ToString(LastUpdatedFormat));
 
             if (analyticsSKU.CatalogIdOption.IsSet)
                 writer.WriteNumber("catalogId", analyticsSKU.CatalogIdOption.Value.Value);

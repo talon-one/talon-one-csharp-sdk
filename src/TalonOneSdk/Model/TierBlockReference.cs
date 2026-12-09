@@ -69,20 +69,20 @@ namespace TalonOneSdk.Model
         /// <value>The minimum amount of points required to enter the tier.</value>
         /* <example>150</example> */
         [JsonPropertyName("minPoints")]
-        public decimal MinPoints { get; set; }
+        public decimal MinPoints { get; }
 
         /// <summary>
         /// Used to track the state of UpperLimit
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<decimal?> UpperLimitOption { get; private set; }
+        public Option<decimal?> UpperLimitOption { get; }
 
         /// <summary>
         /// Gets or Sets UpperLimit
         /// </summary>
         [JsonPropertyName("upperLimit")]
-        public decimal? UpperLimit { get { return this.UpperLimitOption.Value; } set { this.UpperLimitOption = new Option<decimal?>(value); } }
+        public decimal? UpperLimit { get { return this.UpperLimitOption.Value; } }
 
         /// <summary>
         /// Gets or Sets additional properties

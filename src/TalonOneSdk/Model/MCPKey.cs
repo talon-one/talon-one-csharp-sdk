@@ -352,7 +352,7 @@ namespace TalonOneSdk.Model
                 writer.WriteBoolean("disabled", mCPKey.DisabledOption.Value.Value);
 
             if (mCPKey.LastUsedOption.IsSet)
-                writer.WriteString("lastUsed", mCPKey.LastUsedOption.Value.Value.ToString(LastUsedFormat));
+            writer.WriteString("lastUsed", mCPKey.LastUsedOption.Value.Value.ToString(LastUsedFormat));
         }
     }
 }

@@ -444,7 +444,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", newReward.ValidityDuration);
 
             if (newReward.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", newReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", newReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

@@ -296,7 +296,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("previousTierName", changeLoyaltyTierLevelEffectProps.PreviousTierName);
 
             if (changeLoyaltyTierLevelEffectProps.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", changeLoyaltyTierLevelEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", changeLoyaltyTierLevelEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

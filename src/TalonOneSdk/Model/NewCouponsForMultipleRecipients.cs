@@ -438,10 +438,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", newCouponsForMultipleRecipients.ReservationLimitOption.Value.Value);
 
             if (newCouponsForMultipleRecipients.StartDateOption.IsSet)
-                writer.WriteString("startDate", newCouponsForMultipleRecipients.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", newCouponsForMultipleRecipients.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (newCouponsForMultipleRecipients.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", newCouponsForMultipleRecipients.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", newCouponsForMultipleRecipients.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (newCouponsForMultipleRecipients.BatchIdOption.IsSet)
                 writer.WriteString("batchId", newCouponsForMultipleRecipients.BatchId);
