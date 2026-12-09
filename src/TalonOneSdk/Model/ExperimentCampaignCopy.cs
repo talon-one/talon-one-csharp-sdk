@@ -297,10 +297,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", experimentCampaignCopy.Description);
 
             if (experimentCampaignCopy.StartTimeOption.IsSet)
-                writer.WriteString("startTime", experimentCampaignCopy.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+            writer.WriteString("startTime", experimentCampaignCopy.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (experimentCampaignCopy.EndTimeOption.IsSet)
-                writer.WriteString("endTime", experimentCampaignCopy.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+            writer.WriteString("endTime", experimentCampaignCopy.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (experimentCampaignCopy.TagsOption.IsSet)
             {

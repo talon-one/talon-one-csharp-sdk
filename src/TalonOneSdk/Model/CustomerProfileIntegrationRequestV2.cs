@@ -35,14 +35,16 @@ namespace TalonOneSdk.Model
         /// <param name="evaluableCampaignIds">When using the &#x60;dry&#x60; query parameter, use this property to list the campaign to be evaluated by the Rule Engine.  These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them. </param>
         /// <param name="responseContent">Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints. </param>
         /// <param name="audiencesChanges">Audiences memberships changes for this profile.</param>
+        /// <param name="loyaltyCards">The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the &#x60;runRuleEngine&#x60; query  parameter is &#x60;true&#x60;. Otherwise, the request fails with a &#x60;400&#x60; error. </param>
         /// <param name="rewardIntegrationIds">The integration IDs of the unlocked rewards that can be used in this request. </param>
         [JsonConstructor]
-        public CustomerProfileIntegrationRequestV2(Option<Dictionary<string, Object>> attributes = default, Option<List<long>> evaluableCampaignIds = default, Option<List<CustomerProfileIntegrationRequestV2.ResponseContentEnum>> responseContent = default, Option<ProfileAudiencesChanges> audiencesChanges = default, Option<List<string>> rewardIntegrationIds = default)
+        public CustomerProfileIntegrationRequestV2(Option<Dictionary<string, Object>> attributes = default, Option<List<long>> evaluableCampaignIds = default, Option<List<CustomerProfileIntegrationRequestV2.ResponseContentEnum>> responseContent = default, Option<ProfileAudiencesChanges> audiencesChanges = default, Option<List<string>> loyaltyCards = default, Option<List<string>> rewardIntegrationIds = default)
         {
             AttributesOption = attributes;
             EvaluableCampaignIdsOption = evaluableCampaignIds;
             ResponseContentOption = responseContent;
             AudiencesChangesOption = audiencesChanges;
+            LoyaltyCardsOption = loyaltyCards;
             RewardIntegrationIdsOption = rewardIntegrationIds;
             OnCreated();
         }
@@ -273,6 +275,21 @@ namespace TalonOneSdk.Model
         public ProfileAudiencesChanges AudiencesChanges { get { return this.AudiencesChangesOption.Value; } set { this.AudiencesChangesOption = new Option<ProfileAudiencesChanges>(value); } }
 
         /// <summary>
+        /// Used to track the state of LoyaltyCards
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>> LoyaltyCardsOption { get; private set; }
+
+        /// <summary>
+        /// The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the &#x60;runRuleEngine&#x60; query  parameter is &#x60;true&#x60;. Otherwise, the request fails with a &#x60;400&#x60; error. 
+        /// </summary>
+        /// <value>The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the &#x60;runRuleEngine&#x60; query  parameter is &#x60;true&#x60;. Otherwise, the request fails with a &#x60;400&#x60; error. </value>
+        /* <example>[loyalty-card-1]</example> */
+        [JsonPropertyName("loyaltyCards")]
+        public List<string> LoyaltyCards { get { return this.LoyaltyCardsOption.Value; } set { this.LoyaltyCardsOption = new Option<List<string>>(value); } }
+
+        /// <summary>
         /// Used to track the state of RewardIntegrationIds
         /// </summary>
         [JsonIgnore]
@@ -305,6 +322,7 @@ namespace TalonOneSdk.Model
             sb.Append("  EvaluableCampaignIds: ").Append(EvaluableCampaignIds).Append("\n");
             sb.Append("  ResponseContent: ").Append(ResponseContent).Append("\n");
             sb.Append("  AudiencesChanges: ").Append(AudiencesChanges).Append("\n");
+            sb.Append("  LoyaltyCards: ").Append(LoyaltyCards).Append("\n");
             sb.Append("  RewardIntegrationIds: ").Append(RewardIntegrationIds).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -358,6 +376,7 @@ namespace TalonOneSdk.Model
             Option<List<long>> evaluableCampaignIds = default;
             Option<List<CustomerProfileIntegrationRequestV2.ResponseContentEnum>> responseContent = default;
             Option<ProfileAudiencesChanges> audiencesChanges = default;
+            Option<List<string>> loyaltyCards = default;
             Option<List<string>> rewardIntegrationIds = default;
 
             while (utf8JsonReader.Read())
@@ -408,6 +427,9 @@ namespace TalonOneSdk.Model
                         case "audiencesChanges":
                             audiencesChanges = new Option<ProfileAudiencesChanges>(JsonSerializer.Deserialize<ProfileAudiencesChanges>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "loyaltyCards":
+                            loyaltyCards = new Option<List<string>>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "rewardIntegrationIds":
                             rewardIntegrationIds = new Option<List<string>>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -417,7 +439,7 @@ namespace TalonOneSdk.Model
                 }
             }
 
-            return new CustomerProfileIntegrationRequestV2(attributes, evaluableCampaignIds, responseContent, audiencesChanges, rewardIntegrationIds);
+            return new CustomerProfileIntegrationRequestV2(attributes, evaluableCampaignIds, responseContent, audiencesChanges, loyaltyCards, rewardIntegrationIds);
         }
 
         /// <summary>
@@ -466,6 +488,11 @@ namespace TalonOneSdk.Model
             {
                 writer.WritePropertyName("audiencesChanges");
                 JsonSerializer.Serialize(writer, customerProfileIntegrationRequestV2.AudiencesChanges, jsonSerializerOptions);
+            }
+            if (customerProfileIntegrationRequestV2.LoyaltyCardsOption.IsSet)
+            {
+                writer.WritePropertyName("loyaltyCards");
+                JsonSerializer.Serialize(writer, customerProfileIntegrationRequestV2.LoyaltyCards, jsonSerializerOptions);
             }
             if (customerProfileIntegrationRequestV2.RewardIntegrationIdsOption.IsSet)
             {

@@ -487,10 +487,10 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("usageCounter", referral.UsageCounter);
 
             if (referral.StartDateOption.IsSet)
-                writer.WriteString("startDate", referral.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", referral.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (referral.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", referral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", referral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (referral.FriendProfileIntegrationIdOption.IsSet)
                 writer.WriteString("friendProfileIntegrationId", referral.FriendProfileIntegrationId);

@@ -357,7 +357,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("state", stateRawValue);
             }
             if (updateAccount.PlanExpiresOption.IsSet)
-                writer.WriteString("planExpires", updateAccount.PlanExpiresOption.Value.Value.ToString(PlanExpiresFormat));
+            writer.WriteString("planExpires", updateAccount.PlanExpiresOption.Value.Value.ToString(PlanExpiresFormat));
         }
     }
 }

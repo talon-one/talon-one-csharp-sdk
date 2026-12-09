@@ -647,7 +647,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("planName", account.PlanName);
 
             if (account.PlanExpiresOption.IsSet)
-                writer.WriteString("planExpires", account.PlanExpiresOption.Value.Value.ToString(PlanExpiresFormat));
+            writer.WriteString("planExpires", account.PlanExpiresOption.Value.Value.ToString(PlanExpiresFormat));
 
             if (account.ApplicationLimitOption.IsSet)
                 writer.WriteNumber("applicationLimit", account.ApplicationLimitOption.Value.Value);

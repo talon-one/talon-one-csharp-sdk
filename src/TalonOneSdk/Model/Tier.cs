@@ -466,10 +466,10 @@ namespace TalonOneSdk.Model
             writer.WriteString("name", tier.Name);
 
             if (tier.StartDateOption.IsSet)
-                writer.WriteString("startDate", tier.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", tier.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (tier.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", tier.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", tier.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (tier.DowngradePolicyOption.IsSet)
             {

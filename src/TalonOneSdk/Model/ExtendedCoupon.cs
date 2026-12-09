@@ -731,10 +731,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", extendedCoupon.ReservationLimitOption.Value.Value);
 
             if (extendedCoupon.StartDateOption.IsSet)
-                writer.WriteString("startDate", extendedCoupon.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", extendedCoupon.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (extendedCoupon.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", extendedCoupon.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", extendedCoupon.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (extendedCoupon.LimitsOption.IsSet)
             {

@@ -674,10 +674,10 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("referencedByCampaigns");
             JsonSerializer.Serialize(writer, customerAchievement.ReferencedByCampaigns, jsonSerializerOptions);
             if (customerAchievement.FixedStartDateOption.IsSet)
-                writer.WriteString("fixedStartDate", customerAchievement.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
+            writer.WriteString("fixedStartDate", customerAchievement.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
 
             if (customerAchievement.EndDateOption.IsSet)
-                writer.WriteString("endDate", customerAchievement.EndDateOption.Value.Value.ToString(EndDateFormat));
+            writer.WriteString("endDate", customerAchievement.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (customerAchievement.CampaignIdOption.IsSet)
                 writer.WriteNumber("campaignId", customerAchievement.CampaignIdOption.Value.Value);

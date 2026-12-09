@@ -66,7 +66,12 @@ namespace TalonOneSdk.Model
             /// <summary>
             /// Enum StrikethroughPrice for value: StrikethroughPrice
             /// </summary>
-            StrikethroughPrice = 1
+            StrikethroughPrice = 1,
+
+            /// <summary>
+            /// Enum PriceAdjustment for value: PriceAdjustment
+            /// </summary>
+            PriceAdjustment = 2
         }
 
         /// <summary>
@@ -80,6 +85,9 @@ namespace TalonOneSdk.Model
             if (value.Equals("StrikethroughPrice"))
                 return NotificationTypeEnum.StrikethroughPrice;
 
+            if (value.Equals("PriceAdjustment"))
+                return NotificationTypeEnum.PriceAdjustment;
+
             throw new NotImplementedException($"Could not convert value to type NotificationTypeEnum: '{value}'");
         }
 
@@ -92,6 +100,9 @@ namespace TalonOneSdk.Model
         {
             if (value.Equals("StrikethroughPrice"))
                 return NotificationTypeEnum.StrikethroughPrice;
+
+            if (value.Equals("PriceAdjustment"))
+                return NotificationTypeEnum.PriceAdjustment;
 
             return null;
         }
@@ -107,6 +118,9 @@ namespace TalonOneSdk.Model
             if (value == NotificationTypeEnum.StrikethroughPrice)
                 return "StrikethroughPrice";
 
+            if (value == NotificationTypeEnum.PriceAdjustment)
+                return "PriceAdjustment";
+
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
@@ -114,6 +128,7 @@ namespace TalonOneSdk.Model
         /// The type of notification.
         /// </summary>
         /// <value>The type of notification.</value>
+        /* <example>StrikethroughPrice</example> */
         [JsonPropertyName("NotificationType")]
         public NotificationTypeEnum NotificationType { get; set; }
 
@@ -488,7 +503,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("version", varVersionRawValue);
             }
             if (strikethroughPriceNotification.ValidFromOption.IsSet)
-                writer.WriteString("validFrom", strikethroughPriceNotification.ValidFromOption.Value.Value.ToString(ValidFromFormat));
+            writer.WriteString("validFrom", strikethroughPriceNotification.ValidFromOption.Value.Value.ToString(ValidFromFormat));
         }
     }
 }

@@ -33,7 +33,7 @@ namespace TalonOneSdk.Model
         /// </summary>
         /// <param name="type">Identifies the block variant and determines which additional properties are present in it.</param>
         /// <param name="operator">&#x60;setTo&#x60; sets the expiry to an exact date; &#x60;laterBy&#x60; extends the current expiry by a relative duration.</param>
-        /// <param name="program">program</param>
+        /// <param name="program">The loyalty program whose points&#39; expiry is changed.</param>
         /// <param name="recipient">The customer profile whose points are affected. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program.</param>
         /// <param name="subledger">The name of the subledger whose points&#39; expiry is changed. Can be empty if this block targets the loyalty program&#39;s main ledger instead of a subledger.</param>
         /// <param name="id">Unique identifier for this block.</param>
@@ -41,7 +41,7 @@ namespace TalonOneSdk.Model
         /// <param name="value">An absolute expiry date (ISO 8601) when &#x60;operator&#x60; is &#x60;setTo&#x60;, or a relative duration (e.g. &#x60;30D&#x60;) when &#x60;operator&#x60; is &#x60;laterBy&#x60;.</param>
         /// <param name="onFailure">Blocks evaluated when this block fails or returns false.</param>
         [JsonConstructor]
-        public UpdateLoyaltyPointsExpiryBlock(string type, OperatorEnum @operator, UpdateLoyaltyPointsExpiryBlock1Program program, RecipientEnum recipient, string subledger, Option<string> id = default, Option<List<string>> tags = default, Object value = default, Option<List<Block>> onFailure = default)
+        public UpdateLoyaltyPointsExpiryBlock(string type, OperatorEnum @operator, LoyaltyProgramBlockReference program, RecipientEnum recipient, string subledger, Option<string> id = default, Option<List<string>> tags = default, Object value = default, Option<List<Block>> onFailure = default)
         {
             Type = type;
             Operator = @operator;
@@ -215,10 +215,11 @@ namespace TalonOneSdk.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// Gets or Sets Program
+        /// The loyalty program whose points&#39; expiry is changed.
         /// </summary>
+        /// <value>The loyalty program whose points&#39; expiry is changed.</value>
         [JsonPropertyName("program")]
-        public UpdateLoyaltyPointsExpiryBlock1Program Program { get; set; }
+        public LoyaltyProgramBlockReference Program { get; set; }
 
         /// <summary>
         /// The name of the subledger whose points&#39; expiry is changed. Can be empty if this block targets the loyalty program&#39;s main ledger instead of a subledger.
@@ -352,7 +353,7 @@ namespace TalonOneSdk.Model
 
             Option<string> type = default;
             Option<UpdateLoyaltyPointsExpiryBlock.OperatorEnum?> varOperator = default;
-            Option<UpdateLoyaltyPointsExpiryBlock1Program> program = default;
+            Option<LoyaltyProgramBlockReference> program = default;
             Option<UpdateLoyaltyPointsExpiryBlock.RecipientEnum?> recipient = default;
             Option<string> subledger = default;
             Option<string> id = default;
@@ -389,7 +390,7 @@ namespace TalonOneSdk.Model
                             }
                             break;
                         case "program":
-                            program = new Option<UpdateLoyaltyPointsExpiryBlock1Program>(JsonSerializer.Deserialize<UpdateLoyaltyPointsExpiryBlock1Program>(ref utf8JsonReader, jsonSerializerOptions));
+                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "recipient":
                             string recipientRawValue = utf8JsonReader.GetString();

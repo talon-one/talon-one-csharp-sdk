@@ -38,9 +38,10 @@ namespace TalonOneSdk.Model
         /// <param name="target">target</param>
         /// <param name="id">Unique identifier for this block.</param>
         /// <param name="tags">Semantic labels attached to this block.</param>
+        /// <param name="scope">The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.</param>
         /// <param name="excludedFromPriceHistory">When set to &#x60;true&#x60;, the applied discount is excluded from the item&#39;s [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history).</param>
         [JsonConstructor]
-        public AwardDiscountBlock(string type, string name, AwardDiscountBlock1Value value, bool partial, AwardDiscountTarget target, Option<string> id = default, Option<List<string>> tags = default, Option<bool?> excludedFromPriceHistory = default)
+        public AwardDiscountBlock(string type, string name, AwardDiscountBlock1Value value, bool partial, AwardDiscountTarget target, Option<string> id = default, Option<List<string>> tags = default, Option<ScopeEnum?> scope = default, Option<bool?> excludedFromPriceHistory = default)
         {
             Type = type;
             Name = name;
@@ -49,11 +50,108 @@ namespace TalonOneSdk.Model
             Target = target;
             IdOption = id;
             TagsOption = tags;
+            ScopeOption = scope;
             ExcludedFromPriceHistoryOption = excludedFromPriceHistory;
             OnCreated();
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.
+        /// </summary>
+        /// <value>The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.</value>
+        public enum ScopeEnum
+        {
+            /// <summary>
+            /// Enum Item for value: item
+            /// </summary>
+            Item = 1,
+
+            /// <summary>
+            /// Enum Cart for value: cart
+            /// </summary>
+            Cart = 2,
+
+            /// <summary>
+            /// Enum AdditionalCost for value: additionalCost
+            /// </summary>
+            AdditionalCost = 3
+        }
+
+        /// <summary>
+        /// Returns a <see cref="ScopeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static ScopeEnum ScopeEnumFromString(string value)
+        {
+            if (value.Equals("item"))
+                return ScopeEnum.Item;
+
+            if (value.Equals("cart"))
+                return ScopeEnum.Cart;
+
+            if (value.Equals("additionalCost"))
+                return ScopeEnum.AdditionalCost;
+
+            throw new NotImplementedException($"Could not convert value to type ScopeEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="ScopeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static ScopeEnum? ScopeEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("item"))
+                return ScopeEnum.Item;
+
+            if (value.Equals("cart"))
+                return ScopeEnum.Cart;
+
+            if (value.Equals("additionalCost"))
+                return ScopeEnum.AdditionalCost;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="ScopeEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string ScopeEnumToJsonValue(ScopeEnum? value)
+        {
+            if (value == ScopeEnum.Item)
+                return "item";
+
+            if (value == ScopeEnum.Cart)
+                return "cart";
+
+            if (value == ScopeEnum.AdditionalCost)
+                return "additionalCost";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of Scope
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ScopeEnum?> ScopeOption { get; private set; }
+
+        /// <summary>
+        /// The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.
+        /// </summary>
+        /// <value>The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.</value>
+        /* <example>cart</example> */
+        [JsonPropertyName("scope")]
+        public ScopeEnum? Scope { get { return this.ScopeOption.Value; } set { this.ScopeOption = new Option<ScopeEnum?>(value); } }
 
         /// <summary>
         /// Identifies the block variant and determines which additional properties are present in it.
@@ -155,6 +253,7 @@ namespace TalonOneSdk.Model
             sb.Append("  Target: ").Append(Target).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
             sb.Append("  ExcludedFromPriceHistory: ").Append(ExcludedFromPriceHistory).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -211,6 +310,7 @@ namespace TalonOneSdk.Model
             Option<AwardDiscountTarget> target = default;
             Option<string> id = default;
             Option<List<string>> tags = default;
+            Option<AwardDiscountBlock.ScopeEnum?> scope = default;
             Option<bool?> excludedFromPriceHistory = default;
 
             while (utf8JsonReader.Read())
@@ -248,6 +348,16 @@ namespace TalonOneSdk.Model
                             break;
                         case "tags":
                             tags = new Option<List<string>>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "scope":
+                            string scopeRawValue = utf8JsonReader.GetString();
+                            if (scopeRawValue != null)
+                            {
+                                AwardDiscountBlock.ScopeEnum? scopeValue = AwardDiscountBlock.ScopeEnumFromStringOrDefault(scopeRawValue);
+                                if (scopeValue == null)
+                                    throw new JsonException();
+                                scope = new Option<AwardDiscountBlock.ScopeEnum?>(scopeValue);
+                            }
                             break;
                         case "excludedFromPriceHistory":
                             excludedFromPriceHistory = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -288,7 +398,7 @@ namespace TalonOneSdk.Model
             if (target.IsSet && target.Value == null)
                 throw new JsonException("Property is not nullable for class AwardDiscountBlock: target.");
 
-            return new AwardDiscountBlock(type.Value, name.Value, value.Value, partial.Value.Value, target.Value, id, tags, excludedFromPriceHistory);
+            return new AwardDiscountBlock(type.Value, name.Value, value.Value, partial.Value.Value, target.Value, id, tags, scope, excludedFromPriceHistory);
         }
 
         /// <summary>
@@ -342,6 +452,11 @@ namespace TalonOneSdk.Model
             {
                 writer.WritePropertyName("tags");
                 JsonSerializer.Serialize(writer, awardDiscountBlock.Tags, jsonSerializerOptions);
+            }
+            if (awardDiscountBlock.ScopeOption.IsSet)
+            {
+                var scopeRawValue = AwardDiscountBlock.ScopeEnumToJsonValue(awardDiscountBlock.ScopeOption.Value);
+                writer.WriteString("scope", scopeRawValue);
             }
             if (awardDiscountBlock.ExcludedFromPriceHistoryOption.IsSet)
                 writer.WriteBoolean("excludedFromPriceHistory", awardDiscountBlock.ExcludedFromPriceHistoryOption.Value.Value);

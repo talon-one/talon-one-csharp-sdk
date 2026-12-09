@@ -301,7 +301,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("progressTrackerId", startAchievementProgressEffectProps.ProgressTrackerIdOption.Value.Value);
 
             if (startAchievementProgressEffectProps.EndDateOption.IsSet)
-                writer.WriteString("endDate", startAchievementProgressEffectProps.EndDateOption.Value.Value.ToString(EndDateFormat));
+            writer.WriteString("endDate", startAchievementProgressEffectProps.EndDateOption.Value.Value.ToString(EndDateFormat));
         }
     }
 }

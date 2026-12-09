@@ -401,7 +401,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("id", rulesetV2.IdOption.Value.Value);
 
             if (rulesetV2.CreatedOption.IsSet)
-                writer.WriteString("created", rulesetV2.CreatedOption.Value.Value.ToString(CreatedFormat));
+            writer.WriteString("created", rulesetV2.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (rulesetV2.UserIdOption.IsSet)
                 writer.WriteNumber("userId", rulesetV2.UserIdOption.Value.Value);
@@ -413,7 +413,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("templateId", rulesetV2.TemplateIdOption.Value.Value);
 
             if (rulesetV2.ActivatedAtOption.IsSet)
-                writer.WriteString("activatedAt", rulesetV2.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
+            writer.WriteString("activatedAt", rulesetV2.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
 
             if (rulesetV2.StrikethroughRulesOption.IsSet)
             {

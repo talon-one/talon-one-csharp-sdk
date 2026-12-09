@@ -297,7 +297,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("ledger");
             JsonSerializer.Serialize(writer, loyaltyProgramLedgers.Ledger, jsonSerializerOptions);
             if (loyaltyProgramLedgers.JoinDateOption.IsSet)
-                writer.WriteString("joinDate", loyaltyProgramLedgers.JoinDateOption.Value.Value.ToString(JoinDateFormat));
+            writer.WriteString("joinDate", loyaltyProgramLedgers.JoinDateOption.Value.Value.ToString(JoinDateFormat));
 
             if (loyaltyProgramLedgers.SubLedgersOption.IsSet)
             {

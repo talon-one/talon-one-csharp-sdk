@@ -90,6 +90,15 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'LoyaltyCards'
+        /// </summary>
+        [Fact]
+        public void LoyaltyCardsTest()
+        {
+            // TODO unit test for the property 'LoyaltyCards'
+        }
+
+        /// <summary>
         /// Test the property 'RewardIntegrationIds'
         /// </summary>
         [Fact]

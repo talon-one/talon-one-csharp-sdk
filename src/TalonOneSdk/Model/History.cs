@@ -346,7 +346,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("target");
             JsonSerializer.Serialize(writer, history.Target, jsonSerializerOptions);
             if (history.ExcludedAtOption.IsSet)
-                writer.WriteString("excludedAt", history.ExcludedAtOption.Value.Value.ToString(ExcludedAtFormat));
+            writer.WriteString("excludedAt", history.ExcludedAtOption.Value.Value.ToString(ExcludedAtFormat));
 
             if (history.ExclusionReasonOption.IsSet)
                 writer.WriteString("exclusionReason", history.ExclusionReason);

@@ -306,10 +306,10 @@ namespace TalonOneSdk.Model
             writer.WriteString("unlockedAt", customerReward.UnlockedAt.ToString(UnlockedAtFormat));
 
             if (customerReward.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", customerReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", customerReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (customerReward.UsedAtOption.IsSet)
-                writer.WriteString("usedAt", customerReward.UsedAtOption.Value.Value.ToString(UsedAtFormat));
+            writer.WriteString("usedAt", customerReward.UsedAtOption.Value.Value.ToString(UsedAtFormat));
         }
     }
 }

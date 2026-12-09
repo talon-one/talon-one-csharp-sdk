@@ -171,6 +171,15 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'EnablePartialDiscountsForCascadingDiscounts'
+        /// </summary>
+        [Fact]
+        public void EnablePartialDiscountsForCascadingDiscountsTest()
+        {
+            // TODO unit test for the property 'EnablePartialDiscountsForCascadingDiscounts'
+        }
+
+        /// <summary>
         /// Test the property 'DefaultDiscountAdditionalCostPerItemScope'
         /// </summary>
         [Fact]

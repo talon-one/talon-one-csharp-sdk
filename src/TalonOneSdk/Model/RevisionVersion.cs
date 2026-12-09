@@ -791,13 +791,13 @@ namespace TalonOneSdk.Model
 
             if (revisionVersion.StartTimeOption.IsSet)
                 if (revisionVersion.StartTimeOption.Value != null)
-                    writer.WriteString("startTime", revisionVersion.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", revisionVersion.StartTimeOption.Value.Value.ToString(StartTimeFormat));
                 else
                     writer.WriteNull("startTime");
 
             if (revisionVersion.EndTimeOption.IsSet)
                 if (revisionVersion.EndTimeOption.Value != null)
-                    writer.WriteString("endTime", revisionVersion.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", revisionVersion.EndTimeOption.Value.Value.ToString(EndTimeFormat));
                 else
                     writer.WriteNull("endTime");
 

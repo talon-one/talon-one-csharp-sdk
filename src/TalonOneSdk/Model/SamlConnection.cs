@@ -463,7 +463,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("metadataURL", samlConnection.MetadataURL);
 
             if (samlConnection.CertificateExpiryOption.IsSet)
-                writer.WriteString("certificateExpiry", samlConnection.CertificateExpiryOption.Value.Value.ToString(CertificateExpiryFormat));
+            writer.WriteString("certificateExpiry", samlConnection.CertificateExpiryOption.Value.Value.ToString(CertificateExpiryFormat));
         }
     }
 }

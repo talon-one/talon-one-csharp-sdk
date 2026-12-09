@@ -662,10 +662,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", rewardWithBudgets.ValidityDuration);
 
             if (rewardWithBudgets.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", rewardWithBudgets.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", rewardWithBudgets.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (rewardWithBudgets.ModifiedOption.IsSet)
-                writer.WriteString("modified", rewardWithBudgets.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+            writer.WriteString("modified", rewardWithBudgets.ModifiedOption.Value.Value.ToString(ModifiedFormat));
 
             if (rewardWithBudgets.BudgetsOption.IsSet)
             {

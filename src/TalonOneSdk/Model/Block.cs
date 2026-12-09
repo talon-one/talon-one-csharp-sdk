@@ -827,6 +827,18 @@ namespace TalonOneSdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public override void Write(Utf8JsonWriter writer, Block block, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (block.CheckAttributeBlock != null)
+            {
+                JsonSerializer.Serialize(writer, block.CheckAttributeBlock, jsonSerializerOptions);
+                return;
+            }
+
+            if (block.CheckEventBlock != null)
+            {
+                JsonSerializer.Serialize(writer, block.CheckEventBlock, jsonSerializerOptions);
+                return;
+            }
+
             writer.WriteStartObject();
 
             WriteProperties(writer, block, jsonSerializerOptions);

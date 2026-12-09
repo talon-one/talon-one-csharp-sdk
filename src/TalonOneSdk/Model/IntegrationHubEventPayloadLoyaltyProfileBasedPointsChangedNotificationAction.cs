@@ -430,13 +430,13 @@ namespace TalonOneSdk.Model
                 writer.WriteString("Reason", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.Reason);
 
             if (integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.StartDateOption.IsSet)
-                writer.WriteString("StartDate", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("StartDate", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.ExpiryDateOption.IsSet)
-                writer.WriteString("ExpiryDate", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("ExpiryDate", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.CreatedOption.IsSet)
-                writer.WriteString("Created", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.CreatedOption.Value.Value.ToString(CreatedFormat));
+            writer.WriteString("Created", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.AwaitsActivationOption.IsSet)
                 writer.WriteBoolean("AwaitsActivation", integrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction.AwaitsActivationOption.Value.Value);

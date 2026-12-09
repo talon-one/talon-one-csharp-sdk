@@ -147,42 +147,39 @@ namespace TalonOneSdk.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             OutgoingIntegrationBrazePolicy outgoingIntegrationBrazePolicy = default;
             OutgoingIntegrationCleverTapPolicy outgoingIntegrationCleverTapPolicy = default;
             OutgoingIntegrationMoEngagePolicy outgoingIntegrationMoEngagePolicy = default;
             OutgoingIntegrationIterablePolicy outgoingIntegrationIterablePolicy = default;
 
-            Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
-            while (utf8JsonReaderOneOf.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
             {
-                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
-                {
-                    Utf8JsonReader utf8JsonReaderOutgoingIntegrationBrazePolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<OutgoingIntegrationBrazePolicy>(ref utf8JsonReaderOutgoingIntegrationBrazePolicy, jsonSerializerOptions, out outgoingIntegrationBrazePolicy);
-
-                    Utf8JsonReader utf8JsonReaderOutgoingIntegrationCleverTapPolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<OutgoingIntegrationCleverTapPolicy>(ref utf8JsonReaderOutgoingIntegrationCleverTapPolicy, jsonSerializerOptions, out outgoingIntegrationCleverTapPolicy);
-
-                    Utf8JsonReader utf8JsonReaderOutgoingIntegrationMoEngagePolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<OutgoingIntegrationMoEngagePolicy>(ref utf8JsonReaderOutgoingIntegrationMoEngagePolicy, jsonSerializerOptions, out outgoingIntegrationMoEngagePolicy);
-
-                    Utf8JsonReader utf8JsonReaderOutgoingIntegrationIterablePolicy = utf8JsonReader;
-                    ClientUtils.TryDeserialize<OutgoingIntegrationIterablePolicy>(ref utf8JsonReaderOutgoingIntegrationIterablePolicy, jsonSerializerOptions, out outgoingIntegrationIterablePolicy);
-                }
+                Utf8JsonReader utf8JsonReaderOutgoingIntegrationBrazePolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<OutgoingIntegrationBrazePolicy>(ref utf8JsonReaderOutgoingIntegrationBrazePolicy, jsonSerializerOptions, out outgoingIntegrationBrazePolicy);
             }
 
-            while (utf8JsonReader.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderOutgoingIntegrationCleverTapPolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<OutgoingIntegrationCleverTapPolicy>(ref utf8JsonReaderOutgoingIntegrationCleverTapPolicy, jsonSerializerOptions, out outgoingIntegrationCleverTapPolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderOutgoingIntegrationMoEngagePolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<OutgoingIntegrationMoEngagePolicy>(ref utf8JsonReaderOutgoingIntegrationMoEngagePolicy, jsonSerializerOptions, out outgoingIntegrationMoEngagePolicy);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderOutgoingIntegrationIterablePolicy = utf8JsonReader;
+                ClientUtils.TryDeserialize<OutgoingIntegrationIterablePolicy>(ref utf8JsonReaderOutgoingIntegrationIterablePolicy, jsonSerializerOptions, out outgoingIntegrationIterablePolicy);
+            }
+
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -227,6 +224,30 @@ namespace TalonOneSdk.Model
         public override void Write(Utf8JsonWriter writer, OutgoingIntegrationConfigurationPolicy outgoingIntegrationConfigurationPolicy, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
+
+            if (outgoingIntegrationConfigurationPolicy.OutgoingIntegrationBrazePolicy != null)
+            {
+                OutgoingIntegrationBrazePolicyJsonConverter outgoingIntegrationBrazePolicyJsonConverter = (OutgoingIntegrationBrazePolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(outgoingIntegrationConfigurationPolicy.OutgoingIntegrationBrazePolicy.GetType()));
+                outgoingIntegrationBrazePolicyJsonConverter.WriteProperties(writer, outgoingIntegrationConfigurationPolicy.OutgoingIntegrationBrazePolicy, jsonSerializerOptions);
+            }
+
+            if (outgoingIntegrationConfigurationPolicy.OutgoingIntegrationCleverTapPolicy != null)
+            {
+                OutgoingIntegrationCleverTapPolicyJsonConverter outgoingIntegrationCleverTapPolicyJsonConverter = (OutgoingIntegrationCleverTapPolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(outgoingIntegrationConfigurationPolicy.OutgoingIntegrationCleverTapPolicy.GetType()));
+                outgoingIntegrationCleverTapPolicyJsonConverter.WriteProperties(writer, outgoingIntegrationConfigurationPolicy.OutgoingIntegrationCleverTapPolicy, jsonSerializerOptions);
+            }
+
+            if (outgoingIntegrationConfigurationPolicy.OutgoingIntegrationMoEngagePolicy != null)
+            {
+                OutgoingIntegrationMoEngagePolicyJsonConverter outgoingIntegrationMoEngagePolicyJsonConverter = (OutgoingIntegrationMoEngagePolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(outgoingIntegrationConfigurationPolicy.OutgoingIntegrationMoEngagePolicy.GetType()));
+                outgoingIntegrationMoEngagePolicyJsonConverter.WriteProperties(writer, outgoingIntegrationConfigurationPolicy.OutgoingIntegrationMoEngagePolicy, jsonSerializerOptions);
+            }
+
+            if (outgoingIntegrationConfigurationPolicy.OutgoingIntegrationIterablePolicy != null)
+            {
+                OutgoingIntegrationIterablePolicyJsonConverter outgoingIntegrationIterablePolicyJsonConverter = (OutgoingIntegrationIterablePolicyJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(outgoingIntegrationConfigurationPolicy.OutgoingIntegrationIterablePolicy.GetType()));
+                outgoingIntegrationIterablePolicyJsonConverter.WriteProperties(writer, outgoingIntegrationConfigurationPolicy.OutgoingIntegrationIterablePolicy, jsonSerializerOptions);
+            }
 
             WriteProperties(writer, outgoingIntegrationConfigurationPolicy, jsonSerializerOptions);
             writer.WriteEndObject();

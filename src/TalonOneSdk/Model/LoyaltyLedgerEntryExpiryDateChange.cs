@@ -224,7 +224,7 @@ namespace TalonOneSdk.Model
             writer.WriteString("newExpiryDate", loyaltyLedgerEntryExpiryDateChange.NewExpiryDate.ToString(NewExpiryDateFormat));
 
             if (loyaltyLedgerEntryExpiryDateChange.PreviousExpiryDateOption.IsSet)
-                writer.WriteString("previousExpiryDate", loyaltyLedgerEntryExpiryDateChange.PreviousExpiryDateOption.Value.Value.ToString(PreviousExpiryDateFormat));
+            writer.WriteString("previousExpiryDate", loyaltyLedgerEntryExpiryDateChange.PreviousExpiryDateOption.Value.Value.ToString(PreviousExpiryDateFormat));
         }
     }
 }

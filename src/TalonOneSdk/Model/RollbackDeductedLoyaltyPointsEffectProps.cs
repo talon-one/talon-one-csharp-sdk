@@ -371,10 +371,10 @@ namespace TalonOneSdk.Model
             writer.WriteString("transactionUUID", rollbackDeductedLoyaltyPointsEffectProps.TransactionUUID);
 
             if (rollbackDeductedLoyaltyPointsEffectProps.StartDateOption.IsSet)
-                writer.WriteString("startDate", rollbackDeductedLoyaltyPointsEffectProps.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", rollbackDeductedLoyaltyPointsEffectProps.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (rollbackDeductedLoyaltyPointsEffectProps.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", rollbackDeductedLoyaltyPointsEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", rollbackDeductedLoyaltyPointsEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (rollbackDeductedLoyaltyPointsEffectProps.CardIdentifierOption.IsSet)
                 writer.WriteString("cardIdentifier", rollbackDeductedLoyaltyPointsEffectProps.CardIdentifier);

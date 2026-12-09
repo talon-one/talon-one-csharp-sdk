@@ -634,10 +634,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservationLimit", newIntegrationHubCoupons.ReservationLimitOption.Value.Value);
 
             if (newIntegrationHubCoupons.StartDateOption.IsSet)
-                writer.WriteString("startDate", newIntegrationHubCoupons.StartDateOption.Value.Value.ToString(StartDateFormat));
+            writer.WriteString("startDate", newIntegrationHubCoupons.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (newIntegrationHubCoupons.ExpiryDateOption.IsSet)
-                writer.WriteString("expiryDate", newIntegrationHubCoupons.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+            writer.WriteString("expiryDate", newIntegrationHubCoupons.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (newIntegrationHubCoupons.LimitsOption.IsSet)
             {

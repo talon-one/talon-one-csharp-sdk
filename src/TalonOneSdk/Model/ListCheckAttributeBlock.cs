@@ -35,20 +35,20 @@ namespace TalonOneSdk.Model
         /// <param name="operator">The list membership operator applied to the attribute.</param>
         /// <param name="id">Unique identifier for this block.</param>
         /// <param name="tags">Semantic labels attached to this block.</param>
-        /// <param name="attribute">The attribute path identifier (e.g. \&quot;$Session.Total\&quot;).</param>
-        /// <param name="value">The comparison value for scalar operators.</param>
+        /// <param name="attribute">The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check.</param>
+        /// <param name="value">The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only.</param>
         /// <param name="min">The minimum value allowed for the &#x60;between&#x60; operator.</param>
         /// <param name="max">The maximum value allowed for the &#x60;between&#x60; operator.</param>
-        /// <param name="start">The start value for the &#x60;within&#x60; operator.</param>
-        /// <param name="end">The end value for the &#x60;within&#x60; operator.</param>
-        /// <param name="startInclusive">When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator.</param>
-        /// <param name="endInclusive">When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator.</param>
-        /// <param name="timezoneInsensitive">Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account.</param>
+        /// <param name="start">start</param>
+        /// <param name="end">end</param>
+        /// <param name="startInclusive">Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.</param>
+        /// <param name="endInclusive">Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.</param>
+        /// <param name="timezoneInsensitive">Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;.</param>
         /// <param name="values">The set of values to match against.</param>
         /// <param name="count">The count threshold for &#x60;containsAtLeast&#x60; and &#x60;containsExactly&#x60; operators.</param>
         /// <param name="onFailure">Promotion blocks evaluated when this block fails or returns false.</param>
         [JsonConstructor]
-        public ListCheckAttributeBlock(TypeEnum type, OperatorEnum @operator, Option<string> id = default, Option<List<string>> tags = default, Object attribute = default, Option<Object> value = default, Option<Object> min = default, Option<Object> max = default, Option<Object> start = default, Option<Object> end = default, Option<bool?> startInclusive = default, Option<bool?> endInclusive = default, Option<bool?> timezoneInsensitive = default, Object values = default, Option<Object> count = default, Option<List<Block>> onFailure = default)
+        public ListCheckAttributeBlock(TypeEnum type, OperatorEnum @operator, Option<string> id = default, Option<List<string>> tags = default, Object attribute = default, Option<Object> value = default, Option<Object> min = default, Option<Object> max = default, Option<CheckAttributeBlockBase1Start> start = default, Option<CheckAttributeBlockBase1End> end = default, Option<bool?> startInclusive = default, Option<bool?> endInclusive = default, Option<bool?> timezoneInsensitive = default, Object values = default, Option<Object> count = default, Option<List<Block>> onFailure = default)
         {
             Type = type;
             Operator = @operator;
@@ -250,9 +250,9 @@ namespace TalonOneSdk.Model
         public List<string> Tags { get { return this.TagsOption.Value; } }
 
         /// <summary>
-        /// The attribute path identifier (e.g. \&quot;$Session.Total\&quot;).
+        /// The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check.
         /// </summary>
-        /// <value>The attribute path identifier (e.g. \&quot;$Session.Total\&quot;).</value>
+        /// <value>The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check.</value>
         /* <example>$Session.Total</example> */
         [JsonPropertyName("attribute")]
         public Object Attribute { get; set; }
@@ -265,9 +265,9 @@ namespace TalonOneSdk.Model
         public Option<Object> ValueOption { get; private set; }
 
         /// <summary>
-        /// The comparison value for scalar operators.
+        /// The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only.
         /// </summary>
-        /// <value>The comparison value for scalar operators.</value>
+        /// <value>The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only.</value>
         /* <example>100</example> */
         [JsonPropertyName("value")]
         public Object Value { get { return this.ValueOption.Value; } set { this.ValueOption = new Option<Object>(value); } }
@@ -307,30 +307,26 @@ namespace TalonOneSdk.Model
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object> StartOption { get; private set; }
+        public Option<CheckAttributeBlockBase1Start> StartOption { get; private set; }
 
         /// <summary>
-        /// The start value for the &#x60;within&#x60; operator.
+        /// Gets or Sets Start
         /// </summary>
-        /// <value>The start value for the &#x60;within&#x60; operator.</value>
-        /* <example>2021-09-22T22:00:00Z</example> */
         [JsonPropertyName("start")]
-        public Object Start { get { return this.StartOption.Value; } set { this.StartOption = new Option<Object>(value); } }
+        public CheckAttributeBlockBase1Start Start { get { return this.StartOption.Value; } set { this.StartOption = new Option<CheckAttributeBlockBase1Start>(value); } }
 
         /// <summary>
         /// Used to track the state of End
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object> EndOption { get; private set; }
+        public Option<CheckAttributeBlockBase1End> EndOption { get; private set; }
 
         /// <summary>
-        /// The end value for the &#x60;within&#x60; operator.
+        /// Gets or Sets End
         /// </summary>
-        /// <value>The end value for the &#x60;within&#x60; operator.</value>
-        /* <example>2021-09-22T22:00:00Z</example> */
         [JsonPropertyName("end")]
-        public Object End { get { return this.EndOption.Value; } set { this.EndOption = new Option<Object>(value); } }
+        public CheckAttributeBlockBase1End End { get { return this.EndOption.Value; } set { this.EndOption = new Option<CheckAttributeBlockBase1End>(value); } }
 
         /// <summary>
         /// Used to track the state of StartInclusive
@@ -340,9 +336,9 @@ namespace TalonOneSdk.Model
         public Option<bool?> StartInclusiveOption { get; private set; }
 
         /// <summary>
-        /// When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator.
+        /// Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
         /// </summary>
-        /// <value>When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator.</value>
+        /// <value>Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.</value>
         /* <example>true</example> */
         [JsonPropertyName("startInclusive")]
         public bool? StartInclusive { get { return this.StartInclusiveOption.Value; } set { this.StartInclusiveOption = new Option<bool?>(value); } }
@@ -355,9 +351,9 @@ namespace TalonOneSdk.Model
         public Option<bool?> EndInclusiveOption { get; private set; }
 
         /// <summary>
-        /// When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator.
+        /// Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
         /// </summary>
-        /// <value>When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator.</value>
+        /// <value>Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.</value>
         /* <example>true</example> */
         [JsonPropertyName("endInclusive")]
         public bool? EndInclusive { get { return this.EndInclusiveOption.Value; } set { this.EndInclusiveOption = new Option<bool?>(value); } }
@@ -370,9 +366,9 @@ namespace TalonOneSdk.Model
         public Option<bool?> TimezoneInsensitiveOption { get; private set; }
 
         /// <summary>
-        /// Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account.
+        /// Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;.
         /// </summary>
-        /// <value>Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account.</value>
+        /// <value>Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;.</value>
         /* <example>false</example> */
         [JsonPropertyName("timezoneInsensitive")]
         public bool? TimezoneInsensitive { get { return this.TimezoneInsensitiveOption.Value; } set { this.TimezoneInsensitiveOption = new Option<bool?>(value); } }
@@ -499,8 +495,8 @@ namespace TalonOneSdk.Model
             Option<Object> value = default;
             Option<Object> min = default;
             Option<Object> max = default;
-            Option<Object> start = default;
-            Option<Object> end = default;
+            Option<CheckAttributeBlockBase1Start> start = default;
+            Option<CheckAttributeBlockBase1End> end = default;
             Option<bool?> startInclusive = default;
             Option<bool?> endInclusive = default;
             Option<bool?> timezoneInsensitive = default;
@@ -562,10 +558,10 @@ namespace TalonOneSdk.Model
                             max = new Option<Object>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "start":
-                            start = new Option<Object>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            start = new Option<CheckAttributeBlockBase1Start>(JsonSerializer.Deserialize<CheckAttributeBlockBase1Start>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "end":
-                            end = new Option<Object>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            end = new Option<CheckAttributeBlockBase1End>(JsonSerializer.Deserialize<CheckAttributeBlockBase1End>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "startInclusive":
                             startInclusive = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -678,21 +674,15 @@ namespace TalonOneSdk.Model
                 else
                     writer.WriteNull("max");
             if (listCheckAttributeBlock.StartOption.IsSet)
-                if (listCheckAttributeBlock.StartOption.Value != null)
-                {
-                    writer.WritePropertyName("start");
-                    JsonSerializer.Serialize(writer, listCheckAttributeBlock.Start, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("start");
+            {
+                writer.WritePropertyName("start");
+                JsonSerializer.Serialize(writer, listCheckAttributeBlock.Start, jsonSerializerOptions);
+            }
             if (listCheckAttributeBlock.EndOption.IsSet)
-                if (listCheckAttributeBlock.EndOption.Value != null)
-                {
-                    writer.WritePropertyName("end");
-                    JsonSerializer.Serialize(writer, listCheckAttributeBlock.End, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("end");
+            {
+                writer.WritePropertyName("end");
+                JsonSerializer.Serialize(writer, listCheckAttributeBlock.End, jsonSerializerOptions);
+            }
             if (listCheckAttributeBlock.StartInclusiveOption.IsSet)
                 writer.WriteBoolean("startInclusive", listCheckAttributeBlock.StartInclusiveOption.Value.Value);
 

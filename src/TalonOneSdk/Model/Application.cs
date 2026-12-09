@@ -49,13 +49,14 @@ namespace TalonOneSdk.Model
         /// <param name="attributesSettings">attributesSettings</param>
         /// <param name="sandbox">Indicates if this is a live or sandbox Application.</param>
         /// <param name="enablePartialDiscounts">Indicates if this Application supports partial discounts.</param>
+        /// <param name="enablePartialDiscountsForCascadingDiscounts">Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;. </param>
         /// <param name="defaultDiscountAdditionalCostPerItemScope">The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect. </param>
         /// <param name="defaultEvaluationGroupId">The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign.</param>
         /// <param name="defaultCartItemFilterId">The ID of the default Cart-Item-Filter for this application.</param>
         /// <param name="enableCampaignStateManagement">Indicates whether the campaign staging and revisions feature is enabled for the Application.  **Important:** After this feature is enabled, it cannot be disabled. </param>
         /// <param name="bestPriorPriceSettings">bestPriorPriceSettings</param>
         [JsonConstructor]
-        public Application(long id, DateTime created, DateTime modified, long accountId, string name, string timezone, string currency, List<LoyaltyProgram> loyaltyPrograms, Option<string> description = default, Option<CaseSensitivityEnum?> caseSensitivity = default, Option<Object> attributes = default, Option<List<LimitConfig>> limits = default, Option<DefaultDiscountScopeEnum?> defaultDiscountScope = default, Option<bool?> enableCascadingDiscounts = default, Option<bool?> enableFlattenedCartItems = default, Option<AttributesSettings> attributesSettings = default, Option<bool?> sandbox = default, Option<bool?> enablePartialDiscounts = default, Option<DefaultDiscountAdditionalCostPerItemScopeEnum?> defaultDiscountAdditionalCostPerItemScope = default, Option<long?> defaultEvaluationGroupId = default, Option<long?> defaultCartItemFilterId = default, Option<bool?> enableCampaignStateManagement = default, Option<BestPriorPriceSettings> bestPriorPriceSettings = default)
+        public Application(long id, DateTime created, DateTime modified, long accountId, string name, string timezone, string currency, List<LoyaltyProgram> loyaltyPrograms, Option<string> description = default, Option<CaseSensitivityEnum?> caseSensitivity = default, Option<Object> attributes = default, Option<List<LimitConfig>> limits = default, Option<DefaultDiscountScopeEnum?> defaultDiscountScope = default, Option<bool?> enableCascadingDiscounts = default, Option<bool?> enableFlattenedCartItems = default, Option<AttributesSettings> attributesSettings = default, Option<bool?> sandbox = default, Option<bool?> enablePartialDiscounts = default, Option<bool?> enablePartialDiscountsForCascadingDiscounts = default, Option<DefaultDiscountAdditionalCostPerItemScopeEnum?> defaultDiscountAdditionalCostPerItemScope = default, Option<long?> defaultEvaluationGroupId = default, Option<long?> defaultCartItemFilterId = default, Option<bool?> enableCampaignStateManagement = default, Option<BestPriorPriceSettings> bestPriorPriceSettings = default)
         {
             Id = id;
             Created = created;
@@ -75,6 +76,7 @@ namespace TalonOneSdk.Model
             AttributesSettingsOption = attributesSettings;
             SandboxOption = sandbox;
             EnablePartialDiscountsOption = enablePartialDiscounts;
+            EnablePartialDiscountsForCascadingDiscountsOption = enablePartialDiscountsForCascadingDiscounts;
             DefaultDiscountAdditionalCostPerItemScopeOption = defaultDiscountAdditionalCostPerItemScope;
             DefaultEvaluationGroupIdOption = defaultEvaluationGroupId;
             DefaultCartItemFilterIdOption = defaultCartItemFilterId;
@@ -553,6 +555,21 @@ namespace TalonOneSdk.Model
         public bool? EnablePartialDiscounts { get { return this.EnablePartialDiscountsOption.Value; } set { this.EnablePartialDiscountsOption = new Option<bool?>(value); } }
 
         /// <summary>
+        /// Used to track the state of EnablePartialDiscountsForCascadingDiscounts
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> EnablePartialDiscountsForCascadingDiscountsOption { get; private set; }
+
+        /// <summary>
+        /// Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;. 
+        /// </summary>
+        /// <value>Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;. </value>
+        /* <example>false</example> */
+        [JsonPropertyName("enablePartialDiscountsForCascadingDiscounts")]
+        public bool? EnablePartialDiscountsForCascadingDiscounts { get { return this.EnablePartialDiscountsForCascadingDiscountsOption.Value; } set { this.EnablePartialDiscountsForCascadingDiscountsOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Used to track the state of DefaultEvaluationGroupId
         /// </summary>
         [JsonIgnore]
@@ -642,6 +659,7 @@ namespace TalonOneSdk.Model
             sb.Append("  AttributesSettings: ").Append(AttributesSettings).Append("\n");
             sb.Append("  Sandbox: ").Append(Sandbox).Append("\n");
             sb.Append("  EnablePartialDiscounts: ").Append(EnablePartialDiscounts).Append("\n");
+            sb.Append("  EnablePartialDiscountsForCascadingDiscounts: ").Append(EnablePartialDiscountsForCascadingDiscounts).Append("\n");
             sb.Append("  DefaultDiscountAdditionalCostPerItemScope: ").Append(DefaultDiscountAdditionalCostPerItemScope).Append("\n");
             sb.Append("  DefaultEvaluationGroupId: ").Append(DefaultEvaluationGroupId).Append("\n");
             sb.Append("  DefaultCartItemFilterId: ").Append(DefaultCartItemFilterId).Append("\n");
@@ -741,6 +759,7 @@ namespace TalonOneSdk.Model
             Option<AttributesSettings> attributesSettings = default;
             Option<bool?> sandbox = default;
             Option<bool?> enablePartialDiscounts = default;
+            Option<bool?> enablePartialDiscountsForCascadingDiscounts = default;
             Option<Application.DefaultDiscountAdditionalCostPerItemScopeEnum?> defaultDiscountAdditionalCostPerItemScope = default;
             Option<long?> defaultEvaluationGroupId = default;
             Option<long?> defaultCartItemFilterId = default;
@@ -830,6 +849,9 @@ namespace TalonOneSdk.Model
                         case "enablePartialDiscounts":
                             enablePartialDiscounts = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "enablePartialDiscountsForCascadingDiscounts":
+                            enablePartialDiscountsForCascadingDiscounts = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "defaultDiscountAdditionalCostPerItemScope":
                             string defaultDiscountAdditionalCostPerItemScopeRawValue = utf8JsonReader.GetString();
                             if (defaultDiscountAdditionalCostPerItemScopeRawValue != null)
@@ -906,7 +928,7 @@ namespace TalonOneSdk.Model
             if (loyaltyPrograms.IsSet && loyaltyPrograms.Value == null)
                 throw new JsonException("Property is not nullable for class Application: loyaltyPrograms.");
 
-            return new Application(id.Value.Value, created.Value.Value, modified.Value.Value, accountId.Value.Value, name.Value, timezone.Value, currency.Value, loyaltyPrograms.Value, description, caseSensitivity, attributes, limits, defaultDiscountScope, enableCascadingDiscounts, enableFlattenedCartItems, attributesSettings, sandbox, enablePartialDiscounts, defaultDiscountAdditionalCostPerItemScope, defaultEvaluationGroupId, defaultCartItemFilterId, enableCampaignStateManagement, bestPriorPriceSettings);
+            return new Application(id.Value.Value, created.Value.Value, modified.Value.Value, accountId.Value.Value, name.Value, timezone.Value, currency.Value, loyaltyPrograms.Value, description, caseSensitivity, attributes, limits, defaultDiscountScope, enableCascadingDiscounts, enableFlattenedCartItems, attributesSettings, sandbox, enablePartialDiscounts, enablePartialDiscountsForCascadingDiscounts, defaultDiscountAdditionalCostPerItemScope, defaultEvaluationGroupId, defaultCartItemFilterId, enableCampaignStateManagement, bestPriorPriceSettings);
         }
 
         /// <summary>
@@ -998,6 +1020,9 @@ namespace TalonOneSdk.Model
 
             if (application.EnablePartialDiscountsOption.IsSet)
                 writer.WriteBoolean("enablePartialDiscounts", application.EnablePartialDiscountsOption.Value.Value);
+
+            if (application.EnablePartialDiscountsForCascadingDiscountsOption.IsSet)
+                writer.WriteBoolean("enablePartialDiscountsForCascadingDiscounts", application.EnablePartialDiscountsForCascadingDiscountsOption.Value.Value);
 
             if (application.DefaultDiscountAdditionalCostPerItemScopeOption.IsSet)
             {

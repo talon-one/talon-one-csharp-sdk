@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Operator** | **string** | &#x60;setTo&#x60; sets the expiry to an exact date; &#x60;laterBy&#x60; extends the current expiry by a relative duration. | 
-**Program** | [**UpdateLoyaltyPointsExpiryBlock1Program**](UpdateLoyaltyPointsExpiryBlock1Program.md) |  | 
+**Program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose points&#39; expiry is changed. | 
 **Recipient** | **string** | The customer profile whose points are affected. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. | 
 **Subledger** | **string** | The name of the subledger whose points&#39; expiry is changed. Can be empty if this block targets the loyalty program&#39;s main ledger instead of a subledger. | 
 **Id** | **string** | Unique identifier for this block. | [optional] [readonly] 
