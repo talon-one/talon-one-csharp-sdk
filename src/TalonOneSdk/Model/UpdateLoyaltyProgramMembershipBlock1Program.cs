@@ -24,18 +24,18 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// LoyaltyProgramBlockReference
+    /// The loyalty program the customer joins.
     /// </summary>
-    public partial class LoyaltyProgramBlockReference : IValidatableObject
+    public partial class UpdateLoyaltyProgramMembershipBlock1Program : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="LoyaltyProgramBlockReference" /> class.
+        /// Initializes a new instance of the <see cref="UpdateLoyaltyProgramMembershipBlock1Program" /> class.
         /// </summary>
         /// <param name="id">The ID of the loyalty program.</param>
         /// <param name="name">The internal name of the loyalty program.</param>
         /// <param name="title">The display name of the loyalty program.</param>
         [JsonConstructor]
-        public LoyaltyProgramBlockReference(long id, Option<string> name = default, Option<string> title = default)
+        public UpdateLoyaltyProgramMembershipBlock1Program(long id, Option<string> name = default, Option<string> title = default)
         {
             Id = id;
             NameOption = name;
@@ -96,7 +96,7 @@ namespace TalonOneSdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class LoyaltyProgramBlockReference {\n");
+            sb.Append("class UpdateLoyaltyProgramMembershipBlock1Program {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Title: ").Append(Title).Append("\n");
@@ -117,29 +117,29 @@ namespace TalonOneSdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="LoyaltyProgramBlockReference" />
+    /// A Json converter for type <see cref="UpdateLoyaltyProgramMembershipBlock1Program" />
     /// </summary>
-    public partial class LoyaltyProgramBlockReferenceJsonConverter : JsonConverter<LoyaltyProgramBlockReference>
+    public partial class UpdateLoyaltyProgramMembershipBlock1ProgramJsonConverter : JsonConverter<UpdateLoyaltyProgramMembershipBlock1Program>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LoyaltyProgramBlockReferenceJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="UpdateLoyaltyProgramMembershipBlock1ProgramJsonConverter" /> class.
         /// </summary>
-        public LoyaltyProgramBlockReferenceJsonConverter()
+        public UpdateLoyaltyProgramMembershipBlock1ProgramJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="LoyaltyProgramBlockReference" />
+        /// Deserializes json to <see cref="UpdateLoyaltyProgramMembershipBlock1Program" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override LoyaltyProgramBlockReference Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override UpdateLoyaltyProgramMembershipBlock1Program Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -183,43 +183,43 @@ namespace TalonOneSdk.Model
             }
 
             if (!id.IsSet)
-                throw new JsonException("Property is required for class LoyaltyProgramBlockReference: id.");
+                throw new JsonException("Property is required for class UpdateLoyaltyProgramMembershipBlock1Program: id.");
 
             if (id.IsSet && id.Value == null)
-                throw new JsonException("Property is not nullable for class LoyaltyProgramBlockReference: id.");
+                throw new JsonException("Property is not nullable for class UpdateLoyaltyProgramMembershipBlock1Program: id.");
 
-            return new LoyaltyProgramBlockReference(id.Value.Value, name, title);
+            return new UpdateLoyaltyProgramMembershipBlock1Program(id.Value.Value, name, title);
         }
 
         /// <summary>
-        /// Serializes a <see cref="LoyaltyProgramBlockReference" />
+        /// Serializes a <see cref="UpdateLoyaltyProgramMembershipBlock1Program" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="loyaltyProgramBlockReference"></param>
+        /// <param name="updateLoyaltyProgramMembershipBlock1Program"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, LoyaltyProgramBlockReference loyaltyProgramBlockReference, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, UpdateLoyaltyProgramMembershipBlock1Program updateLoyaltyProgramMembershipBlock1Program, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, loyaltyProgramBlockReference, jsonSerializerOptions);
+            WriteProperties(writer, updateLoyaltyProgramMembershipBlock1Program, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="LoyaltyProgramBlockReference" />
+        /// Serializes the properties of <see cref="UpdateLoyaltyProgramMembershipBlock1Program" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="loyaltyProgramBlockReference"></param>
+        /// <param name="updateLoyaltyProgramMembershipBlock1Program"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, LoyaltyProgramBlockReference loyaltyProgramBlockReference, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, UpdateLoyaltyProgramMembershipBlock1Program updateLoyaltyProgramMembershipBlock1Program, JsonSerializerOptions jsonSerializerOptions)
         {
-            writer.WriteNumber("id", loyaltyProgramBlockReference.Id);
+            writer.WriteNumber("id", updateLoyaltyProgramMembershipBlock1Program.Id);
 
-            if (loyaltyProgramBlockReference.NameOption.IsSet)
-                writer.WriteString("name", loyaltyProgramBlockReference.Name);
+            if (updateLoyaltyProgramMembershipBlock1Program.NameOption.IsSet)
+                writer.WriteString("name", updateLoyaltyProgramMembershipBlock1Program.Name);
 
-            if (loyaltyProgramBlockReference.TitleOption.IsSet)
-                writer.WriteString("title", loyaltyProgramBlockReference.Title);
+            if (updateLoyaltyProgramMembershipBlock1Program.TitleOption.IsSet)
+                writer.WriteString("title", updateLoyaltyProgramMembershipBlock1Program.Title);
         }
     }
 }

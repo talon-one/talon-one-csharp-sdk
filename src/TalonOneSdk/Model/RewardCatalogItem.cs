@@ -362,7 +362,7 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", rewardCatalogItem.ValidityDuration);
 
             if (rewardCatalogItem.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", rewardCatalogItem.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", rewardCatalogItem.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
         }
     }
 }

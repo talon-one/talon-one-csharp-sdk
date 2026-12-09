@@ -390,10 +390,10 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("createdBy", revision.CreatedBy);
 
             if (revision.ActivateAtOption.IsSet)
-            writer.WriteString("activateAt", revision.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
+                writer.WriteString("activateAt", revision.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
 
             if (revision.ActivatedAtOption.IsSet)
-            writer.WriteString("activatedAt", revision.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
+                writer.WriteString("activatedAt", revision.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
 
             if (revision.ActivatedByOption.IsSet)
                 writer.WriteNumber("activatedBy", revision.ActivatedByOption.Value.Value);

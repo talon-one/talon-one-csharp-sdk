@@ -312,7 +312,7 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("campaignIds");
             JsonSerializer.Serialize(writer, bulkOperationOnCampaigns.CampaignIds, jsonSerializerOptions);
             if (bulkOperationOnCampaigns.ActivateAtOption.IsSet)
-            writer.WriteString("activateAt", bulkOperationOnCampaigns.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
+                writer.WriteString("activateAt", bulkOperationOnCampaigns.ActivateAtOption.Value.Value.ToString(ActivateAtFormat));
         }
     }
 }

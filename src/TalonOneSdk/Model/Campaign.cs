@@ -1906,10 +1906,10 @@ namespace TalonOneSdk.Model
             writer.WriteBoolean("storesImported", campaign.StoresImported);
 
             if (campaign.StartTimeOption.IsSet)
-            writer.WriteString("startTime", campaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", campaign.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (campaign.EndTimeOption.IsSet)
-            writer.WriteString("endTime", campaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", campaign.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (campaign.AttributesOption.IsSet)
             {
@@ -1999,10 +1999,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservecouponEffectCount", campaign.ReservecouponEffectCountOption.Value.Value);
 
             if (campaign.LastActivityOption.IsSet)
-            writer.WriteString("lastActivity", campaign.LastActivityOption.Value.Value.ToString(LastActivityFormat));
+                writer.WriteString("lastActivity", campaign.LastActivityOption.Value.Value.ToString(LastActivityFormat));
 
             if (campaign.UpdatedOption.IsSet)
-            writer.WriteString("updated", campaign.UpdatedOption.Value.Value.ToString(UpdatedFormat));
+                writer.WriteString("updated", campaign.UpdatedOption.Value.Value.ToString(UpdatedFormat));
 
             if (campaign.CreatedByOption.IsSet)
                 writer.WriteString("createdBy", campaign.CreatedBy);

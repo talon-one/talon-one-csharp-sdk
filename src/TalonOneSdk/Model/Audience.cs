@@ -446,7 +446,7 @@ namespace TalonOneSdk.Model
                 writer.WriteBoolean("createdIn3rdParty", audience.CreatedIn3rdPartyOption.Value.Value);
 
             if (audience.LastUpdateOption.IsSet)
-            writer.WriteString("lastUpdate", audience.LastUpdateOption.Value.Value.ToString(LastUpdateFormat));
+                writer.WriteString("lastUpdate", audience.LastUpdateOption.Value.Value.ToString(LastUpdateFormat));
         }
     }
 }

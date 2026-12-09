@@ -33,7 +33,7 @@ namespace TalonOneSdk.Model
         /// </summary>
         /// <param name="type">Identifies the block variant and determines which additional properties are present in it.</param>
         /// <param name="name">The human-readable label attached to the awarded points.</param>
-        /// <param name="program">The loyalty program points are added to.</param>
+        /// <param name="program">program</param>
         /// <param name="recipient">The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program.</param>
         /// <param name="subledger">The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program&#39;s main ledger instead of a subledger.</param>
         /// <param name="target">target</param>
@@ -47,7 +47,7 @@ namespace TalonOneSdk.Model
         /// <param name="expiryDate">Timestamp at which the awarded points expire. Mutually exclusive with &#x60;validityDuration&#x60;.</param>
         /// <param name="pendingDuration">Relative duration (e.g. &#x60;3D&#x60;) the awarded points remain pending before activation.</param>
         [JsonConstructor]
-        public AwardLoyaltyPointsBlock(string type, string name, LoyaltyProgramBlockReference program, RecipientEnum recipient, string subledger, AwardLoyaltyPointsTarget target, AwardLoyaltyPointsBlock1Value value, Option<string> id = default, Option<List<string>> tags = default, Option<bool?> partial = default, Option<bool?> awaitsActivation = default, Option<Object> startDate = default, Option<string> validityDuration = default, Option<Object> expiryDate = default, Option<string> pendingDuration = default)
+        public AwardLoyaltyPointsBlock(string type, string name, AwardLoyaltyPointsBlock1Program program, RecipientEnum recipient, string subledger, AwardLoyaltyPointsTarget target, AwardLoyaltyPointsBlock1Value value, Option<string> id = default, Option<List<string>> tags = default, Option<bool?> partial = default, Option<bool?> awaitsActivation = default, Option<Object> startDate = default, Option<string> validityDuration = default, Option<Object> expiryDate = default, Option<string> pendingDuration = default)
         {
             Type = type;
             Name = name;
@@ -160,11 +160,10 @@ namespace TalonOneSdk.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// The loyalty program points are added to.
+        /// Gets or Sets Program
         /// </summary>
-        /// <value>The loyalty program points are added to.</value>
         [JsonPropertyName("program")]
-        public LoyaltyProgramBlockReference Program { get; set; }
+        public AwardLoyaltyPointsBlock1Program Program { get; set; }
 
         /// <summary>
         /// The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program&#39;s main ledger instead of a subledger.
@@ -384,7 +383,7 @@ namespace TalonOneSdk.Model
 
             Option<string> type = default;
             Option<string> name = default;
-            Option<LoyaltyProgramBlockReference> program = default;
+            Option<AwardLoyaltyPointsBlock1Program> program = default;
             Option<AwardLoyaltyPointsBlock.RecipientEnum?> recipient = default;
             Option<string> subledger = default;
             Option<AwardLoyaltyPointsTarget> target = default;
@@ -420,7 +419,7 @@ namespace TalonOneSdk.Model
                             name = new Option<string>(utf8JsonReader.GetString());
                             break;
                         case "program":
-                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
+                            program = new Option<AwardLoyaltyPointsBlock1Program>(JsonSerializer.Deserialize<AwardLoyaltyPointsBlock1Program>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "recipient":
                             string recipientRawValue = utf8JsonReader.GetString();

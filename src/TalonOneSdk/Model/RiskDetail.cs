@@ -1186,7 +1186,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("statusChangedBy", riskDetail.StatusChangedByOption.Value.Value);
 
             if (riskDetail.StatusChangedAtOption.IsSet)
-            writer.WriteString("statusChangedAt", riskDetail.StatusChangedAtOption.Value.Value.ToString(StatusChangedAtFormat));
+                writer.WriteString("statusChangedAt", riskDetail.StatusChangedAtOption.Value.Value.ToString(StatusChangedAtFormat));
 
             if (riskDetail.ApplicationNameOption.IsSet)
                 writer.WriteString("applicationName", riskDetail.ApplicationName);

@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **Tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to check for. | 
 **Id** | **string** | Unique identifier for this block. | [optional] [readonly] 
 **Tags** | **List&lt;string&gt;** | Semantic labels attached to this block. | [optional] [readonly] 
-**Program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program to which the the tier belongs. | [optional] [readonly] 
 **OnFailure** | [**List&lt;Block&gt;**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

@@ -47,13 +47,8 @@ namespace TalonOneSdk.Model
         /// <param name="details">More details about the failure.</param>
         /// <param name="evaluationGroupID">The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).</param>
         /// <param name="evaluationGroupMode">The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).</param>
-        /// <param name="budgetAction">The limitable action of the budget limit that was reached.</param>
-        /// <param name="budgetLimit">The configured budget limit that was reached.</param>
-        /// <param name="budgetCounter">The value of the budget counter at the time the limit was reached.</param>
-        /// <param name="budgetDelta">The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;.</param>
-        /// <param name="budgetEntities">The entities that the reached budget limit applies to.</param>
         [JsonConstructor]
-        public RuleFailureReason(long campaignID, string campaignName, long rulesetID, long ruleIndex, string ruleName, Option<long?> couponID = default, Option<string> couponValue = default, Option<long?> referralID = default, Option<string> referralValue = default, Option<long?> rewardId = default, Option<string> rewardIntegrationId = default, Option<long?> conditionIndex = default, Option<long?> effectIndex = default, Option<string> details = default, Option<long?> evaluationGroupID = default, Option<string> evaluationGroupMode = default, Option<string> budgetAction = default, Option<decimal?> budgetLimit = default, Option<decimal?> budgetCounter = default, Option<decimal?> budgetDelta = default, Option<List<RuleFailureReason.BudgetEntitiesEnum>> budgetEntities = default)
+        public RuleFailureReason(long campaignID, string campaignName, long rulesetID, long ruleIndex, string ruleName, Option<long?> couponID = default, Option<string> couponValue = default, Option<long?> referralID = default, Option<string> referralValue = default, Option<long?> rewardId = default, Option<string> rewardIntegrationId = default, Option<long?> conditionIndex = default, Option<long?> effectIndex = default, Option<string> details = default, Option<long?> evaluationGroupID = default, Option<string> evaluationGroupMode = default)
         {
             CampaignID = campaignID;
             CampaignName = campaignName;
@@ -71,151 +66,10 @@ namespace TalonOneSdk.Model
             DetailsOption = details;
             EvaluationGroupIDOption = evaluationGroupID;
             EvaluationGroupModeOption = evaluationGroupMode;
-            BudgetActionOption = budgetAction;
-            BudgetLimitOption = budgetLimit;
-            BudgetCounterOption = budgetCounter;
-            BudgetDeltaOption = budgetDelta;
-            BudgetEntitiesOption = budgetEntities;
             OnCreated();
         }
 
         partial void OnCreated();
-
-        /// <summary>
-        /// Defines BudgetEntities
-        /// </summary>
-        public enum BudgetEntitiesEnum
-        {
-            /// <summary>
-            /// Enum Campaign for value: Campaign
-            /// </summary>
-            Campaign = 1,
-
-            /// <summary>
-            /// Enum Coupon for value: Coupon
-            /// </summary>
-            Coupon = 2,
-
-            /// <summary>
-            /// Enum Referral for value: Referral
-            /// </summary>
-            Referral = 3,
-
-            /// <summary>
-            /// Enum Profile for value: Profile
-            /// </summary>
-            Profile = 4,
-
-            /// <summary>
-            /// Enum Identifier for value: Identifier
-            /// </summary>
-            Identifier = 5,
-
-            /// <summary>
-            /// Enum Store for value: Store
-            /// </summary>
-            Store = 6,
-
-            /// <summary>
-            /// Enum Session for value: Session
-            /// </summary>
-            Session = 7
-        }
-
-        /// <summary>
-        /// Returns a <see cref="BudgetEntitiesEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static BudgetEntitiesEnum BudgetEntitiesEnumFromString(string value)
-        {
-            if (value.Equals("Campaign"))
-                return BudgetEntitiesEnum.Campaign;
-
-            if (value.Equals("Coupon"))
-                return BudgetEntitiesEnum.Coupon;
-
-            if (value.Equals("Referral"))
-                return BudgetEntitiesEnum.Referral;
-
-            if (value.Equals("Profile"))
-                return BudgetEntitiesEnum.Profile;
-
-            if (value.Equals("Identifier"))
-                return BudgetEntitiesEnum.Identifier;
-
-            if (value.Equals("Store"))
-                return BudgetEntitiesEnum.Store;
-
-            if (value.Equals("Session"))
-                return BudgetEntitiesEnum.Session;
-
-            throw new NotImplementedException($"Could not convert value to type BudgetEntitiesEnum: '{value}'");
-        }
-
-        /// <summary>
-        /// Returns a <see cref="BudgetEntitiesEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public static BudgetEntitiesEnum? BudgetEntitiesEnumFromStringOrDefault(string value)
-        {
-            if (value.Equals("Campaign"))
-                return BudgetEntitiesEnum.Campaign;
-
-            if (value.Equals("Coupon"))
-                return BudgetEntitiesEnum.Coupon;
-
-            if (value.Equals("Referral"))
-                return BudgetEntitiesEnum.Referral;
-
-            if (value.Equals("Profile"))
-                return BudgetEntitiesEnum.Profile;
-
-            if (value.Equals("Identifier"))
-                return BudgetEntitiesEnum.Identifier;
-
-            if (value.Equals("Store"))
-                return BudgetEntitiesEnum.Store;
-
-            if (value.Equals("Session"))
-                return BudgetEntitiesEnum.Session;
-
-            return null;
-        }
-
-        /// <summary>
-        /// Converts the <see cref="BudgetEntitiesEnum"/> to the json value
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static string BudgetEntitiesEnumToJsonValue(BudgetEntitiesEnum value)
-        {
-            if (value == BudgetEntitiesEnum.Campaign)
-                return "Campaign";
-
-            if (value == BudgetEntitiesEnum.Coupon)
-                return "Coupon";
-
-            if (value == BudgetEntitiesEnum.Referral)
-                return "Referral";
-
-            if (value == BudgetEntitiesEnum.Profile)
-                return "Profile";
-
-            if (value == BudgetEntitiesEnum.Identifier)
-                return "Identifier";
-
-            if (value == BudgetEntitiesEnum.Store)
-                return "Store";
-
-            if (value == BudgetEntitiesEnum.Session)
-                return "Session";
-
-            throw new NotImplementedException($"Value could not be handled: '{value}'");
-        }
 
         /// <summary>
         /// The ID of the campaign that contains the rule that failed.
@@ -412,81 +266,6 @@ namespace TalonOneSdk.Model
         public string EvaluationGroupMode { get { return this.EvaluationGroupModeOption.Value; } set { this.EvaluationGroupModeOption = new Option<string>(value); } }
 
         /// <summary>
-        /// Used to track the state of BudgetAction
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string> BudgetActionOption { get; private set; }
-
-        /// <summary>
-        /// The limitable action of the budget limit that was reached.
-        /// </summary>
-        /// <value>The limitable action of the budget limit that was reached.</value>
-        /* <example>setDiscount</example> */
-        [JsonPropertyName("budgetAction")]
-        public string BudgetAction { get { return this.BudgetActionOption.Value; } set { this.BudgetActionOption = new Option<string>(value); } }
-
-        /// <summary>
-        /// Used to track the state of BudgetLimit
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<decimal?> BudgetLimitOption { get; private set; }
-
-        /// <summary>
-        /// The configured budget limit that was reached.
-        /// </summary>
-        /// <value>The configured budget limit that was reached.</value>
-        /* <example>10000</example> */
-        [JsonPropertyName("budgetLimit")]
-        public decimal? BudgetLimit { get { return this.BudgetLimitOption.Value; } set { this.BudgetLimitOption = new Option<decimal?>(value); } }
-
-        /// <summary>
-        /// Used to track the state of BudgetCounter
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<decimal?> BudgetCounterOption { get; private set; }
-
-        /// <summary>
-        /// The value of the budget counter at the time the limit was reached.
-        /// </summary>
-        /// <value>The value of the budget counter at the time the limit was reached.</value>
-        /* <example>9000</example> */
-        [JsonPropertyName("budgetCounter")]
-        public decimal? BudgetCounter { get { return this.BudgetCounterOption.Value; } set { this.BudgetCounterOption = new Option<decimal?>(value); } }
-
-        /// <summary>
-        /// Used to track the state of BudgetDelta
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<decimal?> BudgetDeltaOption { get; private set; }
-
-        /// <summary>
-        /// The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;.
-        /// </summary>
-        /// <value>The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;.</value>
-        /* <example>2000</example> */
-        [JsonPropertyName("budgetDelta")]
-        public decimal? BudgetDelta { get { return this.BudgetDeltaOption.Value; } set { this.BudgetDeltaOption = new Option<decimal?>(value); } }
-
-        /// <summary>
-        /// Used to track the state of BudgetEntities
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<List<RuleFailureReason.BudgetEntitiesEnum>> BudgetEntitiesOption { get; private set; }
-
-        /// <summary>
-        /// The entities that the reached budget limit applies to.
-        /// </summary>
-        /// <value>The entities that the reached budget limit applies to.</value>
-        /* <example>[Campaign, Profile]</example> */
-        [JsonPropertyName("budgetEntities")]
-        public List<RuleFailureReason.BudgetEntitiesEnum> BudgetEntities { get { return this.BudgetEntitiesOption.Value; } set { this.BudgetEntitiesOption = new Option<List<RuleFailureReason.BudgetEntitiesEnum>>(value); } }
-
-        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -516,11 +295,6 @@ namespace TalonOneSdk.Model
             sb.Append("  Details: ").Append(Details).Append("\n");
             sb.Append("  EvaluationGroupID: ").Append(EvaluationGroupID).Append("\n");
             sb.Append("  EvaluationGroupMode: ").Append(EvaluationGroupMode).Append("\n");
-            sb.Append("  BudgetAction: ").Append(BudgetAction).Append("\n");
-            sb.Append("  BudgetLimit: ").Append(BudgetLimit).Append("\n");
-            sb.Append("  BudgetCounter: ").Append(BudgetCounter).Append("\n");
-            sb.Append("  BudgetDelta: ").Append(BudgetDelta).Append("\n");
-            sb.Append("  BudgetEntities: ").Append(BudgetEntities).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -585,11 +359,6 @@ namespace TalonOneSdk.Model
             Option<string> details = default;
             Option<long?> evaluationGroupID = default;
             Option<string> evaluationGroupMode = default;
-            Option<string> budgetAction = default;
-            Option<decimal?> budgetLimit = default;
-            Option<decimal?> budgetCounter = default;
-            Option<decimal?> budgetDelta = default;
-            Option<List<RuleFailureReason.BudgetEntitiesEnum>> budgetEntities = default;
 
             while (utf8JsonReader.Read())
             {
@@ -654,42 +423,6 @@ namespace TalonOneSdk.Model
                         case "evaluationGroupMode":
                             evaluationGroupMode = new Option<string>(utf8JsonReader.GetString());
                             break;
-                        case "budgetAction":
-                            budgetAction = new Option<string>(utf8JsonReader.GetString());
-                            break;
-                        case "budgetLimit":
-                            budgetLimit = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
-                            break;
-                        case "budgetCounter":
-                            budgetCounter = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
-                            break;
-                        case "budgetDelta":
-                            budgetDelta = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
-                            break;
-                        case "budgetEntities":
-                            if (utf8JsonReader.TokenType == JsonTokenType.Null)
-                            {
-                                budgetEntities = new Option<List<RuleFailureReason.BudgetEntitiesEnum>>((List<RuleFailureReason.BudgetEntitiesEnum>)null);
-                            }
-                            else if (utf8JsonReader.TokenType == JsonTokenType.StartArray)
-                            {
-                                var budgetEntitiesItems = new List<RuleFailureReason.BudgetEntitiesEnum>();
-                                while (utf8JsonReader.Read())
-                                {
-                                    if (utf8JsonReader.TokenType == JsonTokenType.EndArray)
-                                        break;
-
-                                    string budgetEntitiesItemRawValue = utf8JsonReader.GetString();
-                                    if (budgetEntitiesItemRawValue == null)
-                                        throw new JsonException();
-
-                                    budgetEntitiesItems.Add(RuleFailureReason.BudgetEntitiesEnumFromString(budgetEntitiesItemRawValue));
-                                }
-                                budgetEntities = new Option<List<RuleFailureReason.BudgetEntitiesEnum>>(budgetEntitiesItems);
-                            }
-                            else
-                                throw new JsonException();
-                            break;
                         default:
                             break;
                     }
@@ -726,7 +459,7 @@ namespace TalonOneSdk.Model
             if (ruleName.IsSet && ruleName.Value == null)
                 throw new JsonException("Property is not nullable for class RuleFailureReason: ruleName.");
 
-            return new RuleFailureReason(campaignID.Value.Value, campaignName.Value, rulesetID.Value.Value, ruleIndex.Value.Value, ruleName.Value, couponID, couponValue, referralID, referralValue, rewardId, rewardIntegrationId, conditionIndex, effectIndex, details, evaluationGroupID, evaluationGroupMode, budgetAction, budgetLimit, budgetCounter, budgetDelta, budgetEntities);
+            return new RuleFailureReason(campaignID.Value.Value, campaignName.Value, rulesetID.Value.Value, ruleIndex.Value.Value, ruleName.Value, couponID, couponValue, referralID, referralValue, rewardId, rewardIntegrationId, conditionIndex, effectIndex, details, evaluationGroupID, evaluationGroupMode);
         }
 
         /// <summary>
@@ -799,29 +532,6 @@ namespace TalonOneSdk.Model
 
             if (ruleFailureReason.EvaluationGroupModeOption.IsSet)
                 writer.WriteString("evaluationGroupMode", ruleFailureReason.EvaluationGroupMode);
-
-            if (ruleFailureReason.BudgetActionOption.IsSet)
-                writer.WriteString("budgetAction", ruleFailureReason.BudgetAction);
-
-            if (ruleFailureReason.BudgetLimitOption.IsSet)
-                writer.WriteNumber("budgetLimit", ruleFailureReason.BudgetLimitOption.Value.Value);
-
-            if (ruleFailureReason.BudgetCounterOption.IsSet)
-                writer.WriteNumber("budgetCounter", ruleFailureReason.BudgetCounterOption.Value.Value);
-
-            if (ruleFailureReason.BudgetDeltaOption.IsSet)
-                writer.WriteNumber("budgetDelta", ruleFailureReason.BudgetDeltaOption.Value.Value);
-
-            if (ruleFailureReason.BudgetEntitiesOption.IsSet)
-            {
-                writer.WritePropertyName("budgetEntities");
-                writer.WriteStartArray();
-                foreach (var budgetEntitiesItem in ruleFailureReason.BudgetEntities)
-                {
-                    writer.WriteStringValue(RuleFailureReason.BudgetEntitiesEnumToJsonValue(budgetEntitiesItem));
-                }
-                writer.WriteEndArray();
-            }
         }
     }
 }

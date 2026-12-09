@@ -827,10 +827,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("activationPolicy", activationPolicyRawValue);
             }
             if (achievementStatusEntry.FixedStartDateOption.IsSet)
-            writer.WriteString("fixedStartDate", achievementStatusEntry.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
+                writer.WriteString("fixedStartDate", achievementStatusEntry.FixedStartDateOption.Value.Value.ToString(FixedStartDateFormat));
 
             if (achievementStatusEntry.EndDateOption.IsSet)
-            writer.WriteString("endDate", achievementStatusEntry.EndDateOption.Value.Value.ToString(EndDateFormat));
+                writer.WriteString("endDate", achievementStatusEntry.EndDateOption.Value.Value.ToString(EndDateFormat));
 
             if (achievementStatusEntry.AllowRollbackAfterCompletionOption.IsSet)
                 writer.WriteBoolean("allowRollbackAfterCompletion", achievementStatusEntry.AllowRollbackAfterCompletionOption.Value.Value);

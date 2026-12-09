@@ -108,15 +108,6 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Program'
-        /// </summary>
-        [Fact]
-        public void ProgramTest()
-        {
-            // TODO unit test for the property 'Program'
-        }
-
-        /// <summary>
         /// Test the property 'OnFailure'
         /// </summary>
         [Fact]

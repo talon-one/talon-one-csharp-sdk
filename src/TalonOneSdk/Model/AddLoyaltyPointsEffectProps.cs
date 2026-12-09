@@ -546,10 +546,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("desiredValue", addLoyaltyPointsEffectProps.DesiredValueOption.Value.Value);
 
             if (addLoyaltyPointsEffectProps.StartDateOption.IsSet)
-            writer.WriteString("startDate", addLoyaltyPointsEffectProps.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", addLoyaltyPointsEffectProps.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (addLoyaltyPointsEffectProps.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", addLoyaltyPointsEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", addLoyaltyPointsEffectProps.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (addLoyaltyPointsEffectProps.CartItemPositionOption.IsSet)
                 writer.WriteNumber("cartItemPosition", addLoyaltyPointsEffectProps.CartItemPositionOption.Value.Value);

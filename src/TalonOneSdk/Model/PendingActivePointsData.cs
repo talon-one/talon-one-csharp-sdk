@@ -400,16 +400,16 @@ namespace TalonOneSdk.Model
             writer.WriteString("SubledgerID", pendingActivePointsData.SubledgerID);
 
             if (pendingActivePointsData.ActiveOnOption.IsSet)
-            writer.WriteString("ActiveOn", pendingActivePointsData.ActiveOnOption.Value.Value.ToString(ActiveOnFormat));
+                writer.WriteString("ActiveOn", pendingActivePointsData.ActiveOnOption.Value.Value.ToString(ActiveOnFormat));
 
             if (pendingActivePointsData.ExpireOnOption.IsSet)
-            writer.WriteString("ExpireOn", pendingActivePointsData.ExpireOnOption.Value.Value.ToString(ExpireOnFormat));
+                writer.WriteString("ExpireOn", pendingActivePointsData.ExpireOnOption.Value.Value.ToString(ExpireOnFormat));
 
             if (pendingActivePointsData.SessionIntegrationIDOption.IsSet)
                 writer.WriteString("SessionIntegrationID", pendingActivePointsData.SessionIntegrationID);
 
             if (pendingActivePointsData.CreatedOption.IsSet)
-            writer.WriteString("Created", pendingActivePointsData.CreatedOption.Value.Value.ToString(CreatedFormat));
+                writer.WriteString("Created", pendingActivePointsData.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (pendingActivePointsData.AwaitsActivationOption.IsSet)
                 writer.WriteBoolean("AwaitsActivation", pendingActivePointsData.AwaitsActivationOption.Value.Value);

@@ -354,13 +354,13 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", addLoyaltyPoints.ValidityDuration);
 
             if (addLoyaltyPoints.ValidUntilOption.IsSet)
-            writer.WriteString("validUntil", addLoyaltyPoints.ValidUntilOption.Value.Value.ToString(ValidUntilFormat));
+                writer.WriteString("validUntil", addLoyaltyPoints.ValidUntilOption.Value.Value.ToString(ValidUntilFormat));
 
             if (addLoyaltyPoints.PendingDurationOption.IsSet)
                 writer.WriteString("pendingDuration", addLoyaltyPoints.PendingDuration);
 
             if (addLoyaltyPoints.PendingUntilOption.IsSet)
-            writer.WriteString("pendingUntil", addLoyaltyPoints.PendingUntilOption.Value.Value.ToString(PendingUntilFormat));
+                writer.WriteString("pendingUntil", addLoyaltyPoints.PendingUntilOption.Value.Value.ToString(PendingUntilFormat));
 
             if (addLoyaltyPoints.SubledgerIdOption.IsSet)
                 writer.WriteString("subledgerId", addLoyaltyPoints.SubledgerId);

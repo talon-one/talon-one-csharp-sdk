@@ -32,14 +32,14 @@ namespace TalonOneSdk.Model
         /// Initializes a new instance of the <see cref="RedeemLoyaltyPointsBlock" /> class.
         /// </summary>
         /// <param name="type">Identifies the block variant and determines which additional properties are present in it.</param>
-        /// <param name="program">The loyalty program whose balance points are deducted from.</param>
+        /// <param name="program">program</param>
         /// <param name="subledger">The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger.</param>
         /// <param name="value">value</param>
         /// <param name="id">Unique identifier for this block.</param>
         /// <param name="tags">Semantic labels attached to this block.</param>
         /// <param name="name">A custom description recorded as the reason for the point deduction.</param>
         [JsonConstructor]
-        public RedeemLoyaltyPointsBlock(string type, LoyaltyProgramBlockReference program, string subledger, RedeemLoyaltyPointsBlock1Value value, Option<string> id = default, Option<List<string>> tags = default, Option<string> name = default)
+        public RedeemLoyaltyPointsBlock(string type, RedeemLoyaltyPointsBlock1Program program, string subledger, RedeemLoyaltyPointsBlock1Value value, Option<string> id = default, Option<List<string>> tags = default, Option<string> name = default)
         {
             Type = type;
             Program = program;
@@ -61,11 +61,10 @@ namespace TalonOneSdk.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// The loyalty program whose balance points are deducted from.
+        /// Gets or Sets Program
         /// </summary>
-        /// <value>The loyalty program whose balance points are deducted from.</value>
         [JsonPropertyName("program")]
-        public LoyaltyProgramBlockReference Program { get; set; }
+        public RedeemLoyaltyPointsBlock1Program Program { get; set; }
 
         /// <summary>
         /// The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger.
@@ -195,7 +194,7 @@ namespace TalonOneSdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string> type = default;
-            Option<LoyaltyProgramBlockReference> program = default;
+            Option<RedeemLoyaltyPointsBlock1Program> program = default;
             Option<string> subledger = default;
             Option<RedeemLoyaltyPointsBlock1Value> value = default;
             Option<string> id = default;
@@ -221,7 +220,7 @@ namespace TalonOneSdk.Model
                             type = new Option<string>(utf8JsonReader.GetString());
                             break;
                         case "program":
-                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
+                            program = new Option<RedeemLoyaltyPointsBlock1Program>(JsonSerializer.Deserialize<RedeemLoyaltyPointsBlock1Program>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "subledger":
                             subledger = new Option<string>(utf8JsonReader.GetString());

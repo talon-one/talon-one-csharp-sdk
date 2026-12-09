@@ -852,13 +852,13 @@ namespace TalonOneSdk.Model
             writer.WriteString("TransactionUUID", loyaltyCardPointsAddedDeductedNotification.TransactionUUID);
 
             if (loyaltyCardPointsAddedDeductedNotification.ExpiryDateOption.IsSet)
-            writer.WriteString("ExpiryDate", loyaltyCardPointsAddedDeductedNotification.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("ExpiryDate", loyaltyCardPointsAddedDeductedNotification.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (loyaltyCardPointsAddedDeductedNotification.StartDateOption.IsSet)
-            writer.WriteString("StartDate", loyaltyCardPointsAddedDeductedNotification.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("StartDate", loyaltyCardPointsAddedDeductedNotification.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (loyaltyCardPointsAddedDeductedNotification.CreatedOption.IsSet)
-            writer.WriteString("Created", loyaltyCardPointsAddedDeductedNotification.CreatedOption.Value.Value.ToString(CreatedFormat));
+                writer.WriteString("Created", loyaltyCardPointsAddedDeductedNotification.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (loyaltyCardPointsAddedDeductedNotification.AwaitsActivationOption.IsSet)
                 writer.WriteBoolean("AwaitsActivation", loyaltyCardPointsAddedDeductedNotification.AwaitsActivationOption.Value.Value);

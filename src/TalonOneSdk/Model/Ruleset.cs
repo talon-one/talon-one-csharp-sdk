@@ -426,7 +426,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("templateId", ruleset.TemplateIdOption.Value.Value);
 
             if (ruleset.ActivatedAtOption.IsSet)
-            writer.WriteString("activatedAt", ruleset.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
+                writer.WriteString("activatedAt", ruleset.ActivatedAtOption.Value.Value.ToString(ActivatedAtFormat));
         }
     }
 }

@@ -436,10 +436,10 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("props");
             JsonSerializer.Serialize(writer, strikethroughEffect.Props, jsonSerializerOptions);
             if (strikethroughEffect.StartTimeOption.IsSet)
-            writer.WriteString("startTime", strikethroughEffect.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", strikethroughEffect.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (strikethroughEffect.EndTimeOption.IsSet)
-            writer.WriteString("endTime", strikethroughEffect.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", strikethroughEffect.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (strikethroughEffect.SelectedPriceTypeOption.IsSet)
                 writer.WriteString("selectedPriceType", strikethroughEffect.SelectedPriceType);

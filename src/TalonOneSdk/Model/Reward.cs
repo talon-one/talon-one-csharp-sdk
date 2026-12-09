@@ -641,10 +641,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("validityDuration", reward.ValidityDuration);
 
             if (reward.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", reward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", reward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (reward.ModifiedOption.IsSet)
-            writer.WriteString("modified", reward.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", reward.ModifiedOption.Value.Value.ToString(ModifiedFormat));
         }
     }
 }

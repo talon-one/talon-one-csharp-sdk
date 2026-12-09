@@ -630,10 +630,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("unlockedByProfileIntegrationId", customerProfileReward.UnlockedByProfileIntegrationId);
 
             if (customerProfileReward.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", customerProfileReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", customerProfileReward.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (customerProfileReward.UsedAtOption.IsSet)
-            writer.WriteString("usedAt", customerProfileReward.UsedAtOption.Value.Value.ToString(UsedAtFormat));
+                writer.WriteString("usedAt", customerProfileReward.UsedAtOption.Value.Value.ToString(UsedAtFormat));
 
             if (customerProfileReward.UsedByProfileIntegrationIdOption.IsSet)
                 writer.WriteString("usedByProfileIntegrationId", customerProfileReward.UsedByProfileIntegrationId);

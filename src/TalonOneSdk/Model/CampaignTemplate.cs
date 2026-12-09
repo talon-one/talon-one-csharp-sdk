@@ -1177,7 +1177,7 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("campaignsCount", campaignTemplate.CampaignsCountOption.Value.Value);
 
             if (campaignTemplate.UpdatedOption.IsSet)
-            writer.WriteString("updated", campaignTemplate.UpdatedOption.Value.Value.ToString(UpdatedFormat));
+                writer.WriteString("updated", campaignTemplate.UpdatedOption.Value.Value.ToString(UpdatedFormat));
 
             if (campaignTemplate.UpdatedByOption.IsSet)
                 writer.WriteString("updatedBy", campaignTemplate.UpdatedBy);

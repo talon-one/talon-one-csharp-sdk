@@ -278,10 +278,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("adjustmentReferenceId", priceDetail.AdjustmentReferenceIdOption.Value.Value);
 
             if (priceDetail.AdjustmentEffectiveFromOption.IsSet)
-            writer.WriteString("adjustmentEffectiveFrom", priceDetail.AdjustmentEffectiveFromOption.Value.Value.ToString(AdjustmentEffectiveFromFormat));
+                writer.WriteString("adjustmentEffectiveFrom", priceDetail.AdjustmentEffectiveFromOption.Value.Value.ToString(AdjustmentEffectiveFromFormat));
 
             if (priceDetail.AdjustmentEffectiveUntilOption.IsSet)
-            writer.WriteString("adjustmentEffectiveUntil", priceDetail.AdjustmentEffectiveUntilOption.Value.Value.ToString(AdjustmentEffectiveUntilFormat));
+                writer.WriteString("adjustmentEffectiveUntil", priceDetail.AdjustmentEffectiveUntilOption.Value.Value.ToString(AdjustmentEffectiveUntilFormat));
         }
     }
 }

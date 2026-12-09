@@ -242,7 +242,7 @@ namespace TalonOneSdk.Model
             writer.WriteNumber("campaignId", valueMap.CampaignId);
 
             if (valueMap.CreatedOption.IsSet)
-            writer.WriteString("created", valueMap.CreatedOption.Value.Value.ToString(CreatedFormat));
+                writer.WriteString("created", valueMap.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (valueMap.CreatedByOption.IsSet)
                 writer.WriteNumber("createdBy", valueMap.CreatedByOption.Value.Value);

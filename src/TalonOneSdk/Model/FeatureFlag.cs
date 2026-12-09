@@ -255,10 +255,10 @@ namespace TalonOneSdk.Model
             writer.WriteString("value", featureFlag.Value);
 
             if (featureFlag.CreatedOption.IsSet)
-            writer.WriteString("created", featureFlag.CreatedOption.Value.Value.ToString(CreatedFormat));
+                writer.WriteString("created", featureFlag.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (featureFlag.ModifiedOption.IsSet)
-            writer.WriteString("modified", featureFlag.ModifiedOption.Value.Value.ToString(ModifiedFormat));
+                writer.WriteString("modified", featureFlag.ModifiedOption.Value.Value.ToString(ModifiedFormat));
         }
     }
 }

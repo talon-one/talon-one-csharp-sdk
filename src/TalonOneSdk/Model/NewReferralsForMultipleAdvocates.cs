@@ -365,10 +365,10 @@ namespace TalonOneSdk.Model
             writer.WritePropertyName("advocateProfileIntegrationIds");
             JsonSerializer.Serialize(writer, newReferralsForMultipleAdvocates.AdvocateProfileIntegrationIds, jsonSerializerOptions);
             if (newReferralsForMultipleAdvocates.StartDateOption.IsSet)
-            writer.WriteString("startDate", newReferralsForMultipleAdvocates.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", newReferralsForMultipleAdvocates.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (newReferralsForMultipleAdvocates.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", newReferralsForMultipleAdvocates.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", newReferralsForMultipleAdvocates.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (newReferralsForMultipleAdvocates.AttributesOption.IsSet)
             {

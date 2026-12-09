@@ -336,10 +336,10 @@ namespace TalonOneSdk.Model
             writer.WriteString("advocateProfileIntegrationId", newReferral.AdvocateProfileIntegrationId);
 
             if (newReferral.StartDateOption.IsSet)
-            writer.WriteString("startDate", newReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
+                writer.WriteString("startDate", newReferral.StartDateOption.Value.Value.ToString(StartDateFormat));
 
             if (newReferral.ExpiryDateOption.IsSet)
-            writer.WriteString("expiryDate", newReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
+                writer.WriteString("expiryDate", newReferral.ExpiryDateOption.Value.Value.ToString(ExpiryDateFormat));
 
             if (newReferral.UsageLimitOption.IsSet)
                 writer.WriteNumber("usageLimit", newReferral.UsageLimitOption.Value.Value);

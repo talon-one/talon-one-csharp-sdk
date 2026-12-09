@@ -225,7 +225,7 @@ namespace TalonOneSdk.Model
             writer.WriteString("recipientIntegrationId", couponReservation.RecipientIntegrationId);
 
             if (couponReservation.CreatedAtOption.IsSet)
-            writer.WriteString("createdAt", couponReservation.CreatedAtOption.Value.Value.ToString(CreatedAtFormat));
+                writer.WriteString("createdAt", couponReservation.CreatedAtOption.Value.Value.ToString(CreatedAtFormat));
         }
     }
 }

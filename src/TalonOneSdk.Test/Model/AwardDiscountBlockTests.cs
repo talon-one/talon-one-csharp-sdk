@@ -117,15 +117,6 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Scope'
-        /// </summary>
-        [Fact]
-        public void ScopeTest()
-        {
-            // TODO unit test for the property 'Scope'
-        }
-
-        /// <summary>
         /// Test the property 'ExcludedFromPriceHistory'
         /// </summary>
         [Fact]

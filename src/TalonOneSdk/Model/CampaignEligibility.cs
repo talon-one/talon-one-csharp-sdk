@@ -692,10 +692,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", campaignEligibility.Description);
 
             if (campaignEligibility.StartTimeOption.IsSet)
-            writer.WriteString("startTime", campaignEligibility.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", campaignEligibility.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (campaignEligibility.EndTimeOption.IsSet)
-            writer.WriteString("endTime", campaignEligibility.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", campaignEligibility.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (campaignEligibility.AttributesOption.IsSet)
             {

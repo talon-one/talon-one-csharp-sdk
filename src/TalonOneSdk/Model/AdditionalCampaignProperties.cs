@@ -905,10 +905,10 @@ namespace TalonOneSdk.Model
                 writer.WriteNumber("reservecouponEffectCount", additionalCampaignProperties.ReservecouponEffectCountOption.Value.Value);
 
             if (additionalCampaignProperties.LastActivityOption.IsSet)
-            writer.WriteString("lastActivity", additionalCampaignProperties.LastActivityOption.Value.Value.ToString(LastActivityFormat));
+                writer.WriteString("lastActivity", additionalCampaignProperties.LastActivityOption.Value.Value.ToString(LastActivityFormat));
 
             if (additionalCampaignProperties.UpdatedOption.IsSet)
-            writer.WriteString("updated", additionalCampaignProperties.UpdatedOption.Value.Value.ToString(UpdatedFormat));
+                writer.WriteString("updated", additionalCampaignProperties.UpdatedOption.Value.Value.ToString(UpdatedFormat));
 
             if (additionalCampaignProperties.CreatedByOption.IsSet)
                 writer.WriteString("createdBy", additionalCampaignProperties.CreatedBy);

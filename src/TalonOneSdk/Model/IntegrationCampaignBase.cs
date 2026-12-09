@@ -622,10 +622,10 @@ namespace TalonOneSdk.Model
                 writer.WriteString("description", integrationCampaignBase.Description);
 
             if (integrationCampaignBase.StartTimeOption.IsSet)
-            writer.WriteString("startTime", integrationCampaignBase.StartTimeOption.Value.Value.ToString(StartTimeFormat));
+                writer.WriteString("startTime", integrationCampaignBase.StartTimeOption.Value.Value.ToString(StartTimeFormat));
 
             if (integrationCampaignBase.EndTimeOption.IsSet)
-            writer.WriteString("endTime", integrationCampaignBase.EndTimeOption.Value.Value.ToString(EndTimeFormat));
+                writer.WriteString("endTime", integrationCampaignBase.EndTimeOption.Value.Value.ToString(EndTimeFormat));
 
             if (integrationCampaignBase.AttributesOption.IsSet)
             {

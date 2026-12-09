@@ -33,12 +33,12 @@ namespace TalonOneSdk.Model
         /// </summary>
         /// <param name="type">Identifies the block variant and determines which additional properties are present in it.</param>
         /// <param name="operator">The action to perform. &#x60;join&#x60; adds the customer to the loyalty program.</param>
-        /// <param name="program">The loyalty program the customer joins.</param>
+        /// <param name="program">program</param>
         /// <param name="id">Unique identifier for this block.</param>
         /// <param name="tags">Semantic labels attached to this block.</param>
         /// <param name="joinDate">The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. &#x60;2026-01-15T10:00:00Z&#x60;). - A reference to a value, such as &#x60;{{$Now}}&#x60; or an attribute. - A relative time: an object with a &#x60;baseline&#x60; time, a &#x60;duration&#x60;, and an &#x60;operator&#x60;   that is &#x60;laterBy&#x60; or &#x60;earlierBy&#x60;. - A rounded time: an object with a &#x60;baseline&#x60; time, a &#x60;unit&#x60; (such as &#x60;day&#x60;, &#x60;hour&#x60; or   &#x60;month&#x60;), and a &#x60;direction&#x60; that is &#x60;start&#x60; or &#x60;end&#x60;. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form.</param>
         [JsonConstructor]
-        public UpdateLoyaltyProgramMembershipBlock(string type, OperatorEnum @operator, LoyaltyProgramBlockReference program, Option<string> id = default, Option<List<string>> tags = default, Object joinDate = default)
+        public UpdateLoyaltyProgramMembershipBlock(string type, OperatorEnum @operator, UpdateLoyaltyProgramMembershipBlock1Program program, Option<string> id = default, Option<List<string>> tags = default, Object joinDate = default)
         {
             Type = type;
             Operator = @operator;
@@ -120,11 +120,10 @@ namespace TalonOneSdk.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// The loyalty program the customer joins.
+        /// Gets or Sets Program
         /// </summary>
-        /// <value>The loyalty program the customer joins.</value>
         [JsonPropertyName("program")]
-        public LoyaltyProgramBlockReference Program { get; set; }
+        public UpdateLoyaltyProgramMembershipBlock1Program Program { get; set; }
 
         /// <summary>
         /// Used to track the state of Id
@@ -233,7 +232,7 @@ namespace TalonOneSdk.Model
 
             Option<string> type = default;
             Option<UpdateLoyaltyProgramMembershipBlock.OperatorEnum?> varOperator = default;
-            Option<LoyaltyProgramBlockReference> program = default;
+            Option<UpdateLoyaltyProgramMembershipBlock1Program> program = default;
             Option<string> id = default;
             Option<List<string>> tags = default;
             Option<Object> joinDate = default;
@@ -267,7 +266,7 @@ namespace TalonOneSdk.Model
                             }
                             break;
                         case "program":
-                            program = new Option<LoyaltyProgramBlockReference>(JsonSerializer.Deserialize<LoyaltyProgramBlockReference>(ref utf8JsonReader, jsonSerializerOptions));
+                            program = new Option<UpdateLoyaltyProgramMembershipBlock1Program>(JsonSerializer.Deserialize<UpdateLoyaltyProgramMembershipBlock1Program>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "id":
                             id = new Option<string>(utf8JsonReader.GetString());

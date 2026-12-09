@@ -153,6 +153,15 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'OverrideFilename'
+        /// </summary>
+        [Fact]
+        public void OverrideFilenameTest()
+        {
+            // TODO unit test for the property 'OverrideFilename'
+        }
+
+        /// <summary>
         /// Test the property 'Modified'
         /// </summary>
         [Fact]

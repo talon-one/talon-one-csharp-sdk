@@ -39,9 +39,8 @@ namespace TalonOneSdk.Model
         /// <param name="created">The timestamp when the loyalty transaction occurred.</param>
         /// <param name="awaitsActivation">Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.</param>
         /// <param name="validityDuration">The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set. </param>
-        /// <param name="transactionUUID">The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in &#x60;Data&#x60; refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired. </param>
         [JsonConstructor]
-        public ExpiringPointsData(DateTime expiryDate, long loyaltyProgramID, string customerProfileID, decimal amountOfExpiringPoints, string subledgerID, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default, Option<Guid?> transactionUUID = default)
+        public ExpiringPointsData(DateTime expiryDate, long loyaltyProgramID, string customerProfileID, decimal amountOfExpiringPoints, string subledgerID, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default)
         {
             ExpiryDate = expiryDate;
             LoyaltyProgramID = loyaltyProgramID;
@@ -51,7 +50,6 @@ namespace TalonOneSdk.Model
             CreatedOption = created;
             AwaitsActivationOption = awaitsActivation;
             ValidityDurationOption = validityDuration;
-            TransactionUUIDOption = transactionUUID;
             OnCreated();
         }
 
@@ -142,21 +140,6 @@ namespace TalonOneSdk.Model
         public string ValidityDuration { get { return this.ValidityDurationOption.Value; } set { this.ValidityDurationOption = new Option<string>(value); } }
 
         /// <summary>
-        /// Used to track the state of TransactionUUID
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Guid?> TransactionUUIDOption { get; private set; }
-
-        /// <summary>
-        /// The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in &#x60;Data&#x60; refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired. 
-        /// </summary>
-        /// <value>The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in &#x60;Data&#x60; refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired. </value>
-        /* <example>9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222</example> */
-        [JsonPropertyName("TransactionUUID")]
-        public Guid? TransactionUUID { get { return this.TransactionUUIDOption.Value; } set { this.TransactionUUIDOption = new Option<Guid?>(value); } }
-
-        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -178,7 +161,6 @@ namespace TalonOneSdk.Model
             sb.Append("  Created: ").Append(Created).Append("\n");
             sb.Append("  AwaitsActivation: ").Append(AwaitsActivation).Append("\n");
             sb.Append("  ValidityDuration: ").Append(ValidityDuration).Append("\n");
-            sb.Append("  TransactionUUID: ").Append(TransactionUUID).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -251,7 +233,6 @@ namespace TalonOneSdk.Model
             Option<DateTime?> created = default;
             Option<bool?> awaitsActivation = default;
             Option<string> validityDuration = default;
-            Option<Guid?> transactionUUID = default;
 
             while (utf8JsonReader.Read())
             {
@@ -292,9 +273,6 @@ namespace TalonOneSdk.Model
                         case "ValidityDuration":
                             validityDuration = new Option<string>(utf8JsonReader.GetString());
                             break;
-                        case "TransactionUUID":
-                            transactionUUID = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
-                            break;
                         default:
                             break;
                     }
@@ -331,7 +309,7 @@ namespace TalonOneSdk.Model
             if (subledgerID.IsSet && subledgerID.Value == null)
                 throw new JsonException("Property is not nullable for class ExpiringPointsData: SubledgerID.");
 
-            return new ExpiringPointsData(expiryDate.Value.Value, loyaltyProgramID.Value.Value, customerProfileID.Value, amountOfExpiringPoints.Value.Value, subledgerID.Value, created, awaitsActivation, validityDuration, transactionUUID);
+            return new ExpiringPointsData(expiryDate.Value.Value, loyaltyProgramID.Value.Value, customerProfileID.Value, amountOfExpiringPoints.Value.Value, subledgerID.Value, created, awaitsActivation, validityDuration);
         }
 
         /// <summary>
@@ -373,16 +351,13 @@ namespace TalonOneSdk.Model
             writer.WriteString("SubledgerID", expiringPointsData.SubledgerID);
 
             if (expiringPointsData.CreatedOption.IsSet)
-            writer.WriteString("Created", expiringPointsData.CreatedOption.Value.Value.ToString(CreatedFormat));
+                writer.WriteString("Created", expiringPointsData.CreatedOption.Value.Value.ToString(CreatedFormat));
 
             if (expiringPointsData.AwaitsActivationOption.IsSet)
                 writer.WriteBoolean("AwaitsActivation", expiringPointsData.AwaitsActivationOption.Value.Value);
 
             if (expiringPointsData.ValidityDurationOption.IsSet)
                 writer.WriteString("ValidityDuration", expiringPointsData.ValidityDuration);
-
-            if (expiringPointsData.TransactionUUIDOption.IsSet)
-                writer.WriteString("TransactionUUID", expiringPointsData.TransactionUUIDOption.Value.Value);
         }
     }
 }
