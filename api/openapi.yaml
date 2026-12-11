@@ -16808,6 +16808,7 @@ components:
           description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
           example: rejectCoupon
           type: string
+          x-setter-visibility: protected
         triggeredByCoupon:
           description: The ID of the coupon that was being evaluated when this effect
             was triggered.
@@ -16918,59 +16919,26 @@ components:
       title: rollbackCoupon
     EffectRollbackCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackCoupon`.
-            enum:
-            - rollbackCoupon
-            type: string
           props:
             $ref: "#/components/schemas/RollbackCouponEffectProps"
         required:
-        - effectType
         - props
         title: rollbackCoupon
     EffectAcceptCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `acceptCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `acceptCoupon`.
-            enum:
-            - acceptCoupon
-            type: string
           props:
             $ref: "#/components/schemas/AcceptCouponEffectProps"
         required:
-        - effectType
         - props
         title: acceptCoupon
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackCoupon"
-      example:
-        experimentId: 12
-        campaignId: 244
-        rulesetId: 73
-        ruleIndex: 2
-        ruleName: Give 20% discount
-        effectType: acceptCoupon
-        triggeredByCoupon: 4928
-        triggeredForCatalogItem: 786
-        conditionIndex: 786
-        evaluationGroupID: 3
-        evaluationGroupMode: stackable
-        campaignRevisionId: 1
-        campaignRevisionVersionId: 5
-        selectedPriceType: member
-        selectedPrice: 100
-        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
-        rewardId: 7
-        rewardIntegrationId: reward-unlock-123
-        props:
-          value: COUP-XYZ789
     AcceptReferralEffectProps:
       description: |-
         This effect indicates that the referral code supplied is valid.
@@ -17005,34 +16973,22 @@ components:
       title: rollbackReferral
     EffectRollbackReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackReferral`.
-            enum:
-            - rollbackReferral
-            type: string
           props:
             $ref: "#/components/schemas/RollbackReferralEffectProps"
         required:
-        - effectType
         - props
         title: rollbackReferral
     EffectAcceptReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `acceptReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `acceptReferral`.
-            enum:
-            - acceptReferral
-            type: string
           props:
             $ref: "#/components/schemas/AcceptReferralEffectProps"
         required:
-        - effectType
         - props
         title: acceptReferral
         x-rollback-effect:
@@ -17063,18 +17019,12 @@ components:
       title: addFreeItem
     EffectAddFreeItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addFreeItem` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addFreeItem`.
-            enum:
-            - addFreeItem
-            type: string
           props:
             $ref: "#/components/schemas/AddFreeItemEffectProps"
         required:
-        - effectType
         - props
         title: addFreeItem
     LoyaltyCardIdentifier:
@@ -17255,53 +17205,37 @@ components:
       title: rollbackAddedLoyaltyPoints
     EffectRollbackAddedLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackAddedLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackAddedLoyaltyPoints`.
-            enum:
-            - rollbackAddedLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/RollbackAddedLoyaltyPointsEffectProps"
         required:
-        - effectType
         - props
         title: rollbackAddedLoyaltyPoints
     EffectAddLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addLoyaltyPoints` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addLoyaltyPoints`.
-            enum:
-            - addLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/AddLoyaltyPointsEffectProps"
         required:
-        - effectType
         - props
         title: addLoyaltyPoints
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
     EffectAddNegativeLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addNegativeLoyaltyPoints` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
-        properties:
-          effectType:
-            description: An effect discriminator of type `addNegativeLoyaltyPoints`.
-            enum:
-            - addNegativeLoyaltyPoints
-            type: string
+        properties: {}
         required:
-        - effectType
+        - props
         title: addNegativeLoyaltyPoints
+        type: object
     AddToAudienceEffectProps:
       description: "This effect is triggered when a rule containing an [Update audience](https://docs.talon.one/docs/product/rules/effects/use-effects#update-an-audience)\
         \ effect with **Add customer to an audience** selected is validated. It indicates\
@@ -17335,18 +17269,12 @@ components:
       title: addToAudience
     EffectAddToAudience:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addToAudience` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addToAudience`.
-            enum:
-            - addToAudience
-            type: string
           props:
             $ref: "#/components/schemas/AddToAudienceEffectProps"
         required:
-        - effectType
         - props
         title: addToAudience
     AwardGiveawayEffectProps:
@@ -17391,18 +17319,12 @@ components:
       title: awardGiveaway
     EffectAwardGiveaway:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `awardGiveaway` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `awardGiveaway`.
-            enum:
-            - awardGiveaway
-            type: string
           props:
             $ref: "#/components/schemas/AwardGiveawayEffectProps"
         required:
-        - effectType
         - props
         title: awardGiveaway
     BoostLoyaltyTierEffectProps:
@@ -17492,35 +17414,23 @@ components:
       title: rollbackTierBoost
     EffectRollbackTierBoost:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackTierBoost` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect of type `rollbackTierBoost`.
-            enum:
-            - rollbackTierBoost
-            type: string
           props:
             $ref: "#/components/schemas/RollbackTierBoostEffectProps"
         required:
-        - effectType
         - props
         title: rollbackTierBoost
     EffectBoostLoyaltyTier:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `boostLoyaltyTier` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `boostLoyaltyTier`.
-            enum:
-            - boostLoyaltyTier
-            type: string
           props:
             $ref: "#/components/schemas/BoostLoyaltyTierEffectProps"
         required:
-        - effectType
         - props
         title: boostLoyaltyTier
         x-rollback-effect:
@@ -17545,18 +17455,12 @@ components:
       title: triggerWebhook
     EffectCallApi:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `callApi` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `callApi`.
-            enum:
-            - callApi
-            type: string
           props:
             $ref: "#/components/schemas/TriggerWebhookEffectProps"
         required:
-        - effectType
         - props
         title: callApi
     ChangeLoyaltyTierLevelEffectProps:
@@ -17601,19 +17505,13 @@ components:
       title: changeLoyaltyTierLevel
     EffectChangeLoyaltyTierLevel:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `changeLoyaltyTierLevel` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `changeLoyaltyTierLevel`.
-            enum:
-            - changeLoyaltyTierLevel
-            type: string
           props:
             $ref: "#/components/schemas/ChangeLoyaltyTierLevelEffectProps"
         required:
-        - effectType
         - props
         title: changeLoyaltyTierLevel
     CouponCreatedEffectProps:
@@ -17640,18 +17538,12 @@ components:
       title: couponCreated
     EffectCouponCreated:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `couponCreated` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `couponCreated`.
-            enum:
-            - couponCreated
-            type: string
           props:
             $ref: "#/components/schemas/CouponCreatedEffectProps"
         required:
-        - effectType
         - props
         title: couponCreated
     CustomEffectProps:
@@ -17711,18 +17603,12 @@ components:
       title: customEffect
     EffectCustomEffect:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `customEffect` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `customEffect`.
-            enum:
-            - customEffect
-            type: string
           props:
             $ref: "#/components/schemas/CustomEffectProps"
         required:
-        - effectType
         - props
         title: customEffect
     DeductLoyaltyPointsEffectProps:
@@ -17845,36 +17731,24 @@ components:
       title: rollbackDeductedLoyaltyPoints
     EffectRollbackDeductedLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackDeductedLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackDeductedLoyaltyPoints`.
-            enum:
-            - rollbackDeductedLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/RollbackDeductedLoyaltyPointsEffectProps"
         required:
-        - effectType
         - props
         title: rollbackDeductedLoyaltyPoints
     EffectDeductLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `deductLoyaltyPoints` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `deductLoyaltyPoints`.
-            enum:
-            - deductLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/DeductLoyaltyPointsEffectProps"
         required:
-        - effectType
         - props
         title: deductLoyaltyPoints
         x-rollback-effect:
@@ -17893,18 +17767,12 @@ components:
       title: error
     EffectError:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `error` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `error`.
-            enum:
-            - error
-            type: string
           props:
             $ref: "#/components/schemas/ErrorEffectProps"
         required:
-        - effectType
         - props
         title: error
     LoyaltyLedgerEntryExpiryDateChange:
@@ -17984,19 +17852,13 @@ components:
       title: extendLoyaltyPointsExpiryDate
     EffectExtendLoyaltyPointsExpiryDate:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `extendLoyaltyPointsExpiryDate` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `extendLoyaltyPointsExpiryDate`.
-            enum:
-            - extendLoyaltyPointsExpiryDate
-            type: string
           props:
             $ref: "#/components/schemas/ExtendLoyaltyPointsExpiryDateEffectProps"
         required:
-        - effectType
         - props
         title: extendLoyaltyPointsExpiryDate
     IncreaseAchievementProgressEffectProps:
@@ -18098,36 +17960,24 @@ components:
       title: rollbackIncreasedAchievementProgress
     EffectRollbackIncreasedAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackIncreasedAchievementProgress` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackIncreasedAchievementProgress`.
-            enum:
-            - rollbackIncreasedAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressEffectProps"
         required:
-        - effectType
         - props
         title: rollbackIncreasedAchievementProgress
     EffectIncreaseAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `increaseAchievementProgress` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `increaseAchievementProgress`.
-            enum:
-            - increaseAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressEffectProps"
         required:
-        - effectType
         - props
         title: increaseAchievementProgress
         x-rollback-effect:
@@ -18214,19 +18064,13 @@ components:
       title: increaseAchievementProgressPerItem
     EffectIncreaseAchievementProgressPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `increaseAchievementProgressPerItem` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `increaseAchievementProgressPerItem`.
-            enum:
-            - increaseAchievementProgressPerItem
-            type: string
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressPerItemEffectProps"
         required:
-        - effectType
         - props
         title: increaseAchievementProgressPerItem
     JoinLoyaltyProgramEffectProps:
@@ -18258,35 +18102,25 @@ components:
       title: joinLoyaltyProgram
     EffectJoinLoyaltyProgram:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `joinLoyaltyProgram` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `joinLoyaltyProgram`.
-            enum:
-            - joinLoyaltyProgram
-            type: string
           props:
             $ref: "#/components/schemas/JoinLoyaltyProgramEffectProps"
         required:
-        - effectType
         - props
         title: joinLoyaltyProgram
     EffectOffsetNegativeLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `offsetNegativeLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
-        properties:
-          effectType:
-            description: An effect discriminator of type `offsetNegativeLoyaltyPoints`.
-            enum:
-            - offsetNegativeLoyaltyPoints
-            type: string
+        properties: {}
         required:
-        - effectType
+        - props
         title: offsetNegativeLoyaltyPoints
+        type: object
     RedeemReferralEffectProps:
       deprecated: true
       description: |
@@ -18309,18 +18143,12 @@ components:
       title: redeemReferral
     EffectRedeemReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `redeemReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `redeemReferral`.
-            enum:
-            - redeemReferral
-            type: string
           props:
             $ref: "#/components/schemas/RedeemReferralEffectProps"
         required:
-        - effectType
         - props
         title: redeemReferral
         x-rollback-effect:
@@ -18340,18 +18168,12 @@ components:
       title: referralCreated
     EffectReferralCreated:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `referralCreated` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `referralCreated`.
-            enum:
-            - referralCreated
-            type: string
           props:
             $ref: "#/components/schemas/ReferralCreatedEffectProps"
         required:
-        - effectType
         - props
         title: referralCreated
     RejectCouponEffectProps:
@@ -18416,18 +18238,12 @@ components:
       title: rejectCoupon
     EffectRejectCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rejectCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rejectCoupon`.
-            enum:
-            - rejectCoupon
-            type: string
           props:
             $ref: "#/components/schemas/RejectCouponEffectProps"
         required:
-        - effectType
         - props
         title: rejectCoupon
     RejectReferralEffectProps:
@@ -18490,18 +18306,12 @@ components:
       title: rejectReferral
     EffectRejectReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rejectReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rejectReferral`.
-            enum:
-            - rejectReferral
-            type: string
           props:
             $ref: "#/components/schemas/RejectReferralEffectProps"
         required:
-        - effectType
         - props
         title: rejectReferral
     RemoveFromAudienceEffectProps:
@@ -18537,19 +18347,13 @@ components:
       title: removeFromAudience
     EffectRemoveFromAudience:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `removeFromAudience` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `removeFromAudience`.
-            enum:
-            - removeFromAudience
-            type: string
           props:
             $ref: "#/components/schemas/RemoveFromAudienceEffectProps"
         required:
-        - effectType
         - props
         title: removeFromAudience
     ReserveCouponEffectProps:
@@ -18579,18 +18383,12 @@ components:
       title: reserveCoupon
     EffectReserveCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `reserveCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `reserveCoupon`.
-            enum:
-            - reserveCoupon
-            type: string
           props:
             $ref: "#/components/schemas/ReserveCouponEffectProps"
         required:
-        - effectType
         - props
         title: reserveCoupon
     RollbackDiscountEffectProps:
@@ -18645,18 +18443,12 @@ components:
       title: rollbackDiscount
     EffectRollbackDiscount:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackDiscount` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackDiscount`.
-            enum:
-            - rollbackDiscount
-            type: string
           props:
             $ref: "#/components/schemas/RollbackDiscountEffectProps"
         required:
-        - effectType
         - props
         title: rollbackDiscount
     RollbackIncreasedAchievementProgressPerItemEffectProps:
@@ -18734,19 +18526,13 @@ components:
       title: rollbackIncreasedAchievementProgressPerItem
     EffectRollbackIncreasedAchievementProgressPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackIncreasedAchievementProgressPerItem` effect and\
           \ its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackIncreasedAchievementProgressPerItem`.
-            enum:
-            - rollbackIncreasedAchievementProgressPerItem
-            type: string
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressPerItemEffectProps"
         required:
-        - effectType
         - props
         title: rollbackIncreasedAchievementProgressPerItem
     RollbackUseRewardEffectProps:
@@ -18778,19 +18564,13 @@ components:
       title: rollbackUseReward
     EffectRollbackUseReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackUseReward` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackUseReward`.
-            enum:
-            - rollbackUseReward
-            type: string
           props:
             $ref: "#/components/schemas/RollbackUseRewardEffectProps"
         required:
-        - effectType
         - props
         title: rollbackUseReward
     UpdateAttributeEffectProps:
@@ -18814,18 +18594,12 @@ components:
       title: set
     EffectSet:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `set` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `set`.
-            enum:
-            - set
-            type: string
           props:
             $ref: "#/components/schemas/UpdateAttributeEffectProps"
         required:
-        - effectType
         - props
         title: set
     SetDiscountEffectProps:
@@ -18867,18 +18641,12 @@ components:
       title: setDiscount
     EffectSetDiscount:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscount` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscount`.
-            enum:
-            - setDiscount
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountEffectProps"
         required:
-        - effectType
         - props
         title: setDiscount
         x-rollback-effect:
@@ -18920,19 +18688,13 @@ components:
       title: setDiscountPerAdditionalCost
     EffectSetDiscountPerAdditionalCost:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerAdditionalCost` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerAdditionalCost`.
-            enum:
-            - setDiscountPerAdditionalCost
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostEffectProps"
         required:
-        - effectType
         - props
         title: setDiscountPerAdditionalCost
         x-rollback-effect:
@@ -18987,19 +18749,13 @@ components:
       title: setDiscountPerAdditionalCostPerItem
     EffectSetDiscountPerAdditionalCostPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerAdditionalCostPerItem` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerAdditionalCostPerItem`.
-            enum:
-            - setDiscountPerAdditionalCostPerItem
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostPerItemEffectProps"
         required:
-        - effectType
         - props
         title: setDiscountPerAdditionalCostPerItem
         x-rollback-effect:
@@ -19095,19 +18851,13 @@ components:
       title: setDiscountPerItem
     EffectSetDiscountPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerItem` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerItem`.
-            enum:
-            - setDiscountPerItem
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerItemEffectProps"
         required:
-        - effectType
         - props
         title: setDiscountPerItem
         x-rollback-effect:
@@ -19148,19 +18898,13 @@ components:
       title: setLoyaltyPointsExpiryDate
     EffectSetLoyaltyPointsExpiryDate:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setLoyaltyPointsExpiryDate` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setLoyaltyPointsExpiryDate`.
-            enum:
-            - setLoyaltyPointsExpiryDate
-            type: string
           props:
             $ref: "#/components/schemas/SetLoyaltyPointsExpiryDateEffectProps"
         required:
-        - effectType
         - props
         title: setLoyaltyPointsExpiryDate
     ShowBundleMetadataEffectProps:
@@ -19204,19 +18948,13 @@ components:
       title: showBundleMetadata
     EffectShowBundleMetadata:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `showBundleMetadata` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `showBundleMetadata`.
-            enum:
-            - showBundleMetadata
-            type: string
           props:
             $ref: "#/components/schemas/ShowBundleMetadataEffectProps"
         required:
-        - effectType
         - props
         title: showBundleMetadata
     ShowNotificationEffectProps:
@@ -19252,18 +18990,12 @@ components:
       title: showNotification
     EffectShowNotification:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `showNotification` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `showNotification`.
-            enum:
-            - showNotification
-            type: string
           props:
             $ref: "#/components/schemas/ShowNotificationEffectProps"
         required:
-        - effectType
         - props
         title: showNotification
     StartAchievementProgressEffectProps:
@@ -19352,19 +19084,13 @@ components:
       title: startAchievementProgress
     EffectStartAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `startAchievementProgress` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `startAchievementProgress`.
-            enum:
-            - startAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/StartAchievementProgressEffectProps"
         required:
-        - effectType
         - props
         title: startAchievementProgress
     UnlockRewardEffectProps:
@@ -19419,18 +19145,12 @@ components:
       title: unlockReward
     EffectUnlockReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `unlockReward` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `unlockReward`.
-            enum:
-            - unlockReward
-            type: string
           props:
             $ref: "#/components/schemas/UnlockRewardEffectProps"
         required:
-        - effectType
         - props
         title: unlockReward
     UseRewardEffectProps:
@@ -19462,18 +19182,12 @@ components:
       title: useReward
     EffectUseReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `useReward` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `useReward`.
-            enum:
-            - useReward
-            type: string
           props:
             $ref: "#/components/schemas/UseRewardEffectProps"
         required:
-        - effectType
         - props
         title: useReward
         x-rollback-effect:
@@ -19509,22 +19223,18 @@ components:
       title: willAwardGiveaway
     EffectWillAwardGiveaway:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `willAwardGiveaway` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `willAwardGiveaway`.
-            enum:
-            - willAwardGiveaway
-            type: string
           props:
             $ref: "#/components/schemas/WillAwardGiveawayEffectProps"
         required:
-        - effectType
         - props
         title: willAwardGiveaway
     Effect:
+      allOf:
+      - $ref: "#/components/schemas/EffectEntity"
       discriminator:
         mapping:
           acceptCoupon: "#/components/schemas/EffectAcceptCoupon"
@@ -19574,53 +19284,26 @@ components:
           useReward: "#/components/schemas/EffectUseReward"
           willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
         propertyName: effectType
-      oneOf:
-      - $ref: "#/components/schemas/EffectAcceptCoupon"
-      - $ref: "#/components/schemas/EffectAcceptReferral"
-      - $ref: "#/components/schemas/EffectAddFreeItem"
-      - $ref: "#/components/schemas/EffectAddLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectAddNegativeLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectAddToAudience"
-      - $ref: "#/components/schemas/EffectAwardGiveaway"
-      - $ref: "#/components/schemas/EffectBoostLoyaltyTier"
-      - $ref: "#/components/schemas/EffectCallApi"
-      - $ref: "#/components/schemas/EffectChangeLoyaltyTierLevel"
-      - $ref: "#/components/schemas/EffectCouponCreated"
-      - $ref: "#/components/schemas/EffectCustomEffect"
-      - $ref: "#/components/schemas/EffectDeductLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectError"
-      - $ref: "#/components/schemas/EffectExtendLoyaltyPointsExpiryDate"
-      - $ref: "#/components/schemas/EffectIncreaseAchievementProgress"
-      - $ref: "#/components/schemas/EffectIncreaseAchievementProgressPerItem"
-      - $ref: "#/components/schemas/EffectJoinLoyaltyProgram"
-      - $ref: "#/components/schemas/EffectOffsetNegativeLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRedeemReferral"
-      - $ref: "#/components/schemas/EffectReferralCreated"
-      - $ref: "#/components/schemas/EffectRejectCoupon"
-      - $ref: "#/components/schemas/EffectRejectReferral"
-      - $ref: "#/components/schemas/EffectRemoveFromAudience"
-      - $ref: "#/components/schemas/EffectReserveCoupon"
-      - $ref: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRollbackCoupon"
-      - $ref: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRollbackDiscount"
-      - $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
-      - $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgressPerItem"
-      - $ref: "#/components/schemas/EffectRollbackReferral"
-      - $ref: "#/components/schemas/EffectRollbackTierBoost"
-      - $ref: "#/components/schemas/EffectRollbackUseReward"
-      - $ref: "#/components/schemas/EffectSet"
-      - $ref: "#/components/schemas/EffectSetDiscount"
-      - $ref: "#/components/schemas/EffectSetDiscountPerAdditionalCost"
-      - $ref: "#/components/schemas/EffectSetDiscountPerAdditionalCostPerItem"
-      - $ref: "#/components/schemas/EffectSetDiscountPerItem"
-      - $ref: "#/components/schemas/EffectSetLoyaltyPointsExpiryDate"
-      - $ref: "#/components/schemas/EffectShowBundleMetadata"
-      - $ref: "#/components/schemas/EffectShowNotification"
-      - $ref: "#/components/schemas/EffectStartAchievementProgress"
-      - $ref: "#/components/schemas/EffectUnlockReward"
-      - $ref: "#/components/schemas/EffectUseReward"
-      - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      example:
+        experimentId: 12
+        campaignId: 244
+        rulesetId: 73
+        ruleIndex: 2
+        ruleName: Give 20% discount
+        effectType: rejectCoupon
+        triggeredByCoupon: 4928
+        triggeredForCatalogItem: 786
+        conditionIndex: 786
+        evaluationGroupID: 3
+        evaluationGroupMode: stackable
+        campaignRevisionId: 1
+        campaignRevisionVersionId: 5
+        selectedPriceType: member
+        selectedPrice: 100
+        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
+        rewardId: 7
+        rewardIntegrationId: reward-unlock-123
+      x-ignore-inheritance: true
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -19731,7 +19414,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -19744,14 +19427,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -19764,8 +19445,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerSession:
           $ref: "#/components/schemas/CustomerSessionV2"
@@ -23459,7 +23138,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23472,14 +23151,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23492,8 +23169,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -23799,7 +23474,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23812,14 +23487,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23832,8 +23505,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         effects:
           description: "The effects generated by the rules in your running campaigns.\
@@ -24589,7 +24260,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24602,14 +24273,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24622,8 +24291,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -27063,7 +26730,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27076,14 +26743,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27096,8 +26761,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -37166,58 +36829,6 @@ components:
           default: null
       required:
       - experimentIds
-    ExperimentVariantResult:
-      properties:
-        variantId:
-          description: The ID of the variant.
-          example: 1
-          format: int64
-          type: integer
-        variantName:
-          description: The name of the variant.
-          example: Variant A
-          type: string
-        variantWeight:
-          description: The weight of the variant.
-          example: 50
-          format: int64
-          type: integer
-        isWinner:
-          description: Calculated flag if the variant is the winner.
-          example: true
-          type: boolean
-        totalRevenue:
-          description: "The total, pre-discount value of all items purchased in a\
-            \ customer session."
-          example: 100
-          type: number
-        sessionsCount:
-          description: The number of all closed sessions.
-          example: 100
-          type: number
-        avgItemsPerSession:
-          description: The number of items from sessions divided by the number of
-            sessions.
-          example: 100
-          type: number
-        avgSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        avgDiscountedSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        totalDiscounts:
-          description: The total value of discounts given for cart items in sessions.
-          example: 10
-          type: number
-        couponsCount:
-          description: The number of times a coupon was successfully redeemed in sessions.
-          example: 12
-          type: number
     ExperimentVariantResultConfidence:
       properties:
         avgSessionValue:
@@ -37239,6 +36850,71 @@ components:
       - avgDiscountedSessionValue
       - avgItemsPerSession
       - avgSessionValue
+    ExperimentVariantResult:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 1
+          format: int64
+          type: integer
+        variantName:
+          description: The name of the variant.
+          example: Variant A
+          type: string
+        variantWeight:
+          description: The weight of the variant.
+          example: 50
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. The variant\
+            \ with `order: 0` is the baseline (primary) variant."
+          example: 0
+          format: int64
+          minimum: 0
+          type: integer
+        isWinner:
+          description: Calculated flag if the variant is the winner.
+          example: true
+          type: boolean
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`). Absent for the baseline variant\
+            \ itself."
+        totalRevenue:
+          description: "The total, pre-discount value of all items purchased in a\
+            \ customer session."
+          example: 100
+          type: number
+        sessionsCount:
+          description: The number of all closed sessions.
+          example: 100
+          type: number
+        avgItemsPerSession:
+          description: The number of items from sessions divided by the number of
+            sessions.
+          example: 100
+          type: number
+        avgSessionValue:
+          description: "The gross average order value (AOV), calculated by dividing\
+            \ the revenue value by the number of sessions."
+          example: 100
+          type: number
+        avgDiscountedSessionValue:
+          description: "The net average order value (AOV), calculated by dividing\
+            \ the discounted revenue value by the number of sessions."
+          example: 100
+          type: number
+        totalDiscounts:
+          description: The total value of discounts given for cart items in sessions.
+          example: 10
+          type: number
+        couponsCount:
+          description: The number of times a coupon was successfully redeemed in sessions.
+          example: 12
+          type: number
     ExperimentResults:
       properties:
         variants:
@@ -37247,7 +36923,13 @@ components:
           type: array
           default: null
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult`\
+            \ instead. Still returned for backwards compatibility, but only contains\
+            \ the confidence of the variant with `order: 1` relative to the baseline\
+            \ variant (`order: 0`). Confidence for any other variants is not included."
       required:
       - confidence
       - variants
@@ -37649,6 +37331,29 @@ components:
       - metrics
       - reason
       - totalSegmentsTested
+    ExperimentVariantConfidence:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 2
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. Always ≥ 1\
+            \ since the baseline variant (`order: 0`) is excluded from this array."
+          example: 1
+          format: int64
+          minimum: 1
+          type: integer
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`)."
+      required:
+      - confidence
+      - order
+      - variantId
     ExperimentConfidenceTimelineDataPoint:
       properties:
         date:
@@ -37657,7 +37362,20 @@ components:
           format: date-time
           type: string
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use `variantConfidences` instead. Still returned\
+            \ for backwards compatibility, but only covers the baseline variant and\
+            \ the first test variant. Confidence for any other variants is not included."
+        variantConfidences:
+          description: "Per-variant confidence relative to the baseline variant (`order:\
+            \ 0`), with one entry per test variant. Empty until there is sufficient\
+            \ data for all test variants."
+          items:
+            $ref: "#/components/schemas/ExperimentVariantConfidence"
+          type: array
+          default: null
       required:
       - confidence
       - date
@@ -40539,7 +40257,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -40552,14 +40270,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -40572,8 +40288,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -47874,7 +47588,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -47887,14 +47601,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -47907,8 +47619,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerProfile:
           allOf:
@@ -48516,7 +48226,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48529,14 +48239,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48549,8 +48257,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -56045,7 +55751,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56058,14 +55764,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56078,8 +55782,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
@@ -56143,7 +55845,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56156,14 +55858,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56176,8 +55876,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName

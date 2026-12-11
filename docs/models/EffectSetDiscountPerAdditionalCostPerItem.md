@@ -8,8 +8,7 @@ Name | Type | Description | Notes
 **RulesetId** | **long** | The ID of the ruleset that was active in the campaign when this effect was triggered. | 
 **RuleIndex** | **long** | The position of the rule that triggered this effect within the ruleset. | 
 **RuleName** | **string** | The name of the rule that triggered this effect. | 
-**EffectType** | **string** | An effect discriminator of type &#x60;setDiscountPerAdditionalCostPerItem&#x60;. | 
-**Props** | [**SetDiscountPerAdditionalCostPerItemEffectProps**](SetDiscountPerAdditionalCostPerItemEffectProps.md) |  | 
+**EffectType** | **string** | See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects). | [readonly] 
 **ExperimentId** | **long** | The ID of the experiment that campaign belongs to. | [optional] 
 **TriggeredByCoupon** | **long** | The ID of the coupon that was being evaluated when this effect was triggered. | [optional] 
 **TriggeredForCatalogItem** | **long** | The ID of the catalog item that was being evaluated when this effect was triggered. | [optional] 
@@ -23,6 +22,7 @@ Name | Type | Description | Notes
 **AdjustmentReferenceId** | **Guid** | The reference identifier of the selected price adjustment for this SKU. This is only returned if the &#x60;selectedPrice&#x60; resulted from a price adjustment. | [optional] 
 **RewardId** | **long** | The ID of the reward that was being evaluated when this effect was triggered. | [optional] 
 **RewardIntegrationId** | **string** | The integration ID of the specific customer reward whose usage produced this effect. | [optional] 
+**Props** | [**SetDiscountPerAdditionalCostPerItemEffectProps**](SetDiscountPerAdditionalCostPerItemEffectProps.md) |  | 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

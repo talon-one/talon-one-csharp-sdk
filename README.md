@@ -853,6 +853,7 @@ Class | Method | HTTP request | Description
 - [Model.ExperimentSegmentInsights](docs/models/ExperimentSegmentInsights.md)
 - [Model.ExperimentVariant](docs/models/ExperimentVariant.md)
 - [Model.ExperimentVariantAllocation](docs/models/ExperimentVariantAllocation.md)
+- [Model.ExperimentVariantConfidence](docs/models/ExperimentVariantConfidence.md)
 - [Model.ExperimentVariantResult](docs/models/ExperimentVariantResult.md)
 - [Model.ExperimentVariantResultConfidence](docs/models/ExperimentVariantResultConfidence.md)
 - [Model.ExperimentVerdict](docs/models/ExperimentVerdict.md)

@@ -70,5 +70,14 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'Confidence'
         }
+
+        /// <summary>
+        /// Test the property 'VariantConfidences'
+        /// </summary>
+        [Fact]
+        public void VariantConfidencesTest()
+        {
+            // TODO unit test for the property 'VariantConfidences'
+        }
     }
 }
