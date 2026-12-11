@@ -81,12 +81,30 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Order'
+        /// </summary>
+        [Fact]
+        public void OrderTest()
+        {
+            // TODO unit test for the property 'Order'
+        }
+
+        /// <summary>
         /// Test the property 'IsWinner'
         /// </summary>
         [Fact]
         public void IsWinnerTest()
         {
             // TODO unit test for the property 'IsWinner'
+        }
+
+        /// <summary>
+        /// Test the property 'Confidence'
+        /// </summary>
+        [Fact]
+        public void ConfidenceTest()
+        {
+            // TODO unit test for the property 'Confidence'
         }
 
         /// <summary>

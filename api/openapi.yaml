@@ -16808,6 +16808,7 @@ components:
           description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
           example: rejectCoupon
           type: string
+          x-setter-visibility: protected
         triggeredByCoupon:
           description: The ID of the coupon that was being evaluated when this effect
             was triggered.
@@ -19621,6 +19622,7 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      x-shared-getters: true
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -37166,58 +37168,6 @@ components:
           default: null
       required:
       - experimentIds
-    ExperimentVariantResult:
-      properties:
-        variantId:
-          description: The ID of the variant.
-          example: 1
-          format: int64
-          type: integer
-        variantName:
-          description: The name of the variant.
-          example: Variant A
-          type: string
-        variantWeight:
-          description: The weight of the variant.
-          example: 50
-          format: int64
-          type: integer
-        isWinner:
-          description: Calculated flag if the variant is the winner.
-          example: true
-          type: boolean
-        totalRevenue:
-          description: "The total, pre-discount value of all items purchased in a\
-            \ customer session."
-          example: 100
-          type: number
-        sessionsCount:
-          description: The number of all closed sessions.
-          example: 100
-          type: number
-        avgItemsPerSession:
-          description: The number of items from sessions divided by the number of
-            sessions.
-          example: 100
-          type: number
-        avgSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        avgDiscountedSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        totalDiscounts:
-          description: The total value of discounts given for cart items in sessions.
-          example: 10
-          type: number
-        couponsCount:
-          description: The number of times a coupon was successfully redeemed in sessions.
-          example: 12
-          type: number
     ExperimentVariantResultConfidence:
       properties:
         avgSessionValue:
@@ -37239,6 +37189,71 @@ components:
       - avgDiscountedSessionValue
       - avgItemsPerSession
       - avgSessionValue
+    ExperimentVariantResult:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 1
+          format: int64
+          type: integer
+        variantName:
+          description: The name of the variant.
+          example: Variant A
+          type: string
+        variantWeight:
+          description: The weight of the variant.
+          example: 50
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. The variant\
+            \ with `order: 0` is the baseline (primary) variant."
+          example: 0
+          format: int64
+          minimum: 0
+          type: integer
+        isWinner:
+          description: Calculated flag if the variant is the winner.
+          example: true
+          type: boolean
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`). Absent for the baseline variant\
+            \ itself."
+        totalRevenue:
+          description: "The total, pre-discount value of all items purchased in a\
+            \ customer session."
+          example: 100
+          type: number
+        sessionsCount:
+          description: The number of all closed sessions.
+          example: 100
+          type: number
+        avgItemsPerSession:
+          description: The number of items from sessions divided by the number of
+            sessions.
+          example: 100
+          type: number
+        avgSessionValue:
+          description: "The gross average order value (AOV), calculated by dividing\
+            \ the revenue value by the number of sessions."
+          example: 100
+          type: number
+        avgDiscountedSessionValue:
+          description: "The net average order value (AOV), calculated by dividing\
+            \ the discounted revenue value by the number of sessions."
+          example: 100
+          type: number
+        totalDiscounts:
+          description: The total value of discounts given for cart items in sessions.
+          example: 10
+          type: number
+        couponsCount:
+          description: The number of times a coupon was successfully redeemed in sessions.
+          example: 12
+          type: number
     ExperimentResults:
       properties:
         variants:
@@ -37247,7 +37262,13 @@ components:
           type: array
           default: null
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult`\
+            \ instead. Still returned for backwards compatibility, but only contains\
+            \ the confidence of the variant with `order: 1` relative to the baseline\
+            \ variant (`order: 0`). Confidence for any other variants is not included."
       required:
       - confidence
       - variants
@@ -37649,6 +37670,29 @@ components:
       - metrics
       - reason
       - totalSegmentsTested
+    ExperimentVariantConfidence:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 2
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. Always ≥ 1\
+            \ since the baseline variant (`order: 0`) is excluded from this array."
+          example: 1
+          format: int64
+          minimum: 1
+          type: integer
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`)."
+      required:
+      - confidence
+      - order
+      - variantId
     ExperimentConfidenceTimelineDataPoint:
       properties:
         date:
@@ -37657,7 +37701,20 @@ components:
           format: date-time
           type: string
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use `variantConfidences` instead. Still returned\
+            \ for backwards compatibility, but only covers the baseline variant and\
+            \ the first test variant. Confidence for any other variants is not included."
+        variantConfidences:
+          description: "Per-variant confidence relative to the baseline variant (`order:\
+            \ 0`), with one entry per test variant. Empty until there is sufficient\
+            \ data for all test variants."
+          items:
+            $ref: "#/components/schemas/ExperimentVariantConfidence"
+          type: array
+          default: null
       required:
       - confidence
       - date
