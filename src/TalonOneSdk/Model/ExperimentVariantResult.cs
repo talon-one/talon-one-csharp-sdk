@@ -34,21 +34,25 @@ namespace TalonOneSdk.Model
         /// <param name="variantId">The ID of the variant.</param>
         /// <param name="variantName">The name of the variant.</param>
         /// <param name="variantWeight">The weight of the variant.</param>
+        /// <param name="order">The position of this variant in the experiment. The variant with &#x60;order: 0&#x60; is the baseline (primary) variant.</param>
         /// <param name="isWinner">Calculated flag if the variant is the winner.</param>
+        /// <param name="confidence">The statistical confidence of this variant&#39;s performance relative to the baseline variant (&#x60;order: 0&#x60;). Absent for the baseline variant itself.</param>
         /// <param name="totalRevenue">The total, pre-discount value of all items purchased in a customer session.</param>
         /// <param name="sessionsCount">The number of all closed sessions.</param>
         /// <param name="avgItemsPerSession">The number of items from sessions divided by the number of sessions.</param>
-        /// <param name="avgSessionValue">The average customer session value, calculated by dividing the revenue value by the number of sessions.</param>
-        /// <param name="avgDiscountedSessionValue">The average customer session value, calculated by dividing the revenue value by the number of sessions.</param>
+        /// <param name="avgSessionValue">The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.</param>
+        /// <param name="avgDiscountedSessionValue">The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.</param>
         /// <param name="totalDiscounts">The total value of discounts given for cart items in sessions.</param>
         /// <param name="couponsCount">The number of times a coupon was successfully redeemed in sessions.</param>
         [JsonConstructor]
-        public ExperimentVariantResult(Option<long?> variantId = default, Option<string> variantName = default, Option<long?> variantWeight = default, Option<bool?> isWinner = default, Option<decimal?> totalRevenue = default, Option<decimal?> sessionsCount = default, Option<decimal?> avgItemsPerSession = default, Option<decimal?> avgSessionValue = default, Option<decimal?> avgDiscountedSessionValue = default, Option<decimal?> totalDiscounts = default, Option<decimal?> couponsCount = default)
+        public ExperimentVariantResult(Option<long?> variantId = default, Option<string> variantName = default, Option<long?> variantWeight = default, Option<long?> order = default, Option<bool?> isWinner = default, Option<ExperimentVariantResultConfidence> confidence = default, Option<decimal?> totalRevenue = default, Option<decimal?> sessionsCount = default, Option<decimal?> avgItemsPerSession = default, Option<decimal?> avgSessionValue = default, Option<decimal?> avgDiscountedSessionValue = default, Option<decimal?> totalDiscounts = default, Option<decimal?> couponsCount = default)
         {
             VariantIdOption = variantId;
             VariantNameOption = variantName;
             VariantWeightOption = variantWeight;
+            OrderOption = order;
             IsWinnerOption = isWinner;
+            ConfidenceOption = confidence;
             TotalRevenueOption = totalRevenue;
             SessionsCountOption = sessionsCount;
             AvgItemsPerSessionOption = avgItemsPerSession;
@@ -107,6 +111,21 @@ namespace TalonOneSdk.Model
         public long? VariantWeight { get { return this.VariantWeightOption.Value; } set { this.VariantWeightOption = new Option<long?>(value); } }
 
         /// <summary>
+        /// Used to track the state of Order
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<long?> OrderOption { get; private set; }
+
+        /// <summary>
+        /// The position of this variant in the experiment. The variant with &#x60;order: 0&#x60; is the baseline (primary) variant.
+        /// </summary>
+        /// <value>The position of this variant in the experiment. The variant with &#x60;order: 0&#x60; is the baseline (primary) variant.</value>
+        /* <example>0</example> */
+        [JsonPropertyName("order")]
+        public long? Order { get { return this.OrderOption.Value; } set { this.OrderOption = new Option<long?>(value); } }
+
+        /// <summary>
         /// Used to track the state of IsWinner
         /// </summary>
         [JsonIgnore]
@@ -120,6 +139,20 @@ namespace TalonOneSdk.Model
         /* <example>true</example> */
         [JsonPropertyName("isWinner")]
         public bool? IsWinner { get { return this.IsWinnerOption.Value; } set { this.IsWinnerOption = new Option<bool?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of Confidence
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ExperimentVariantResultConfidence> ConfidenceOption { get; private set; }
+
+        /// <summary>
+        /// The statistical confidence of this variant&#39;s performance relative to the baseline variant (&#x60;order: 0&#x60;). Absent for the baseline variant itself.
+        /// </summary>
+        /// <value>The statistical confidence of this variant&#39;s performance relative to the baseline variant (&#x60;order: 0&#x60;). Absent for the baseline variant itself.</value>
+        [JsonPropertyName("confidence")]
+        public ExperimentVariantResultConfidence Confidence { get { return this.ConfidenceOption.Value; } set { this.ConfidenceOption = new Option<ExperimentVariantResultConfidence>(value); } }
 
         /// <summary>
         /// Used to track the state of TotalRevenue
@@ -174,9 +207,9 @@ namespace TalonOneSdk.Model
         public Option<decimal?> AvgSessionValueOption { get; private set; }
 
         /// <summary>
-        /// The average customer session value, calculated by dividing the revenue value by the number of sessions.
+        /// The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
         /// </summary>
-        /// <value>The average customer session value, calculated by dividing the revenue value by the number of sessions.</value>
+        /// <value>The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.</value>
         /* <example>100</example> */
         [JsonPropertyName("avgSessionValue")]
         public decimal? AvgSessionValue { get { return this.AvgSessionValueOption.Value; } set { this.AvgSessionValueOption = new Option<decimal?>(value); } }
@@ -189,9 +222,9 @@ namespace TalonOneSdk.Model
         public Option<decimal?> AvgDiscountedSessionValueOption { get; private set; }
 
         /// <summary>
-        /// The average customer session value, calculated by dividing the revenue value by the number of sessions.
+        /// The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
         /// </summary>
-        /// <value>The average customer session value, calculated by dividing the revenue value by the number of sessions.</value>
+        /// <value>The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.</value>
         /* <example>100</example> */
         [JsonPropertyName("avgDiscountedSessionValue")]
         public decimal? AvgDiscountedSessionValue { get { return this.AvgDiscountedSessionValueOption.Value; } set { this.AvgDiscountedSessionValueOption = new Option<decimal?>(value); } }
@@ -243,7 +276,9 @@ namespace TalonOneSdk.Model
             sb.Append("  VariantId: ").Append(VariantId).Append("\n");
             sb.Append("  VariantName: ").Append(VariantName).Append("\n");
             sb.Append("  VariantWeight: ").Append(VariantWeight).Append("\n");
+            sb.Append("  Order: ").Append(Order).Append("\n");
             sb.Append("  IsWinner: ").Append(IsWinner).Append("\n");
+            sb.Append("  Confidence: ").Append(Confidence).Append("\n");
             sb.Append("  TotalRevenue: ").Append(TotalRevenue).Append("\n");
             sb.Append("  SessionsCount: ").Append(SessionsCount).Append("\n");
             sb.Append("  AvgItemsPerSession: ").Append(AvgItemsPerSession).Append("\n");
@@ -263,6 +298,12 @@ namespace TalonOneSdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Order (long) minimum
+            if (this.OrderOption.IsSet && this.OrderOption.Value < (long)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Order, must be a value greater than or equal to 0.", new [] { "Order" });
+            }
+
             yield break;
         }
     }
@@ -302,7 +343,9 @@ namespace TalonOneSdk.Model
             Option<long?> variantId = default;
             Option<string> variantName = default;
             Option<long?> variantWeight = default;
+            Option<long?> order = default;
             Option<bool?> isWinner = default;
+            Option<ExperimentVariantResultConfidence> confidence = default;
             Option<decimal?> totalRevenue = default;
             Option<decimal?> sessionsCount = default;
             Option<decimal?> avgItemsPerSession = default;
@@ -335,8 +378,14 @@ namespace TalonOneSdk.Model
                         case "variantWeight":
                             variantWeight = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
+                        case "order":
+                            order = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
+                            break;
                         case "isWinner":
                             isWinner = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "confidence":
+                            confidence = new Option<ExperimentVariantResultConfidence>(JsonSerializer.Deserialize<ExperimentVariantResultConfidence>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "totalRevenue":
                             totalRevenue = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
@@ -365,7 +414,7 @@ namespace TalonOneSdk.Model
                 }
             }
 
-            return new ExperimentVariantResult(variantId, variantName, variantWeight, isWinner, totalRevenue, sessionsCount, avgItemsPerSession, avgSessionValue, avgDiscountedSessionValue, totalDiscounts, couponsCount);
+            return new ExperimentVariantResult(variantId, variantName, variantWeight, order, isWinner, confidence, totalRevenue, sessionsCount, avgItemsPerSession, avgSessionValue, avgDiscountedSessionValue, totalDiscounts, couponsCount);
         }
 
         /// <summary>
@@ -399,9 +448,17 @@ namespace TalonOneSdk.Model
             if (experimentVariantResult.VariantWeightOption.IsSet)
                 writer.WriteNumber("variantWeight", experimentVariantResult.VariantWeightOption.Value.Value);
 
+            if (experimentVariantResult.OrderOption.IsSet)
+                writer.WriteNumber("order", experimentVariantResult.OrderOption.Value.Value);
+
             if (experimentVariantResult.IsWinnerOption.IsSet)
                 writer.WriteBoolean("isWinner", experimentVariantResult.IsWinnerOption.Value.Value);
 
+            if (experimentVariantResult.ConfidenceOption.IsSet)
+            {
+                writer.WritePropertyName("confidence");
+                JsonSerializer.Serialize(writer, experimentVariantResult.Confidence, jsonSerializerOptions);
+            }
             if (experimentVariantResult.TotalRevenueOption.IsSet)
                 writer.WriteNumber("totalRevenue", experimentVariantResult.TotalRevenueOption.Value.Value);
 

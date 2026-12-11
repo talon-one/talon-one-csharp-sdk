@@ -54,12 +54,625 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test deserialize a EffectAcceptCoupon from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAcceptCouponDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAcceptCoupon from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAcceptCoupon().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAcceptReferral from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAcceptReferralDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAcceptReferral from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAcceptReferral().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAddFreeItem from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAddFreeItemDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAddFreeItem from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAddFreeItem().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAddLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAddLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAddLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAddLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAddNegativeLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAddNegativeLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAddNegativeLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAddNegativeLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAddToAudience from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAddToAudienceDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAddToAudience from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAddToAudience().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectAwardGiveaway from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectAwardGiveawayDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectAwardGiveaway from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectAwardGiveaway().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectBoostLoyaltyTier from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectBoostLoyaltyTierDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectBoostLoyaltyTier from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectBoostLoyaltyTier().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectCallApi from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectCallApiDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectCallApi from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectCallApi().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectChangeLoyaltyTierLevel from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectChangeLoyaltyTierLevelDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectChangeLoyaltyTierLevel from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectChangeLoyaltyTierLevel().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectCouponCreated from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectCouponCreatedDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectCouponCreated from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectCouponCreated().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectCustomEffect from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectCustomEffectDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectCustomEffect from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectCustomEffect().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectDeductLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectDeductLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectDeductLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectDeductLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectError from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectErrorDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectError from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectError().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectExtendLoyaltyPointsExpiryDate from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectExtendLoyaltyPointsExpiryDateDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectExtendLoyaltyPointsExpiryDate from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectExtendLoyaltyPointsExpiryDate().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectIncreaseAchievementProgress from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectIncreaseAchievementProgressDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectIncreaseAchievementProgress from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectIncreaseAchievementProgress().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectIncreaseAchievementProgressPerItem from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectIncreaseAchievementProgressPerItemDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectIncreaseAchievementProgressPerItem from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectIncreaseAchievementProgressPerItem().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectJoinLoyaltyProgram from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectJoinLoyaltyProgramDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectJoinLoyaltyProgram from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectJoinLoyaltyProgram().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectOffsetNegativeLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectOffsetNegativeLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectOffsetNegativeLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectOffsetNegativeLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRedeemReferral from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRedeemReferralDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRedeemReferral from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRedeemReferral().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectReferralCreated from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectReferralCreatedDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectReferralCreated from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectReferralCreated().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRejectCoupon from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRejectCouponDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRejectCoupon from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRejectCoupon().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRejectReferral from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRejectReferralDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRejectReferral from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRejectReferral().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRemoveFromAudience from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRemoveFromAudienceDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRemoveFromAudience from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRemoveFromAudience().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectReserveCoupon from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectReserveCouponDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectReserveCoupon from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectReserveCoupon().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackAddedLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackAddedLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackAddedLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackAddedLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackCoupon from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackCouponDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackCoupon from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackCoupon().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackDeductedLoyaltyPoints from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackDeductedLoyaltyPointsDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackDeductedLoyaltyPoints from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackDeductedLoyaltyPoints().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackDiscount from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackDiscountDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackDiscount from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackDiscount().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackIncreasedAchievementProgress from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackIncreasedAchievementProgressDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackIncreasedAchievementProgress from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackIncreasedAchievementProgress().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackIncreasedAchievementProgressPerItem from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackIncreasedAchievementProgressPerItemDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackIncreasedAchievementProgressPerItem from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackIncreasedAchievementProgressPerItem().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackReferral from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackReferralDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackReferral from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackReferral().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackTierBoost from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackTierBoostDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackTierBoost from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackTierBoost().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectRollbackUseReward from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectRollbackUseRewardDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectRollbackUseReward from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectRollbackUseReward().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSet from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSet from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSet().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSetDiscount from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetDiscountDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSetDiscount from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSetDiscount().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSetDiscountPerAdditionalCost from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetDiscountPerAdditionalCostDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSetDiscountPerAdditionalCost from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSetDiscountPerAdditionalCost().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSetDiscountPerAdditionalCostPerItem from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetDiscountPerAdditionalCostPerItemDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSetDiscountPerAdditionalCostPerItem from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSetDiscountPerAdditionalCostPerItem().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSetDiscountPerItem from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetDiscountPerItemDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSetDiscountPerItem from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSetDiscountPerItem().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectSetLoyaltyPointsExpiryDate from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectSetLoyaltyPointsExpiryDateDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectSetLoyaltyPointsExpiryDate from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectSetLoyaltyPointsExpiryDate().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectShowBundleMetadata from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectShowBundleMetadataDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectShowBundleMetadata from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectShowBundleMetadata().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectShowNotification from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectShowNotificationDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectShowNotification from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectShowNotification().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectStartAchievementProgress from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectStartAchievementProgressDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectStartAchievementProgress from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectStartAchievementProgress().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectUnlockReward from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectUnlockRewardDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectUnlockReward from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectUnlockReward().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectUseReward from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectUseRewardDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectUseReward from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectUseReward().ToJson()));
+        }
+
+        /// <summary>
+        /// Test deserialize a EffectWillAwardGiveaway from type Effect
+        /// </summary>
+        [Fact]
+        public void EffectWillAwardGiveawayDeserializeFromEffectTest()
+        {
+            // TODO uncomment below to test deserialize a EffectWillAwardGiveaway from type Effect
+            //Assert.IsType<Effect>(JsonConvert.DeserializeObject<Effect>(new EffectWillAwardGiveaway().ToJson()));
+        }
+
+        /// <summary>
+        /// Test the property 'CampaignId'
+        /// </summary>
+        [Fact]
+        public void CampaignIdTest()
+        {
+            // TODO unit test for the property 'CampaignId'
+        }
+
+        /// <summary>
+        /// Test the property 'RulesetId'
+        /// </summary>
+        [Fact]
+        public void RulesetIdTest()
+        {
+            // TODO unit test for the property 'RulesetId'
+        }
+
+        /// <summary>
+        /// Test the property 'RuleIndex'
+        /// </summary>
+        [Fact]
+        public void RuleIndexTest()
+        {
+            // TODO unit test for the property 'RuleIndex'
+        }
+
+        /// <summary>
+        /// Test the property 'RuleName'
+        /// </summary>
+        [Fact]
+        public void RuleNameTest()
+        {
+            // TODO unit test for the property 'RuleName'
+        }
+
+        /// <summary>
         /// Test the property 'EffectType'
         /// </summary>
         [Fact]
         public void EffectTypeTest()
         {
             // TODO unit test for the property 'EffectType'
+        }
+
+        /// <summary>
+        /// Test the property 'ExperimentId'
+        /// </summary>
+        [Fact]
+        public void ExperimentIdTest()
+        {
+            // TODO unit test for the property 'ExperimentId'
+        }
+
+        /// <summary>
+        /// Test the property 'TriggeredByCoupon'
+        /// </summary>
+        [Fact]
+        public void TriggeredByCouponTest()
+        {
+            // TODO unit test for the property 'TriggeredByCoupon'
+        }
+
+        /// <summary>
+        /// Test the property 'TriggeredForCatalogItem'
+        /// </summary>
+        [Fact]
+        public void TriggeredForCatalogItemTest()
+        {
+            // TODO unit test for the property 'TriggeredForCatalogItem'
+        }
+
+        /// <summary>
+        /// Test the property 'ConditionIndex'
+        /// </summary>
+        [Fact]
+        public void ConditionIndexTest()
+        {
+            // TODO unit test for the property 'ConditionIndex'
+        }
+
+        /// <summary>
+        /// Test the property 'EvaluationGroupID'
+        /// </summary>
+        [Fact]
+        public void EvaluationGroupIDTest()
+        {
+            // TODO unit test for the property 'EvaluationGroupID'
+        }
+
+        /// <summary>
+        /// Test the property 'EvaluationGroupMode'
+        /// </summary>
+        [Fact]
+        public void EvaluationGroupModeTest()
+        {
+            // TODO unit test for the property 'EvaluationGroupMode'
+        }
+
+        /// <summary>
+        /// Test the property 'CampaignRevisionId'
+        /// </summary>
+        [Fact]
+        public void CampaignRevisionIdTest()
+        {
+            // TODO unit test for the property 'CampaignRevisionId'
+        }
+
+        /// <summary>
+        /// Test the property 'CampaignRevisionVersionId'
+        /// </summary>
+        [Fact]
+        public void CampaignRevisionVersionIdTest()
+        {
+            // TODO unit test for the property 'CampaignRevisionVersionId'
+        }
+
+        /// <summary>
+        /// Test the property 'SelectedPriceType'
+        /// </summary>
+        [Fact]
+        public void SelectedPriceTypeTest()
+        {
+            // TODO unit test for the property 'SelectedPriceType'
+        }
+
+        /// <summary>
+        /// Test the property 'SelectedPrice'
+        /// </summary>
+        [Fact]
+        public void SelectedPriceTest()
+        {
+            // TODO unit test for the property 'SelectedPrice'
+        }
+
+        /// <summary>
+        /// Test the property 'AdjustmentReferenceId'
+        /// </summary>
+        [Fact]
+        public void AdjustmentReferenceIdTest()
+        {
+            // TODO unit test for the property 'AdjustmentReferenceId'
+        }
+
+        /// <summary>
+        /// Test the property 'RewardId'
+        /// </summary>
+        [Fact]
+        public void RewardIdTest()
+        {
+            // TODO unit test for the property 'RewardId'
+        }
+
+        /// <summary>
+        /// Test the property 'RewardIntegrationId'
+        /// </summary>
+        [Fact]
+        public void RewardIntegrationIdTest()
+        {
+            // TODO unit test for the property 'RewardIntegrationId'
         }
     }
 }

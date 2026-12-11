@@ -416,6 +416,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ExperimentSegmentInsightsJsonConverter());
             _jsonOptions.Converters.Add(new ExperimentVariantJsonConverter());
             _jsonOptions.Converters.Add(new ExperimentVariantAllocationJsonConverter());
+            _jsonOptions.Converters.Add(new ExperimentVariantConfidenceJsonConverter());
             _jsonOptions.Converters.Add(new ExperimentVariantResultJsonConverter());
             _jsonOptions.Converters.Add(new ExperimentVariantResultConfidenceJsonConverter());
             _jsonOptions.Converters.Add(new ExperimentVerdictJsonConverter());

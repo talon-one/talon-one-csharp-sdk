@@ -393,6 +393,7 @@ docs/models/ExperimentSegmentInsightVariant.md
 docs/models/ExperimentSegmentInsights.md
 docs/models/ExperimentVariant.md
 docs/models/ExperimentVariantAllocation.md
+docs/models/ExperimentVariantConfidence.md
 docs/models/ExperimentVariantResult.md
 docs/models/ExperimentVariantResultConfidence.md
 docs/models/ExperimentVerdict.md
@@ -1396,6 +1397,7 @@ src/TalonOneSdk.Test/Model/ExperimentSegmentInsightVariantTests.cs
 src/TalonOneSdk.Test/Model/ExperimentSegmentInsightsTests.cs
 src/TalonOneSdk.Test/Model/ExperimentTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantAllocationTests.cs
+src/TalonOneSdk.Test/Model/ExperimentVariantConfidenceTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantResultConfidenceTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantResultTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantTests.cs
@@ -2422,6 +2424,7 @@ src/TalonOneSdk/Model/ExperimentSegmentInsightVariant.cs
 src/TalonOneSdk/Model/ExperimentSegmentInsights.cs
 src/TalonOneSdk/Model/ExperimentVariant.cs
 src/TalonOneSdk/Model/ExperimentVariantAllocation.cs
+src/TalonOneSdk/Model/ExperimentVariantConfidence.cs
 src/TalonOneSdk/Model/ExperimentVariantResult.cs
 src/TalonOneSdk/Model/ExperimentVariantResultConfidence.cs
 src/TalonOneSdk/Model/ExperimentVerdict.cs
