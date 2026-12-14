@@ -452,8 +452,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.DigitalPass.StatusEnumToJsonValue(digitalPassStatusEnum);
             if (obj is TalonOneSdk.Model.DiscardRisksRequest.ReasonEnum discardRisksRequestReasonEnum)
                 return TalonOneSdk.Model.DiscardRisksRequest.ReasonEnumToJsonValue(discardRisksRequestReasonEnum);
-            if (obj is TalonOneSdk.Model.Effect.EffectTypeEnum effectEffectTypeEnum)
-                return TalonOneSdk.Model.Effect.EffectTypeEnumToJsonValue(effectEffectTypeEnum);
             if (obj is TalonOneSdk.Model.EffectAcceptCoupon.EffectTypeEnum effectAcceptCouponEffectTypeEnum)
                 return TalonOneSdk.Model.EffectAcceptCoupon.EffectTypeEnumToJsonValue(effectAcceptCouponEffectTypeEnum);
             if (obj is TalonOneSdk.Model.EffectAcceptReferral.EffectTypeEnum effectAcceptReferralEffectTypeEnum)

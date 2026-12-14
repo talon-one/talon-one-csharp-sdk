@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EffectType** | **string** | An effect discriminator of type &#x60;willAwardGiveaway&#x60;. | 
+**EffectType** | **string** | See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects). | 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 
