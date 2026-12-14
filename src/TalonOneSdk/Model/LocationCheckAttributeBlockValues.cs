@@ -26,23 +26,23 @@ namespace TalonOneSdk.Model
     /// <summary>
     /// The geometric areas to check the location against.
     /// </summary>
-    public partial class LocationCheckAttributeBlock1Values : IValidatableObject
+    public partial class LocationCheckAttributeBlockValues : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlock1Values" /> class.
+        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlockValues" /> class.
         /// </summary>
         /// <param name="list"></param>
-        public LocationCheckAttributeBlock1Values(List<LocationCheckAttributeBlock1ValuesOneOfInner> list)
+        public LocationCheckAttributeBlockValues(List<LocationCheckAttributeBlockValuesOneOfInner> list)
         {
             List = list;
             OnCreated();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlock1Values" /> class.
+        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlockValues" /> class.
         /// </summary>
         /// <param name="string"></param>
-        public LocationCheckAttributeBlock1Values(string @string)
+        public LocationCheckAttributeBlockValues(string @string)
         {
             String = @string;
             OnCreated();
@@ -53,7 +53,7 @@ namespace TalonOneSdk.Model
         /// <summary>
         /// Gets or Sets List
         /// </summary>
-        public List<LocationCheckAttributeBlock1ValuesOneOfInner> List { get; set; }
+        public List<LocationCheckAttributeBlockValuesOneOfInner> List { get; set; }
 
         /// <summary>
         /// A reference to a list attribute that contains locations.
@@ -75,7 +75,7 @@ namespace TalonOneSdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class LocationCheckAttributeBlock1Values {\n");
+            sb.Append("class LocationCheckAttributeBlockValues {\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -93,53 +93,53 @@ namespace TalonOneSdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="LocationCheckAttributeBlock1Values" />
+    /// A Json converter for type <see cref="LocationCheckAttributeBlockValues" />
     /// </summary>
-    public partial class LocationCheckAttributeBlock1ValuesJsonConverter : JsonConverter<LocationCheckAttributeBlock1Values>
+    public partial class LocationCheckAttributeBlockValuesJsonConverter : JsonConverter<LocationCheckAttributeBlockValues>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlock1ValuesJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlockValuesJsonConverter" /> class.
         /// </summary>
-        public LocationCheckAttributeBlock1ValuesJsonConverter()
+        public LocationCheckAttributeBlockValuesJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="LocationCheckAttributeBlock1Values" />
+        /// Deserializes json to <see cref="LocationCheckAttributeBlockValues" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override LocationCheckAttributeBlock1Values Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override LocationCheckAttributeBlockValues Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             if (utf8JsonReader.TokenType == JsonTokenType.StartArray)
             {
                 Utf8JsonReader arrayReaderList = utf8JsonReader;
-                if (ClientUtils.TryDeserialize<List<LocationCheckAttributeBlock1ValuesOneOfInner>>(ref arrayReaderList, jsonSerializerOptions, out var arrayValueList))
+                if (ClientUtils.TryDeserialize<List<LocationCheckAttributeBlockValuesOneOfInner>>(ref arrayReaderList, jsonSerializerOptions, out var arrayValueList))
                 {
                     utf8JsonReader = arrayReaderList;
-                    return new LocationCheckAttributeBlock1Values(arrayValueList);
+                    return new LocationCheckAttributeBlockValues(arrayValueList);
                 }
             }
             if (utf8JsonReader.TokenType == JsonTokenType.String)
-                return new LocationCheckAttributeBlock1Values(utf8JsonReader.GetString());
+                return new LocationCheckAttributeBlockValues(utf8JsonReader.GetString());
             int currentDepth = utf8JsonReader.CurrentDepth;
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
             bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
-            List<LocationCheckAttributeBlock1ValuesOneOfInner> list = default;
+            List<LocationCheckAttributeBlockValuesOneOfInner> list = default;
             string varString = default;
 
             if (startingTokenType == JsonTokenType.StartArray)
             {
                 Utf8JsonReader utf8JsonReaderList = utf8JsonReader;
-                ClientUtils.TryDeserialize<List<LocationCheckAttributeBlock1ValuesOneOfInner>>(ref utf8JsonReaderList, jsonSerializerOptions, out list);
+                ClientUtils.TryDeserialize<List<LocationCheckAttributeBlockValuesOneOfInner>>(ref utf8JsonReaderList, jsonSerializerOptions, out list);
             }
 
             if (isScalarToken)
@@ -170,47 +170,47 @@ namespace TalonOneSdk.Model
             }
 
             if (list != null)
-                return new LocationCheckAttributeBlock1Values(list);
+                return new LocationCheckAttributeBlockValues(list);
 
             if (varString != null)
-                return new LocationCheckAttributeBlock1Values(varString);
+                return new LocationCheckAttributeBlockValues(varString);
 
             throw new JsonException();
         }
 
         /// <summary>
-        /// Serializes a <see cref="LocationCheckAttributeBlock1Values" />
+        /// Serializes a <see cref="LocationCheckAttributeBlockValues" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="locationCheckAttributeBlock1Values"></param>
+        /// <param name="locationCheckAttributeBlockValues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, LocationCheckAttributeBlock1Values locationCheckAttributeBlock1Values, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, LocationCheckAttributeBlockValues locationCheckAttributeBlockValues, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (locationCheckAttributeBlock1Values.List != null)
+            if (locationCheckAttributeBlockValues.List != null)
             {
-                JsonSerializer.Serialize(writer, locationCheckAttributeBlock1Values.List, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, locationCheckAttributeBlockValues.List, jsonSerializerOptions);
                 return;
             }
 
-            if (locationCheckAttributeBlock1Values.String != null)
+            if (locationCheckAttributeBlockValues.String != null)
             {
-                JsonSerializer.Serialize(writer, locationCheckAttributeBlock1Values.String, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, locationCheckAttributeBlockValues.String, jsonSerializerOptions);
                 return;
             }
 
             writer.WriteStartObject();
 
-            WriteProperties(writer, locationCheckAttributeBlock1Values, jsonSerializerOptions);
+            WriteProperties(writer, locationCheckAttributeBlockValues, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="LocationCheckAttributeBlock1Values" />
+        /// Serializes the properties of <see cref="LocationCheckAttributeBlockValues" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="locationCheckAttributeBlock1Values"></param>
+        /// <param name="locationCheckAttributeBlockValues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, LocationCheckAttributeBlock1Values locationCheckAttributeBlock1Values, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, LocationCheckAttributeBlockValues locationCheckAttributeBlockValues, JsonSerializerOptions jsonSerializerOptions)
         {
 
         }

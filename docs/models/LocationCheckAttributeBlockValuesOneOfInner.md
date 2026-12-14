@@ -1,4 +1,4 @@
-# TalonOneSdk.Model.LocationCheckAttributeBlock1ValuesOneOfInner
+# TalonOneSdk.Model.LocationCheckAttributeBlockValuesOneOfInner
 
 ## Properties
 

@@ -566,8 +566,8 @@ docs/models/ListGiveawaysPool200Response.md
 docs/models/ListStores200Response.md
 docs/models/ListWithCountCheckAttributeBlock.md
 docs/models/LocationCheckAttributeBlock.md
-docs/models/LocationCheckAttributeBlock1Values.md
-docs/models/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/models/LocationCheckAttributeBlockValues.md
+docs/models/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/models/LoginParams.md
 docs/models/Loyalty.md
 docs/models/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1011,8 +1011,8 @@ docs/models/WebhookBlockReference.md
 docs/models/WebhookWithOutgoingIntegrationDetails.md
 docs/models/WillAwardGiveawayEffectProps.md
 docs/models/WithinCheckAttributeBlock.md
-docs/models/WithinCheckAttributeBlock1End.md
-docs/models/WithinCheckAttributeBlock1Start.md
+docs/models/WithinCheckAttributeBlockEnd.md
+docs/models/WithinCheckAttributeBlockStart.md
 docs/scripts/git_push.ps1
 docs/scripts/git_push.sh
 src/TalonOneSdk.Test/Api/ApiTestsBase.cs
@@ -1349,6 +1349,7 @@ src/TalonOneSdk.Test/Model/EffectSetDiscountPerItemTests.cs
 src/TalonOneSdk.Test/Model/EffectSetDiscountTests.cs
 src/TalonOneSdk.Test/Model/EffectSetLoyaltyPointsExpiryDateTests.cs
 src/TalonOneSdk.Test/Model/EffectSetTests.cs
+src/TalonOneSdk.Test/Model/EffectSharedFieldsTests.cs
 src/TalonOneSdk.Test/Model/EffectShowBundleMetadataTests.cs
 src/TalonOneSdk.Test/Model/EffectShowNotificationTests.cs
 src/TalonOneSdk.Test/Model/EffectStartAchievementProgressTests.cs
@@ -1569,9 +1570,9 @@ src/TalonOneSdk.Test/Model/ListExportJobsTests.cs
 src/TalonOneSdk.Test/Model/ListGiveawaysPool200ResponseTests.cs
 src/TalonOneSdk.Test/Model/ListStores200ResponseTests.cs
 src/TalonOneSdk.Test/Model/ListWithCountCheckAttributeBlockTests.cs
-src/TalonOneSdk.Test/Model/LocationCheckAttributeBlock1ValuesOneOfInnerTests.cs
-src/TalonOneSdk.Test/Model/LocationCheckAttributeBlock1ValuesTests.cs
 src/TalonOneSdk.Test/Model/LocationCheckAttributeBlockTests.cs
+src/TalonOneSdk.Test/Model/LocationCheckAttributeBlockValuesOneOfInnerTests.cs
+src/TalonOneSdk.Test/Model/LocationCheckAttributeBlockValuesTests.cs
 src/TalonOneSdk.Test/Model/LoginParamsTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyAddedDeductedPointsBalancesNotificationPolicyTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyAddedDeductedPointsBalancesNotificationTests.cs
@@ -2014,8 +2015,8 @@ src/TalonOneSdk.Test/Model/WebhookBlockReferenceTests.cs
 src/TalonOneSdk.Test/Model/WebhookTests.cs
 src/TalonOneSdk.Test/Model/WebhookWithOutgoingIntegrationDetailsTests.cs
 src/TalonOneSdk.Test/Model/WillAwardGiveawayEffectPropsTests.cs
-src/TalonOneSdk.Test/Model/WithinCheckAttributeBlock1EndTests.cs
-src/TalonOneSdk.Test/Model/WithinCheckAttributeBlock1StartTests.cs
+src/TalonOneSdk.Test/Model/WithinCheckAttributeBlockEndTests.cs
+src/TalonOneSdk.Test/Model/WithinCheckAttributeBlockStartTests.cs
 src/TalonOneSdk.Test/Model/WithinCheckAttributeBlockTests.cs
 src/TalonOneSdk.Test/README.md
 src/TalonOneSdk.Test/TalonOneSdk.Test.csproj
@@ -2595,8 +2596,8 @@ src/TalonOneSdk/Model/ListGiveawaysPool200Response.cs
 src/TalonOneSdk/Model/ListStores200Response.cs
 src/TalonOneSdk/Model/ListWithCountCheckAttributeBlock.cs
 src/TalonOneSdk/Model/LocationCheckAttributeBlock.cs
-src/TalonOneSdk/Model/LocationCheckAttributeBlock1Values.cs
-src/TalonOneSdk/Model/LocationCheckAttributeBlock1ValuesOneOfInner.cs
+src/TalonOneSdk/Model/LocationCheckAttributeBlockValues.cs
+src/TalonOneSdk/Model/LocationCheckAttributeBlockValuesOneOfInner.cs
 src/TalonOneSdk/Model/LoginParams.cs
 src/TalonOneSdk/Model/Loyalty.cs
 src/TalonOneSdk/Model/LoyaltyAddedDeductedPointsBalancesNotification.cs
@@ -3040,7 +3041,7 @@ src/TalonOneSdk/Model/WebhookBlockReference.cs
 src/TalonOneSdk/Model/WebhookWithOutgoingIntegrationDetails.cs
 src/TalonOneSdk/Model/WillAwardGiveawayEffectProps.cs
 src/TalonOneSdk/Model/WithinCheckAttributeBlock.cs
-src/TalonOneSdk/Model/WithinCheckAttributeBlock1End.cs
-src/TalonOneSdk/Model/WithinCheckAttributeBlock1Start.cs
+src/TalonOneSdk/Model/WithinCheckAttributeBlockEnd.cs
+src/TalonOneSdk/Model/WithinCheckAttributeBlockStart.cs
 src/TalonOneSdk/README.md
 src/TalonOneSdk/TalonOneSdk.csproj

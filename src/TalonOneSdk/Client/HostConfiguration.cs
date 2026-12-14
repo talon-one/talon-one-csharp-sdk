@@ -593,8 +593,8 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ListStores200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ListWithCountCheckAttributeBlockJsonConverter());
             _jsonOptions.Converters.Add(new LocationCheckAttributeBlockJsonConverter());
-            _jsonOptions.Converters.Add(new LocationCheckAttributeBlock1ValuesJsonConverter());
-            _jsonOptions.Converters.Add(new LocationCheckAttributeBlock1ValuesOneOfInnerJsonConverter());
+            _jsonOptions.Converters.Add(new LocationCheckAttributeBlockValuesJsonConverter());
+            _jsonOptions.Converters.Add(new LocationCheckAttributeBlockValuesOneOfInnerJsonConverter());
             _jsonOptions.Converters.Add(new LoginParamsJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyJsonConverter());
             _jsonOptions.Converters.Add(new LoyaltyAddedDeductedPointsBalancesNotificationJsonConverter());
@@ -1042,8 +1042,8 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new WebhookWithOutgoingIntegrationDetailsJsonConverter());
             _jsonOptions.Converters.Add(new WillAwardGiveawayEffectPropsJsonConverter());
             _jsonOptions.Converters.Add(new WithinCheckAttributeBlockJsonConverter());
-            _jsonOptions.Converters.Add(new WithinCheckAttributeBlock1EndJsonConverter());
-            _jsonOptions.Converters.Add(new WithinCheckAttributeBlock1StartJsonConverter());
+            _jsonOptions.Converters.Add(new WithinCheckAttributeBlockEndJsonConverter());
+            _jsonOptions.Converters.Add(new WithinCheckAttributeBlockStartJsonConverter());
             JsonSerializerOptionsProvider jsonSerializerOptionsProvider = new JsonSerializerOptionsProvider(_jsonOptions);
             _services.AddSingleton(jsonSerializerOptionsProvider);
             _services.AddSingleton<IApiFactory, ApiFactory>();

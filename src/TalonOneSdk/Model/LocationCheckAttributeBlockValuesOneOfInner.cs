@@ -24,17 +24,17 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// LocationCheckAttributeBlock1ValuesOneOfInner
+    /// LocationCheckAttributeBlockValuesOneOfInner
     /// </summary>
-    public partial class LocationCheckAttributeBlock1ValuesOneOfInner : IValidatableObject
+    public partial class LocationCheckAttributeBlockValuesOneOfInner : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlock1ValuesOneOfInner" /> class.
+        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlockValuesOneOfInner" /> class.
         /// </summary>
         /// <param name="geometry">geometry</param>
         /// <param name="name">A human-readable label for this location.</param>
         [JsonConstructor]
-        public LocationCheckAttributeBlock1ValuesOneOfInner(GeoJSONGeometry geometry, Option<string> name = default)
+        public LocationCheckAttributeBlockValuesOneOfInner(GeoJSONGeometry geometry, Option<string> name = default)
         {
             Geometry = geometry;
             NameOption = name;
@@ -77,7 +77,7 @@ namespace TalonOneSdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class LocationCheckAttributeBlock1ValuesOneOfInner {\n");
+            sb.Append("class LocationCheckAttributeBlockValuesOneOfInner {\n");
             sb.Append("  Geometry: ").Append(Geometry).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -97,29 +97,29 @@ namespace TalonOneSdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="LocationCheckAttributeBlock1ValuesOneOfInner" />
+    /// A Json converter for type <see cref="LocationCheckAttributeBlockValuesOneOfInner" />
     /// </summary>
-    public partial class LocationCheckAttributeBlock1ValuesOneOfInnerJsonConverter : JsonConverter<LocationCheckAttributeBlock1ValuesOneOfInner>
+    public partial class LocationCheckAttributeBlockValuesOneOfInnerJsonConverter : JsonConverter<LocationCheckAttributeBlockValuesOneOfInner>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlock1ValuesOneOfInnerJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="LocationCheckAttributeBlockValuesOneOfInnerJsonConverter" /> class.
         /// </summary>
-        public LocationCheckAttributeBlock1ValuesOneOfInnerJsonConverter()
+        public LocationCheckAttributeBlockValuesOneOfInnerJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="LocationCheckAttributeBlock1ValuesOneOfInner" />
+        /// Deserializes json to <see cref="LocationCheckAttributeBlockValuesOneOfInner" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override LocationCheckAttributeBlock1ValuesOneOfInner Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override LocationCheckAttributeBlockValuesOneOfInner Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -159,43 +159,43 @@ namespace TalonOneSdk.Model
             }
 
             if (!geometry.IsSet)
-                throw new JsonException("Property is required for class LocationCheckAttributeBlock1ValuesOneOfInner: geometry.");
+                throw new JsonException("Property is required for class LocationCheckAttributeBlockValuesOneOfInner: geometry.");
 
             if (geometry.IsSet && geometry.Value == null)
-                throw new JsonException("Property is not nullable for class LocationCheckAttributeBlock1ValuesOneOfInner: geometry.");
+                throw new JsonException("Property is not nullable for class LocationCheckAttributeBlockValuesOneOfInner: geometry.");
 
-            return new LocationCheckAttributeBlock1ValuesOneOfInner(geometry.Value, name);
+            return new LocationCheckAttributeBlockValuesOneOfInner(geometry.Value, name);
         }
 
         /// <summary>
-        /// Serializes a <see cref="LocationCheckAttributeBlock1ValuesOneOfInner" />
+        /// Serializes a <see cref="LocationCheckAttributeBlockValuesOneOfInner" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="locationCheckAttributeBlock1ValuesOneOfInner"></param>
+        /// <param name="locationCheckAttributeBlockValuesOneOfInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, LocationCheckAttributeBlock1ValuesOneOfInner locationCheckAttributeBlock1ValuesOneOfInner, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, LocationCheckAttributeBlockValuesOneOfInner locationCheckAttributeBlockValuesOneOfInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, locationCheckAttributeBlock1ValuesOneOfInner, jsonSerializerOptions);
+            WriteProperties(writer, locationCheckAttributeBlockValuesOneOfInner, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="LocationCheckAttributeBlock1ValuesOneOfInner" />
+        /// Serializes the properties of <see cref="LocationCheckAttributeBlockValuesOneOfInner" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="locationCheckAttributeBlock1ValuesOneOfInner"></param>
+        /// <param name="locationCheckAttributeBlockValuesOneOfInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, LocationCheckAttributeBlock1ValuesOneOfInner locationCheckAttributeBlock1ValuesOneOfInner, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, LocationCheckAttributeBlockValuesOneOfInner locationCheckAttributeBlockValuesOneOfInner, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (locationCheckAttributeBlock1ValuesOneOfInner.Geometry == null)
-                throw new JsonException("Cannot write null property LocationCheckAttributeBlock1ValuesOneOfInner.Geometry to non-nullable JSON property 'geometry'.");
+            if (locationCheckAttributeBlockValuesOneOfInner.Geometry == null)
+                throw new JsonException("Cannot write null property LocationCheckAttributeBlockValuesOneOfInner.Geometry to non-nullable JSON property 'geometry'.");
 
             writer.WritePropertyName("geometry");
-            JsonSerializer.Serialize(writer, locationCheckAttributeBlock1ValuesOneOfInner.Geometry, jsonSerializerOptions);
-            if (locationCheckAttributeBlock1ValuesOneOfInner.NameOption.IsSet)
-                writer.WriteString("name", locationCheckAttributeBlock1ValuesOneOfInner.Name);
+            JsonSerializer.Serialize(writer, locationCheckAttributeBlockValuesOneOfInner.Geometry, jsonSerializerOptions);
+            if (locationCheckAttributeBlockValuesOneOfInner.NameOption.IsSet)
+                writer.WriteString("name", locationCheckAttributeBlockValuesOneOfInner.Name);
         }
     }
 }

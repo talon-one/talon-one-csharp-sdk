@@ -24,17 +24,17 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// The start of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp.
+    /// The end of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp.
     /// </summary>
-    public partial class WithinCheckAttributeBlock1Start : IValidatableObject
+    public partial class WithinCheckAttributeBlockEnd : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="WithinCheckAttributeBlock1Start" /> class.
+        /// Initializes a new instance of the <see cref="WithinCheckAttributeBlockEnd" /> class.
         /// </summary>
         /// <param name="string"></param>
         /// <param name="object"></param>
         /// <param name="maskedTime"></param>
-        public WithinCheckAttributeBlock1Start(Option<string> @string, Option<Object> @object, Option<MaskedTime> maskedTime)
+        public WithinCheckAttributeBlockEnd(Option<string> @string, Option<Object> @object, Option<MaskedTime> maskedTime)
         {
             StringOption = @string;
             ObjectOption = @object;
@@ -95,7 +95,7 @@ namespace TalonOneSdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class WithinCheckAttributeBlock1Start {\n");
+            sb.Append("class WithinCheckAttributeBlockEnd {\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -113,29 +113,29 @@ namespace TalonOneSdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="WithinCheckAttributeBlock1Start" />
+    /// A Json converter for type <see cref="WithinCheckAttributeBlockEnd" />
     /// </summary>
-    public partial class WithinCheckAttributeBlock1StartJsonConverter : JsonConverter<WithinCheckAttributeBlock1Start>
+    public partial class WithinCheckAttributeBlockEndJsonConverter : JsonConverter<WithinCheckAttributeBlockEnd>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="WithinCheckAttributeBlock1StartJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="WithinCheckAttributeBlockEndJsonConverter" /> class.
         /// </summary>
-        public WithinCheckAttributeBlock1StartJsonConverter()
+        public WithinCheckAttributeBlockEndJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="WithinCheckAttributeBlock1Start" />
+        /// Deserializes json to <see cref="WithinCheckAttributeBlockEnd" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override WithinCheckAttributeBlock1Start Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override WithinCheckAttributeBlockEnd Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -198,48 +198,48 @@ namespace TalonOneSdk.Model
                 ? default
                 : new Option<MaskedTime>(maskedTime);
 
-            return new WithinCheckAttributeBlock1Start(varStringParsedValue, varObjectParsedValue, maskedTimeParsedValue);
+            return new WithinCheckAttributeBlockEnd(varStringParsedValue, varObjectParsedValue, maskedTimeParsedValue);
         }
 
         /// <summary>
-        /// Serializes a <see cref="WithinCheckAttributeBlock1Start" />
+        /// Serializes a <see cref="WithinCheckAttributeBlockEnd" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="withinCheckAttributeBlock1Start"></param>
+        /// <param name="withinCheckAttributeBlockEnd"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, WithinCheckAttributeBlock1Start withinCheckAttributeBlock1Start, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, WithinCheckAttributeBlockEnd withinCheckAttributeBlockEnd, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (withinCheckAttributeBlock1Start.StringOption.IsSet && withinCheckAttributeBlock1Start.StringOption.Value != null)
+            if (withinCheckAttributeBlockEnd.StringOption.IsSet && withinCheckAttributeBlockEnd.StringOption.Value != null)
             {
-                JsonSerializer.Serialize(writer, withinCheckAttributeBlock1Start.StringOption.Value, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, withinCheckAttributeBlockEnd.StringOption.Value, jsonSerializerOptions);
                 return;
             }
 
-            if (withinCheckAttributeBlock1Start.ObjectOption.IsSet && withinCheckAttributeBlock1Start.ObjectOption.Value != null)
+            if (withinCheckAttributeBlockEnd.ObjectOption.IsSet && withinCheckAttributeBlockEnd.ObjectOption.Value != null)
             {
-                JsonSerializer.Serialize(writer, withinCheckAttributeBlock1Start.ObjectOption.Value, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, withinCheckAttributeBlockEnd.ObjectOption.Value, jsonSerializerOptions);
                 return;
             }
 
             writer.WriteStartObject();
 
-            if (withinCheckAttributeBlock1Start.MaskedTimeOption.IsSet && withinCheckAttributeBlock1Start.MaskedTimeOption.Value != null)
+            if (withinCheckAttributeBlockEnd.MaskedTimeOption.IsSet && withinCheckAttributeBlockEnd.MaskedTimeOption.Value != null)
             {
-                MaskedTimeJsonConverter maskedTimeJsonConverter = (MaskedTimeJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(withinCheckAttributeBlock1Start.MaskedTimeOption.Value.GetType()));
-                maskedTimeJsonConverter.WriteProperties(writer, withinCheckAttributeBlock1Start.MaskedTimeOption.Value, jsonSerializerOptions);
+                MaskedTimeJsonConverter maskedTimeJsonConverter = (MaskedTimeJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(withinCheckAttributeBlockEnd.MaskedTimeOption.Value.GetType()));
+                maskedTimeJsonConverter.WriteProperties(writer, withinCheckAttributeBlockEnd.MaskedTimeOption.Value, jsonSerializerOptions);
             }
 
-            WriteProperties(writer, withinCheckAttributeBlock1Start, jsonSerializerOptions);
+            WriteProperties(writer, withinCheckAttributeBlockEnd, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="WithinCheckAttributeBlock1Start" />
+        /// Serializes the properties of <see cref="WithinCheckAttributeBlockEnd" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="withinCheckAttributeBlock1Start"></param>
+        /// <param name="withinCheckAttributeBlockEnd"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, WithinCheckAttributeBlock1Start withinCheckAttributeBlock1Start, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, WithinCheckAttributeBlockEnd withinCheckAttributeBlockEnd, JsonSerializerOptions jsonSerializerOptions)
         {
 
         }

@@ -1,4 +1,4 @@
-# TalonOneSdk.Model.LocationCheckAttributeBlock1Values
+# TalonOneSdk.Model.LocationCheckAttributeBlockValues
 The geometric areas to check the location against.
 
 ## Properties

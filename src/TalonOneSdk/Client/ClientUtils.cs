@@ -270,8 +270,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.BestPriorPriceRequest.TimeframeEndDateTypeEnumToJsonValue(bestPriorPriceRequestTimeframeEndDateTypeEnum);
             if (obj is TalonOneSdk.Model.BestPriorTarget.TargetTypeEnum bestPriorTargetTargetTypeEnum)
                 return TalonOneSdk.Model.BestPriorTarget.TargetTypeEnumToJsonValue(bestPriorTargetTargetTypeEnum);
-            if (obj is TalonOneSdk.Model.BetweenCheckAttributeBlock.TypeEnum betweenCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.BetweenCheckAttributeBlock.TypeEnumToJsonValue(betweenCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.BetweenCheckAttributeBlock.OperatorEnum betweenCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.BetweenCheckAttributeBlock.OperatorEnumToJsonValue(betweenCheckAttributeBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.Blueprint.CategoryEnum blueprintCategoryEnum)
@@ -368,6 +366,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.CatalogActionRemoveMany.TypeEnumToJsonValue(catalogActionRemoveManyTypeEnum);
             if (obj is TalonOneSdk.Model.CheckAchievementBlock.OperatorEnum checkAchievementBlockOperatorEnum)
                 return TalonOneSdk.Model.CheckAchievementBlock.OperatorEnumToJsonValue(checkAchievementBlockOperatorEnum);
+            if (obj is TalonOneSdk.Model.CheckAttributeBlock.TypeEnum checkAttributeBlockTypeEnum)
+                return TalonOneSdk.Model.CheckAttributeBlock.TypeEnumToJsonValue(checkAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.CheckAttributeBlock.OperatorEnum checkAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.CheckAttributeBlock.OperatorEnumToJsonValue(checkAttributeBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.CheckAttributeBlockBase.OperatorEnum checkAttributeBlockBaseOperatorEnum)
@@ -452,8 +452,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.DigitalPass.StatusEnumToJsonValue(digitalPassStatusEnum);
             if (obj is TalonOneSdk.Model.DiscardRisksRequest.ReasonEnum discardRisksRequestReasonEnum)
                 return TalonOneSdk.Model.DiscardRisksRequest.ReasonEnumToJsonValue(discardRisksRequestReasonEnum);
-            if (obj is TalonOneSdk.Model.Effect.EffectTypeEnum effectEffectTypeEnum)
-                return TalonOneSdk.Model.Effect.EffectTypeEnumToJsonValue(effectEffectTypeEnum);
             if (obj is TalonOneSdk.Model.EffectAcceptCoupon.EffectTypeEnum effectAcceptCouponEffectTypeEnum)
                 return TalonOneSdk.Model.EffectAcceptCoupon.EffectTypeEnumToJsonValue(effectAcceptCouponEffectTypeEnum);
             if (obj is TalonOneSdk.Model.EffectAcceptReferral.EffectTypeEnum effectAcceptReferralEffectTypeEnum)
@@ -642,16 +640,10 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.LimitConfig.EntitiesEnumToJsonValue(limitConfigEntitiesEnum);
             if (obj is TalonOneSdk.Model.LimitConfig.PeriodEnum limitConfigPeriodEnum)
                 return TalonOneSdk.Model.LimitConfig.PeriodEnumToJsonValue(limitConfigPeriodEnum);
-            if (obj is TalonOneSdk.Model.ListCheckAttributeBlock.TypeEnum listCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.ListCheckAttributeBlock.TypeEnumToJsonValue(listCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.ListCheckAttributeBlock.OperatorEnum listCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.ListCheckAttributeBlock.OperatorEnumToJsonValue(listCheckAttributeBlockOperatorEnum);
-            if (obj is TalonOneSdk.Model.ListWithCountCheckAttributeBlock.TypeEnum listWithCountCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.ListWithCountCheckAttributeBlock.TypeEnumToJsonValue(listWithCountCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.ListWithCountCheckAttributeBlock.OperatorEnum listWithCountCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.ListWithCountCheckAttributeBlock.OperatorEnumToJsonValue(listWithCountCheckAttributeBlockOperatorEnum);
-            if (obj is TalonOneSdk.Model.LocationCheckAttributeBlock.TypeEnum locationCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.LocationCheckAttributeBlock.TypeEnumToJsonValue(locationCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.LocationCheckAttributeBlock.OperatorEnum locationCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.LocationCheckAttributeBlock.OperatorEnumToJsonValue(locationCheckAttributeBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.LoyaltyAddedDeductedPointsBalancesNotification.NotificationTypeEnum loyaltyAddedDeductedPointsBalancesNotificationNotificationTypeEnum)
@@ -886,8 +878,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.RuleEligibilityFailureDetails.FailureCodeEnumToJsonValue(ruleEligibilityFailureDetailsFailureCodeEnum);
             if (obj is TalonOneSdk.Model.RuleFailureReason.BudgetEntitiesEnum ruleFailureReasonBudgetEntitiesEnum)
                 return TalonOneSdk.Model.RuleFailureReason.BudgetEntitiesEnumToJsonValue(ruleFailureReasonBudgetEntitiesEnum);
-            if (obj is TalonOneSdk.Model.ScalarCheckAttributeBlock.TypeEnum scalarCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.ScalarCheckAttributeBlock.TypeEnumToJsonValue(scalarCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.ScalarCheckAttributeBlock.OperatorEnum scalarCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.ScalarCheckAttributeBlock.OperatorEnumToJsonValue(scalarCheckAttributeBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.ScimPatchOperation.OpEnum scimPatchOperationOpEnum)
@@ -950,8 +940,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.TierWillDowngradeNotificationTrigger.PeriodEnumToJsonValue(tierWillDowngradeNotificationTriggerPeriodEnum);
             if (obj is TalonOneSdk.Model.TriggerCustomEffectBlock1Target.TypeEnum triggerCustomEffectBlock1TargetTypeEnum)
                 return TalonOneSdk.Model.TriggerCustomEffectBlock1Target.TypeEnumToJsonValue(triggerCustomEffectBlock1TargetTypeEnum);
-            if (obj is TalonOneSdk.Model.UnaryCheckAttributeBlock.TypeEnum unaryCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.UnaryCheckAttributeBlock.TypeEnumToJsonValue(unaryCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.UnaryCheckAttributeBlock.OperatorEnum unaryCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.UnaryCheckAttributeBlock.OperatorEnumToJsonValue(unaryCheckAttributeBlockOperatorEnum);
             if (obj is TalonOneSdk.Model.UpdateAccount.StateEnum updateAccountStateEnum)
@@ -1048,8 +1036,6 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.WebhookAuthenticationCustom.TypeEnumToJsonValue(webhookAuthenticationCustomTypeEnum);
             if (obj is TalonOneSdk.Model.WebhookWithOutgoingIntegrationDetails.VerbEnum webhookWithOutgoingIntegrationDetailsVerbEnum)
                 return TalonOneSdk.Model.WebhookWithOutgoingIntegrationDetails.VerbEnumToJsonValue(webhookWithOutgoingIntegrationDetailsVerbEnum);
-            if (obj is TalonOneSdk.Model.WithinCheckAttributeBlock.TypeEnum withinCheckAttributeBlockTypeEnum)
-                return TalonOneSdk.Model.WithinCheckAttributeBlock.TypeEnumToJsonValue(withinCheckAttributeBlockTypeEnum);
             if (obj is TalonOneSdk.Model.WithinCheckAttributeBlock.OperatorEnum withinCheckAttributeBlockOperatorEnum)
                 return TalonOneSdk.Model.WithinCheckAttributeBlock.OperatorEnumToJsonValue(withinCheckAttributeBlockOperatorEnum);
             if (obj is ICollection collection)
