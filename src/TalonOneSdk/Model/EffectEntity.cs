@@ -595,4 +595,151 @@ namespace TalonOneSdk.Model
                 writer.WriteString("rewardIntegrationId", effectEntity.RewardIntegrationId);
         }
     }
+
+    /// <summary>
+    /// The fields that all schemas of <see cref="Effect" /> share. Each of them implements it, so that
+    /// <see cref="Effect" /> can read the fields from the schema that is set.
+    /// </summary>
+    internal interface IEffectEntityFields
+    {
+        long CampaignId { get; }
+
+        long RulesetId { get; }
+
+        long RuleIndex { get; }
+
+        string RuleName { get; }
+
+        string EffectType { get; }
+
+        long? ExperimentId { get; }
+
+        long? TriggeredByCoupon { get; }
+
+        long? TriggeredForCatalogItem { get; }
+
+        long? ConditionIndex { get; }
+
+        long? EvaluationGroupID { get; }
+
+        string EvaluationGroupMode { get; }
+
+        long? CampaignRevisionId { get; }
+
+        long? CampaignRevisionVersionId { get; }
+
+        string SelectedPriceType { get; }
+
+        decimal? SelectedPrice { get; }
+
+        Guid? AdjustmentReferenceId { get; }
+
+        long? RewardId { get; }
+
+        string RewardIntegrationId { get; }
+
+    }
+
+    /// <summary>
+    /// Exposes the fields of <see cref="EffectEntity" />, which all schemas of <see cref="Effect" /> share, on the Effect itself.
+    /// </summary>
+    public partial class Effect
+    {
+        /// <summary>
+        /// Gets the fields that all schemas share, as they were when the value was read. It is a
+        /// copy: the properties of this class read the schema that is set and follow its changes.
+        /// </summary>
+        public EffectEntity EffectEntity { get; internal set; }
+
+        /// <summary>
+        /// The ID of the campaign that triggered this effect.
+        /// </summary>
+        public long CampaignId => ActualInstance != null ? ActualInstance.CampaignId : (EffectEntity != null ? EffectEntity.CampaignId : default);
+
+        /// <summary>
+        /// The ID of the ruleset that was active in the campaign when this effect was triggered.
+        /// </summary>
+        public long RulesetId => ActualInstance != null ? ActualInstance.RulesetId : (EffectEntity != null ? EffectEntity.RulesetId : default);
+
+        /// <summary>
+        /// The position of the rule that triggered this effect within the ruleset.
+        /// </summary>
+        public long RuleIndex => ActualInstance != null ? ActualInstance.RuleIndex : (EffectEntity != null ? EffectEntity.RuleIndex : default);
+
+        /// <summary>
+        /// The name of the rule that triggered this effect.
+        /// </summary>
+        public string RuleName => ActualInstance != null ? ActualInstance.RuleName : (EffectEntity != null ? EffectEntity.RuleName : default);
+
+        /// <summary>
+        /// See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).
+        /// </summary>
+        public string EffectType => ActualInstance != null ? ActualInstance.EffectType : (EffectEntity != null ? EffectEntity.EffectType : default);
+
+        /// <summary>
+        /// The ID of the experiment that campaign belongs to.
+        /// </summary>
+        public long? ExperimentId => ActualInstance != null ? ActualInstance.ExperimentId : (EffectEntity != null ? EffectEntity.ExperimentId : default);
+
+        /// <summary>
+        /// The ID of the coupon that was being evaluated when this effect was triggered.
+        /// </summary>
+        public long? TriggeredByCoupon => ActualInstance != null ? ActualInstance.TriggeredByCoupon : (EffectEntity != null ? EffectEntity.TriggeredByCoupon : default);
+
+        /// <summary>
+        /// The ID of the catalog item that was being evaluated when this effect was triggered.
+        /// </summary>
+        public long? TriggeredForCatalogItem => ActualInstance != null ? ActualInstance.TriggeredForCatalogItem : (EffectEntity != null ? EffectEntity.TriggeredForCatalogItem : default);
+
+        /// <summary>
+        /// The index of the condition that was triggered.
+        /// </summary>
+        public long? ConditionIndex => ActualInstance != null ? ActualInstance.ConditionIndex : (EffectEntity != null ? EffectEntity.ConditionIndex : default);
+
+        /// <summary>
+        /// The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
+        /// </summary>
+        public long? EvaluationGroupID => ActualInstance != null ? ActualInstance.EvaluationGroupID : (EffectEntity != null ? EffectEntity.EvaluationGroupID : default);
+
+        /// <summary>
+        /// The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
+        /// </summary>
+        public string EvaluationGroupMode => ActualInstance != null ? ActualInstance.EvaluationGroupMode : (EffectEntity != null ? EffectEntity.EvaluationGroupMode : default);
+
+        /// <summary>
+        /// The revision ID of the campaign that was used when triggering the effect.
+        /// </summary>
+        public long? CampaignRevisionId => ActualInstance != null ? ActualInstance.CampaignRevisionId : (EffectEntity != null ? EffectEntity.CampaignRevisionId : default);
+
+        /// <summary>
+        /// The revision version ID of the campaign that was used when triggering the effect.
+        /// </summary>
+        public long? CampaignRevisionVersionId => ActualInstance != null ? ActualInstance.CampaignRevisionVersionId : (EffectEntity != null ? EffectEntity.CampaignRevisionVersionId : default);
+
+        /// <summary>
+        /// The selected price type for the SKU targeted by this effect.
+        /// </summary>
+        public string SelectedPriceType => ActualInstance != null ? ActualInstance.SelectedPriceType : (EffectEntity != null ? EffectEntity.SelectedPriceType : default);
+
+        /// <summary>
+        /// The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
+        /// </summary>
+        public decimal? SelectedPrice => ActualInstance != null ? ActualInstance.SelectedPrice : (EffectEntity != null ? EffectEntity.SelectedPrice : default);
+
+        /// <summary>
+        /// The reference identifier of the selected price adjustment for this SKU. This is only returned if the &#x60;selectedPrice&#x60; resulted from a price adjustment.
+        /// </summary>
+        public Guid? AdjustmentReferenceId => ActualInstance != null ? ActualInstance.AdjustmentReferenceId : (EffectEntity != null ? EffectEntity.AdjustmentReferenceId : default);
+
+        /// <summary>
+        /// The ID of the reward that was being evaluated when this effect was triggered.
+        /// </summary>
+        public long? RewardId => ActualInstance != null ? ActualInstance.RewardId : (EffectEntity != null ? EffectEntity.RewardId : default);
+
+        /// <summary>
+        /// The integration ID of the specific customer reward whose usage produced this effect.
+        /// </summary>
+        public string RewardIntegrationId => ActualInstance != null ? ActualInstance.RewardIntegrationId : (EffectEntity != null ? EffectEntity.RewardIntegrationId : default);
+
+    }
 }
