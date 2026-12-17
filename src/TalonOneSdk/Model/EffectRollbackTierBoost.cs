@@ -675,4 +675,62 @@ namespace TalonOneSdk.Model
                 writer.WriteString("rewardIntegrationId", effectRollbackTierBoost.RewardIntegrationId);
         }
     }
+
+    public partial class EffectRollbackTierBoost : IEffectEntityFields
+    {
+        // an enum on the schema, a string on the shared fields
+        long IEffectEntityFields.CampaignId => CampaignId;
+
+        // an enum on the schema, a string on the shared fields
+        long IEffectEntityFields.RulesetId => RulesetId;
+
+        // an enum on the schema, a string on the shared fields
+        long IEffectEntityFields.RuleIndex => RuleIndex;
+
+        // an enum on the schema, a string on the shared fields
+        string IEffectEntityFields.RuleName => RuleName;
+
+        // an enum on the schema, a string on the shared fields
+        string IEffectEntityFields.EffectType => EffectTypeEnumToJsonValue(EffectType);
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.ExperimentId => ExperimentId;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.TriggeredByCoupon => TriggeredByCoupon;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.TriggeredForCatalogItem => TriggeredForCatalogItem;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.ConditionIndex => ConditionIndex;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.EvaluationGroupID => EvaluationGroupID;
+
+        // an enum on the schema, a string on the shared fields
+        string IEffectEntityFields.EvaluationGroupMode => EvaluationGroupMode;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.CampaignRevisionId => CampaignRevisionId;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.CampaignRevisionVersionId => CampaignRevisionVersionId;
+
+        // an enum on the schema, a string on the shared fields
+        string IEffectEntityFields.SelectedPriceType => SelectedPriceType;
+
+        // an enum on the schema, a string on the shared fields
+        decimal? IEffectEntityFields.SelectedPrice => SelectedPrice;
+
+        // an enum on the schema, a string on the shared fields
+        Guid? IEffectEntityFields.AdjustmentReferenceId => AdjustmentReferenceId;
+
+        // an enum on the schema, a string on the shared fields
+        long? IEffectEntityFields.RewardId => RewardId;
+
+        // an enum on the schema, a string on the shared fields
+        string IEffectEntityFields.RewardIntegrationId => RewardIntegrationId;
+
+    }
 }

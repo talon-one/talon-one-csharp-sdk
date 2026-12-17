@@ -491,59 +491,6 @@ namespace TalonOneSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// An effect discriminator of type &#x60;willAwardGiveaway&#x60;.
-        /// </summary>
-        /// <value>An effect discriminator of type &#x60;willAwardGiveaway&#x60;.</value>
-        public enum EffectTypeEnum
-        {
-            /// <summary>
-            /// Enum WillAwardGiveaway for value: willAwardGiveaway
-            /// </summary>
-            WillAwardGiveaway = 1
-        }
-
-        /// <summary>
-        /// Returns a <see cref="EffectTypeEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static EffectTypeEnum EffectTypeEnumFromString(string value)
-        {
-            if (value.Equals("willAwardGiveaway"))
-                return EffectTypeEnum.WillAwardGiveaway;
-
-            throw new NotImplementedException($"Could not convert value to type EffectTypeEnum: '{value}'");
-        }
-
-        /// <summary>
-        /// Returns a <see cref="EffectTypeEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public static EffectTypeEnum? EffectTypeEnumFromStringOrDefault(string value)
-        {
-            if (value.Equals("willAwardGiveaway"))
-                return EffectTypeEnum.WillAwardGiveaway;
-
-            return null;
-        }
-
-        /// <summary>
-        /// Converts the <see cref="EffectTypeEnum"/> to the json value
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static string EffectTypeEnumToJsonValue(EffectTypeEnum value)
-        {
-            if (value == EffectTypeEnum.WillAwardGiveaway)
-                return "willAwardGiveaway";
-
-            throw new NotImplementedException($"Value could not be handled: '{value}'");
-        }
-
-        /// <summary>
         /// Gets or Sets EffectAcceptCoupon
         /// </summary>
         public EffectAcceptCoupon EffectAcceptCoupon { get; set; }
@@ -837,6 +784,24 @@ namespace TalonOneSdk.Model
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
         public override Effect Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        {
+            // the fields that all schemas share do not depend on which one matches
+            Utf8JsonReader utf8JsonReaderSharedFields = utf8JsonReader;
+            EffectEntity sharedFields = JsonSerializer.Deserialize<EffectEntity>(ref utf8JsonReaderSharedFields, jsonSerializerOptions);
+
+            Effect value = ReadSchema(ref utf8JsonReader, typeToConvert, jsonSerializerOptions);
+            value.EffectEntity = sharedFields;
+            return value;
+        }
+
+        /// <summary>
+        /// Deserializes the json to the schema that matches it
+        /// </summary>
+        /// <param name="utf8JsonReader"></param>
+        /// <param name="typeToConvert"></param>
+        /// <param name="jsonSerializerOptions"></param>
+        /// <returns></returns>
+        private Effect ReadSchema(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -1600,6 +1565,250 @@ namespace TalonOneSdk.Model
             {
                 EffectWillAwardGiveawayJsonConverter effectWillAwardGiveawayJsonConverter = (EffectWillAwardGiveawayJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(effect.EffectWillAwardGiveaway.GetType()));
                 effectWillAwardGiveawayJsonConverter.WriteProperties(writer, effect.EffectWillAwardGiveaway, jsonSerializerOptions);
+            }
+        }
+    }
+
+    public partial class Effect
+    {
+        /// <summary>
+        /// Gets the schema that is set, or null if none is.
+        /// </summary>
+        private IEffectEntityFields ActualInstance
+        {
+            get
+            {
+                if (EffectAcceptCoupon != null)
+                {
+                    return EffectAcceptCoupon;
+                }
+
+                if (EffectAcceptReferral != null)
+                {
+                    return EffectAcceptReferral;
+                }
+
+                if (EffectAddFreeItem != null)
+                {
+                    return EffectAddFreeItem;
+                }
+
+                if (EffectAddLoyaltyPoints != null)
+                {
+                    return EffectAddLoyaltyPoints;
+                }
+
+                if (EffectAddNegativeLoyaltyPoints != null)
+                {
+                    return EffectAddNegativeLoyaltyPoints;
+                }
+
+                if (EffectAddToAudience != null)
+                {
+                    return EffectAddToAudience;
+                }
+
+                if (EffectAwardGiveaway != null)
+                {
+                    return EffectAwardGiveaway;
+                }
+
+                if (EffectBoostLoyaltyTier != null)
+                {
+                    return EffectBoostLoyaltyTier;
+                }
+
+                if (EffectCallApi != null)
+                {
+                    return EffectCallApi;
+                }
+
+                if (EffectChangeLoyaltyTierLevel != null)
+                {
+                    return EffectChangeLoyaltyTierLevel;
+                }
+
+                if (EffectCouponCreated != null)
+                {
+                    return EffectCouponCreated;
+                }
+
+                if (EffectCustomEffect != null)
+                {
+                    return EffectCustomEffect;
+                }
+
+                if (EffectDeductLoyaltyPoints != null)
+                {
+                    return EffectDeductLoyaltyPoints;
+                }
+
+                if (EffectError != null)
+                {
+                    return EffectError;
+                }
+
+                if (EffectExtendLoyaltyPointsExpiryDate != null)
+                {
+                    return EffectExtendLoyaltyPointsExpiryDate;
+                }
+
+                if (EffectIncreaseAchievementProgress != null)
+                {
+                    return EffectIncreaseAchievementProgress;
+                }
+
+                if (EffectIncreaseAchievementProgressPerItem != null)
+                {
+                    return EffectIncreaseAchievementProgressPerItem;
+                }
+
+                if (EffectJoinLoyaltyProgram != null)
+                {
+                    return EffectJoinLoyaltyProgram;
+                }
+
+                if (EffectOffsetNegativeLoyaltyPoints != null)
+                {
+                    return EffectOffsetNegativeLoyaltyPoints;
+                }
+
+                if (EffectRedeemReferral != null)
+                {
+                    return EffectRedeemReferral;
+                }
+
+                if (EffectReferralCreated != null)
+                {
+                    return EffectReferralCreated;
+                }
+
+                if (EffectRejectCoupon != null)
+                {
+                    return EffectRejectCoupon;
+                }
+
+                if (EffectRejectReferral != null)
+                {
+                    return EffectRejectReferral;
+                }
+
+                if (EffectRemoveFromAudience != null)
+                {
+                    return EffectRemoveFromAudience;
+                }
+
+                if (EffectReserveCoupon != null)
+                {
+                    return EffectReserveCoupon;
+                }
+
+                if (EffectRollbackAddedLoyaltyPoints != null)
+                {
+                    return EffectRollbackAddedLoyaltyPoints;
+                }
+
+                if (EffectRollbackCoupon != null)
+                {
+                    return EffectRollbackCoupon;
+                }
+
+                if (EffectRollbackDeductedLoyaltyPoints != null)
+                {
+                    return EffectRollbackDeductedLoyaltyPoints;
+                }
+
+                if (EffectRollbackDiscount != null)
+                {
+                    return EffectRollbackDiscount;
+                }
+
+                if (EffectRollbackIncreasedAchievementProgress != null)
+                {
+                    return EffectRollbackIncreasedAchievementProgress;
+                }
+
+                if (EffectRollbackIncreasedAchievementProgressPerItem != null)
+                {
+                    return EffectRollbackIncreasedAchievementProgressPerItem;
+                }
+
+                if (EffectRollbackReferral != null)
+                {
+                    return EffectRollbackReferral;
+                }
+
+                if (EffectRollbackTierBoost != null)
+                {
+                    return EffectRollbackTierBoost;
+                }
+
+                if (EffectRollbackUseReward != null)
+                {
+                    return EffectRollbackUseReward;
+                }
+
+                if (EffectSet != null)
+                {
+                    return EffectSet;
+                }
+
+                if (EffectSetDiscount != null)
+                {
+                    return EffectSetDiscount;
+                }
+
+                if (EffectSetDiscountPerAdditionalCost != null)
+                {
+                    return EffectSetDiscountPerAdditionalCost;
+                }
+
+                if (EffectSetDiscountPerAdditionalCostPerItem != null)
+                {
+                    return EffectSetDiscountPerAdditionalCostPerItem;
+                }
+
+                if (EffectSetDiscountPerItem != null)
+                {
+                    return EffectSetDiscountPerItem;
+                }
+
+                if (EffectSetLoyaltyPointsExpiryDate != null)
+                {
+                    return EffectSetLoyaltyPointsExpiryDate;
+                }
+
+                if (EffectShowBundleMetadata != null)
+                {
+                    return EffectShowBundleMetadata;
+                }
+
+                if (EffectShowNotification != null)
+                {
+                    return EffectShowNotification;
+                }
+
+                if (EffectStartAchievementProgress != null)
+                {
+                    return EffectStartAchievementProgress;
+                }
+
+                if (EffectUnlockReward != null)
+                {
+                    return EffectUnlockReward;
+                }
+
+                if (EffectUseReward != null)
+                {
+                    return EffectUseReward;
+                }
+
+                if (EffectWillAwardGiveaway != null)
+                {
+                    return EffectWillAwardGiveaway;
+                }
+
+                return null;
             }
         }
     }

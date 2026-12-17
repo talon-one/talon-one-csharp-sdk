@@ -1349,6 +1349,7 @@ src/TalonOneSdk.Test/Model/EffectSetDiscountPerItemTests.cs
 src/TalonOneSdk.Test/Model/EffectSetDiscountTests.cs
 src/TalonOneSdk.Test/Model/EffectSetLoyaltyPointsExpiryDateTests.cs
 src/TalonOneSdk.Test/Model/EffectSetTests.cs
+src/TalonOneSdk.Test/Model/EffectSharedFieldsTests.cs
 src/TalonOneSdk.Test/Model/EffectShowBundleMetadataTests.cs
 src/TalonOneSdk.Test/Model/EffectShowNotificationTests.cs
 src/TalonOneSdk.Test/Model/EffectStartAchievementProgressTests.cs
