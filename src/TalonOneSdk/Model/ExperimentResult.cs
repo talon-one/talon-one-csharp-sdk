@@ -32,7 +32,7 @@ namespace TalonOneSdk.Model
         /// Initializes a new instance of the <see cref="ExperimentResult" /> class.
         /// </summary>
         /// <param name="variants">variants</param>
-        /// <param name="confidence">confidence</param>
+        /// <param name="confidence">**Deprecated.** Use the &#x60;confidence&#x60; property of each &#x60;ExperimentVariantResult&#x60; instead. Still returned for backwards compatibility, but only contains the confidence of the variant with &#x60;order: 1&#x60; relative to the baseline variant (&#x60;order: 0&#x60;). Confidence for any other variants is not included.</param>
         /// <param name="experimentId">experimentId</param>
         [JsonConstructor]
         public ExperimentResult(List<ExperimentVariantResult> variants, ExperimentVariantResultConfidence confidence, long experimentId)
@@ -52,9 +52,11 @@ namespace TalonOneSdk.Model
         public List<ExperimentVariantResult> Variants { get; set; }
 
         /// <summary>
-        /// Gets or Sets Confidence
+        /// **Deprecated.** Use the &#x60;confidence&#x60; property of each &#x60;ExperimentVariantResult&#x60; instead. Still returned for backwards compatibility, but only contains the confidence of the variant with &#x60;order: 1&#x60; relative to the baseline variant (&#x60;order: 0&#x60;). Confidence for any other variants is not included.
         /// </summary>
+        /// <value>**Deprecated.** Use the &#x60;confidence&#x60; property of each &#x60;ExperimentVariantResult&#x60; instead. Still returned for backwards compatibility, but only contains the confidence of the variant with &#x60;order: 1&#x60; relative to the baseline variant (&#x60;order: 0&#x60;). Confidence for any other variants is not included.</value>
         [JsonPropertyName("confidence")]
+        [Obsolete]
         public ExperimentVariantResultConfidence Confidence { get; set; }
 
         /// <summary>

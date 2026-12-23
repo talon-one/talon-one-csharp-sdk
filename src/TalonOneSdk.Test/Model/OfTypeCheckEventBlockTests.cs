@@ -54,12 +54,12 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'EventType'
+        /// Test the property 'Type'
         /// </summary>
         [Fact]
-        public void EventTypeTest()
+        public void TypeTest()
         {
-            // TODO unit test for the property 'EventType'
+            // TODO unit test for the property 'Type'
         }
 
         /// <summary>
@@ -72,12 +72,48 @@ namespace TalonOneSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'EventType'
+        /// </summary>
+        [Fact]
+        public void EventTypeTest()
+        {
+            // TODO unit test for the property 'EventType'
+        }
+
+        /// <summary>
+        /// Test the property 'Id'
+        /// </summary>
+        [Fact]
+        public void IdTest()
+        {
+            // TODO unit test for the property 'Id'
+        }
+
+        /// <summary>
+        /// Test the property 'Tags'
+        /// </summary>
+        [Fact]
+        public void TagsTest()
+        {
+            // TODO unit test for the property 'Tags'
+        }
+
+        /// <summary>
         /// Test the property 'Matchers'
         /// </summary>
         [Fact]
         public void MatchersTest()
         {
             // TODO unit test for the property 'Matchers'
+        }
+
+        /// <summary>
+        /// Test the property 'OnFailure'
+        /// </summary>
+        [Fact]
+        public void OnFailureTest()
+        {
+            // TODO unit test for the property 'OnFailure'
         }
     }
 }

@@ -50,8 +50,9 @@ namespace TalonOneSdk.Model
         /// <param name="created">The timestamp when the loyalty transaction occurred.</param>
         /// <param name="awaitsActivation">Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.</param>
         /// <param name="validityDuration">The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set. </param>
+        /// <param name="referenceTransactions">The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. </param>
         [JsonConstructor]
-        public LoyaltyCardPointsAddedDeductedNotification(string cardIdentifier, string employeeName, long loyaltyProgramID, NotificationTypeEnum notificationType, List<string> profileIntegrationIDs, string sessionIntegrationID, string subledgerID, TypeOfChangeEnum typeOfChange, long userID, long usersPerCardLimit, decimal amount, OperationEnum operation, string reason, Guid transactionUUID, Option<DateTime?> expiryDate = default, Option<DateTime?> startDate = default, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default)
+        public LoyaltyCardPointsAddedDeductedNotification(string cardIdentifier, string employeeName, long loyaltyProgramID, NotificationTypeEnum notificationType, List<string> profileIntegrationIDs, string sessionIntegrationID, string subledgerID, TypeOfChangeEnum typeOfChange, long userID, long usersPerCardLimit, decimal amount, OperationEnum operation, string reason, Guid transactionUUID, Option<DateTime?> expiryDate = default, Option<DateTime?> startDate = default, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default, Option<List<LoyaltyTransactionReference>> referenceTransactions = default)
         {
             CardIdentifier = cardIdentifier;
             EmployeeName = employeeName;
@@ -72,6 +73,7 @@ namespace TalonOneSdk.Model
             CreatedOption = created;
             AwaitsActivationOption = awaitsActivation;
             ValidityDurationOption = validityDuration;
+            ReferenceTransactionsOption = referenceTransactions;
             OnCreated();
         }
 
@@ -476,6 +478,20 @@ namespace TalonOneSdk.Model
         public string ValidityDuration { get { return this.ValidityDurationOption.Value; } set { this.ValidityDurationOption = new Option<string>(value); } }
 
         /// <summary>
+        /// Used to track the state of ReferenceTransactions
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<LoyaltyTransactionReference>> ReferenceTransactionsOption { get; private set; }
+
+        /// <summary>
+        /// The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. 
+        /// </summary>
+        /// <value>The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. </value>
+        [JsonPropertyName("ReferenceTransactions")]
+        public List<LoyaltyTransactionReference> ReferenceTransactions { get { return this.ReferenceTransactionsOption.Value; } set { this.ReferenceTransactionsOption = new Option<List<LoyaltyTransactionReference>>(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -508,6 +524,7 @@ namespace TalonOneSdk.Model
             sb.Append("  Created: ").Append(Created).Append("\n");
             sb.Append("  AwaitsActivation: ").Append(AwaitsActivation).Append("\n");
             sb.Append("  ValidityDuration: ").Append(ValidityDuration).Append("\n");
+            sb.Append("  ReferenceTransactions: ").Append(ReferenceTransactions).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -596,6 +613,7 @@ namespace TalonOneSdk.Model
             Option<DateTime?> created = default;
             Option<bool?> awaitsActivation = default;
             Option<string> validityDuration = default;
+            Option<List<LoyaltyTransactionReference>> referenceTransactions = default;
 
             while (utf8JsonReader.Read())
             {
@@ -690,6 +708,9 @@ namespace TalonOneSdk.Model
                         case "ValidityDuration":
                             validityDuration = new Option<string>(utf8JsonReader.GetString());
                             break;
+                        case "ReferenceTransactions":
+                            referenceTransactions = new Option<List<LoyaltyTransactionReference>>(JsonSerializer.Deserialize<List<LoyaltyTransactionReference>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             break;
                     }
@@ -780,7 +801,7 @@ namespace TalonOneSdk.Model
             if (transactionUUID.IsSet && transactionUUID.Value == null)
                 throw new JsonException("Property is not nullable for class LoyaltyCardPointsAddedDeductedNotification: TransactionUUID.");
 
-            return new LoyaltyCardPointsAddedDeductedNotification(cardIdentifier.Value, employeeName.Value, loyaltyProgramID.Value.Value, notificationType.Value.Value, profileIntegrationIDs.Value, sessionIntegrationID.Value, subledgerID.Value, typeOfChange.Value.Value, userID.Value.Value, usersPerCardLimit.Value.Value, amount.Value.Value, operation.Value.Value, reason.Value, transactionUUID.Value.Value, expiryDate, startDate, created, awaitsActivation, validityDuration);
+            return new LoyaltyCardPointsAddedDeductedNotification(cardIdentifier.Value, employeeName.Value, loyaltyProgramID.Value.Value, notificationType.Value.Value, profileIntegrationIDs.Value, sessionIntegrationID.Value, subledgerID.Value, typeOfChange.Value.Value, userID.Value.Value, usersPerCardLimit.Value.Value, amount.Value.Value, operation.Value.Value, reason.Value, transactionUUID.Value.Value, expiryDate, startDate, created, awaitsActivation, validityDuration, referenceTransactions);
         }
 
         /// <summary>
@@ -865,6 +886,12 @@ namespace TalonOneSdk.Model
 
             if (loyaltyCardPointsAddedDeductedNotification.ValidityDurationOption.IsSet)
                 writer.WriteString("ValidityDuration", loyaltyCardPointsAddedDeductedNotification.ValidityDuration);
+
+            if (loyaltyCardPointsAddedDeductedNotification.ReferenceTransactionsOption.IsSet)
+            {
+                writer.WritePropertyName("ReferenceTransactions");
+                JsonSerializer.Serialize(writer, loyaltyCardPointsAddedDeductedNotification.ReferenceTransactions, jsonSerializerOptions);
+            }
         }
     }
 }

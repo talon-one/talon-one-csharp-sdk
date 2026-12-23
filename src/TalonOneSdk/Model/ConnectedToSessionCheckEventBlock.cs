@@ -24,22 +24,95 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// A variant of &#x60;CheckEventBlock&#x60; for the &#x60;connectedToSession&#x60; operator, which checks whether the event has a connected session.
+    /// ConnectedToSessionCheckEventBlock
     /// </summary>
     public partial class ConnectedToSessionCheckEventBlock : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ConnectedToSessionCheckEventBlock" /> class.
         /// </summary>
+        /// <param name="type">A block discriminator of type &#x60;checkEvent&#x60;.</param>
         /// <param name="operator">The operator applied to the event. Must be &#x60;connectedToSession&#x60;.</param>
+        /// <param name="id">Unique identifier for this block.</param>
+        /// <param name="tags">Semantic labels attached to this block.</param>
+        /// <param name="eventType">The event type to check against. Required for &#x60;ofType&#x60; and not allowed for &#x60;connectedToSession&#x60;.</param>
+        /// <param name="matchers">Conditions on the event&#39;s attributes. All must pass. A bare &#x60;attribute&#x60; name refers to an event attribute. Not allowed for &#x60;connectedToSession&#x60;. In requests, each must be a &#x60;checkAttribute&#x60; block without &#x60;onFailure&#x60;.</param>
+        /// <param name="onFailure">Promotion blocks evaluated when this block fails or returns false.</param>
         [JsonConstructor]
-        public ConnectedToSessionCheckEventBlock(Option<OperatorEnum?> @operator = default)
+        public ConnectedToSessionCheckEventBlock(TypeEnum type, OperatorEnum @operator, Option<string> id = default, Option<List<string>> tags = default, Option<string> eventType = default, Option<List<Block>> matchers = default, Option<List<Block>> onFailure = default)
         {
-            OperatorOption = @operator;
+            Type = type;
+            Operator = @operator;
+            IdOption = id;
+            TagsOption = tags;
+            EventTypeOption = eventType;
+            MatchersOption = matchers;
+            OnFailureOption = onFailure;
             OnCreated();
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// A block discriminator of type &#x60;checkEvent&#x60;.
+        /// </summary>
+        /// <value>A block discriminator of type &#x60;checkEvent&#x60;.</value>
+        public enum TypeEnum
+        {
+            /// <summary>
+            /// Enum CheckEvent for value: checkEvent
+            /// </summary>
+            CheckEvent = 1
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static TypeEnum TypeEnumFromString(string value)
+        {
+            if (value.Equals("checkEvent"))
+                return TypeEnum.CheckEvent;
+
+            throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="TypeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TypeEnum? TypeEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("checkEvent"))
+                return TypeEnum.CheckEvent;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="TypeEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string TypeEnumToJsonValue(TypeEnum value)
+        {
+            if (value == TypeEnum.CheckEvent)
+                return "checkEvent";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// A block discriminator of type &#x60;checkEvent&#x60;.
+        /// </summary>
+        /// <value>A block discriminator of type &#x60;checkEvent&#x60;.</value>
+        /* <example>checkEvent</example> */
+        [JsonPropertyName("type")]
+        public TypeEnum Type { get; set; }
 
         /// <summary>
         /// The operator applied to the event. Must be &#x60;connectedToSession&#x60;.
@@ -86,7 +159,7 @@ namespace TalonOneSdk.Model
         /// <param name="value"></param>
         /// <returns></returns>
         /// <exception cref="NotImplementedException"></exception>
-        public static string OperatorEnumToJsonValue(OperatorEnum? value)
+        public static string OperatorEnumToJsonValue(OperatorEnum value)
         {
             if (value == OperatorEnum.ConnectedToSession)
                 return "connectedToSession";
@@ -95,19 +168,84 @@ namespace TalonOneSdk.Model
         }
 
         /// <summary>
-        /// Used to track the state of Operator
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<OperatorEnum?> OperatorOption { get; private set; }
-
-        /// <summary>
         /// The operator applied to the event. Must be &#x60;connectedToSession&#x60;.
         /// </summary>
         /// <value>The operator applied to the event. Must be &#x60;connectedToSession&#x60;.</value>
         /* <example>connectedToSession</example> */
         [JsonPropertyName("operator")]
-        public OperatorEnum? Operator { get { return this.OperatorOption.Value; } set { this.OperatorOption = new Option<OperatorEnum?>(value); } }
+        public OperatorEnum Operator { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Id
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> IdOption { get; }
+
+        /// <summary>
+        /// Unique identifier for this block.
+        /// </summary>
+        /// <value>Unique identifier for this block.</value>
+        /* <example>a1b2c3d4-e5f6-7890-abcd-ef1234567890</example> */
+        [JsonPropertyName("id")]
+        public string Id { get { return this.IdOption.Value; } }
+
+        /// <summary>
+        /// Used to track the state of Tags
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>> TagsOption { get; }
+
+        /// <summary>
+        /// Semantic labels attached to this block.
+        /// </summary>
+        /// <value>Semantic labels attached to this block.</value>
+        [JsonPropertyName("tags")]
+        public List<string> Tags { get { return this.TagsOption.Value; } }
+
+        /// <summary>
+        /// Used to track the state of EventType
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> EventTypeOption { get; private set; }
+
+        /// <summary>
+        /// The event type to check against. Required for &#x60;ofType&#x60; and not allowed for &#x60;connectedToSession&#x60;.
+        /// </summary>
+        /// <value>The event type to check against. Required for &#x60;ofType&#x60; and not allowed for &#x60;connectedToSession&#x60;.</value>
+        /* <example>profileCreated</example> */
+        [JsonPropertyName("eventType")]
+        public string EventType { get { return this.EventTypeOption.Value; } set { this.EventTypeOption = new Option<string>(value); } }
+
+        /// <summary>
+        /// Used to track the state of Matchers
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<Block>> MatchersOption { get; private set; }
+
+        /// <summary>
+        /// Conditions on the event&#39;s attributes. All must pass. A bare &#x60;attribute&#x60; name refers to an event attribute. Not allowed for &#x60;connectedToSession&#x60;. In requests, each must be a &#x60;checkAttribute&#x60; block without &#x60;onFailure&#x60;.
+        /// </summary>
+        /// <value>Conditions on the event&#39;s attributes. All must pass. A bare &#x60;attribute&#x60; name refers to an event attribute. Not allowed for &#x60;connectedToSession&#x60;. In requests, each must be a &#x60;checkAttribute&#x60; block without &#x60;onFailure&#x60;.</value>
+        [JsonPropertyName("matchers")]
+        public List<Block> Matchers { get { return this.MatchersOption.Value; } set { this.MatchersOption = new Option<List<Block>>(value); } }
+
+        /// <summary>
+        /// Used to track the state of OnFailure
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<Block>> OnFailureOption { get; private set; }
+
+        /// <summary>
+        /// Promotion blocks evaluated when this block fails or returns false.
+        /// </summary>
+        /// <value>Promotion blocks evaluated when this block fails or returns false.</value>
+        [JsonPropertyName("onFailure")]
+        public List<Block> OnFailure { get { return this.OnFailureOption.Value; } set { this.OnFailureOption = new Option<List<Block>>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -123,7 +261,13 @@ namespace TalonOneSdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ConnectedToSessionCheckEventBlock {\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Operator: ").Append(Operator).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  EventType: ").Append(EventType).Append("\n");
+            sb.Append("  Matchers: ").Append(Matchers).Append("\n");
+            sb.Append("  OnFailure: ").Append(OnFailure).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -172,7 +316,13 @@ namespace TalonOneSdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<ConnectedToSessionCheckEventBlock.TypeEnum?> type = default;
             Option<ConnectedToSessionCheckEventBlock.OperatorEnum?> varOperator = default;
+            Option<string> id = default;
+            Option<List<string>> tags = default;
+            Option<string> eventType = default;
+            Option<List<Block>> matchers = default;
+            Option<List<Block>> onFailure = default;
 
             while (utf8JsonReader.Read())
             {
@@ -189,6 +339,16 @@ namespace TalonOneSdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "type":
+                            string typeRawValue = utf8JsonReader.GetString();
+                            if (typeRawValue != null)
+                            {
+                                ConnectedToSessionCheckEventBlock.TypeEnum? typeValue = ConnectedToSessionCheckEventBlock.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<ConnectedToSessionCheckEventBlock.TypeEnum?>(typeValue);
+                            }
+                            break;
                         case "operator":
                             string varOperatorRawValue = utf8JsonReader.GetString();
                             if (varOperatorRawValue != null)
@@ -199,13 +359,40 @@ namespace TalonOneSdk.Model
                                 varOperator = new Option<ConnectedToSessionCheckEventBlock.OperatorEnum?>(varOperatorValue);
                             }
                             break;
+                        case "id":
+                            id = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "tags":
+                            tags = new Option<List<string>>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "eventType":
+                            eventType = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "matchers":
+                            matchers = new Option<List<Block>>(JsonSerializer.Deserialize<List<Block>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "onFailure":
+                            onFailure = new Option<List<Block>>(JsonSerializer.Deserialize<List<Block>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             break;
                     }
                 }
             }
 
-            return new ConnectedToSessionCheckEventBlock(varOperator);
+            if (!type.IsSet)
+                throw new JsonException("Property is required for class ConnectedToSessionCheckEventBlock: type.");
+
+            if (!varOperator.IsSet)
+                throw new JsonException("Property is required for class ConnectedToSessionCheckEventBlock: operator.");
+
+            if (type.IsSet && type.Value == null)
+                throw new JsonException("Property is not nullable for class ConnectedToSessionCheckEventBlock: type.");
+
+            if (varOperator.IsSet && varOperator.Value == null)
+                throw new JsonException("Property is not nullable for class ConnectedToSessionCheckEventBlock: operator.");
+
+            return new ConnectedToSessionCheckEventBlock(type.Value.Value, varOperator.Value.Value, id, tags, eventType, matchers, onFailure);
         }
 
         /// <summary>
@@ -230,10 +417,30 @@ namespace TalonOneSdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, ConnectedToSessionCheckEventBlock connectedToSessionCheckEventBlock, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (connectedToSessionCheckEventBlock.OperatorOption.IsSet)
+            var typeRawValue = ConnectedToSessionCheckEventBlock.TypeEnumToJsonValue(connectedToSessionCheckEventBlock.Type);
+            writer.WriteString("type", typeRawValue);
+            var varOperatorRawValue = ConnectedToSessionCheckEventBlock.OperatorEnumToJsonValue(connectedToSessionCheckEventBlock.Operator);
+            writer.WriteString("operator", varOperatorRawValue);
+            if (connectedToSessionCheckEventBlock.IdOption.IsSet)
+                writer.WriteString("id", connectedToSessionCheckEventBlock.Id);
+
+            if (connectedToSessionCheckEventBlock.TagsOption.IsSet)
             {
-                var varOperatorRawValue = ConnectedToSessionCheckEventBlock.OperatorEnumToJsonValue(connectedToSessionCheckEventBlock.OperatorOption.Value);
-                writer.WriteString("operator", varOperatorRawValue);
+                writer.WritePropertyName("tags");
+                JsonSerializer.Serialize(writer, connectedToSessionCheckEventBlock.Tags, jsonSerializerOptions);
+            }
+            if (connectedToSessionCheckEventBlock.EventTypeOption.IsSet)
+                writer.WriteString("eventType", connectedToSessionCheckEventBlock.EventType);
+
+            if (connectedToSessionCheckEventBlock.MatchersOption.IsSet)
+            {
+                writer.WritePropertyName("matchers");
+                JsonSerializer.Serialize(writer, connectedToSessionCheckEventBlock.Matchers, jsonSerializerOptions);
+            }
+            if (connectedToSessionCheckEventBlock.OnFailureOption.IsSet)
+            {
+                writer.WritePropertyName("onFailure");
+                JsonSerializer.Serialize(writer, connectedToSessionCheckEventBlock.OnFailure, jsonSerializerOptions);
             }
         }
     }

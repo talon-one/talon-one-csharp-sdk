@@ -61,32 +61,5 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'Type'
         }
-
-        /// <summary>
-        /// Test the property 'Compression'
-        /// </summary>
-        [Fact]
-        public void CompressionTest()
-        {
-            // TODO unit test for the property 'Compression'
-        }
-
-        /// <summary>
-        /// Test the property 'Path'
-        /// </summary>
-        [Fact]
-        public void PathTest()
-        {
-            // TODO unit test for the property 'Path'
-        }
-
-        /// <summary>
-        /// Test the property 'Bucket'
-        /// </summary>
-        [Fact]
-        public void BucketTest()
-        {
-            // TODO unit test for the property 'Bucket'
-        }
     }
 }

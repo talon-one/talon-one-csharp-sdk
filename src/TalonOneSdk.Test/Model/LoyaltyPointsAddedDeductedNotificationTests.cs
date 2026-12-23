@@ -205,5 +205,23 @@ namespace TalonOneSdk.Test.Model
         {
             // TODO unit test for the property 'ValidityDuration'
         }
+
+        /// <summary>
+        /// Test the property 'ReferenceTransactions'
+        /// </summary>
+        [Fact]
+        public void ReferenceTransactionsTest()
+        {
+            // TODO unit test for the property 'ReferenceTransactions'
+        }
+
+        /// <summary>
+        /// Test the property 'NegativeAmount'
+        /// </summary>
+        [Fact]
+        public void NegativeAmountTest()
+        {
+            // TODO unit test for the property 'NegativeAmount'
+        }
     }
 }

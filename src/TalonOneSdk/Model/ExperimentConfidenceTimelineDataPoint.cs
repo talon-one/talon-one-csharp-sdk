@@ -32,12 +32,14 @@ namespace TalonOneSdk.Model
         /// Initializes a new instance of the <see cref="ExperimentConfidenceTimelineDataPoint" /> class.
         /// </summary>
         /// <param name="date">The date-time this data point represents.</param>
-        /// <param name="confidence">confidence</param>
+        /// <param name="confidence">**Deprecated.** Use &#x60;variantConfidences&#x60; instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.</param>
+        /// <param name="variantConfidences">Per-variant confidence relative to the baseline variant (&#x60;order: 0&#x60;), with one entry per test variant. Empty until there is sufficient data for all test variants.</param>
         [JsonConstructor]
-        public ExperimentConfidenceTimelineDataPoint(DateTime date, ExperimentVariantResultConfidence confidence)
+        public ExperimentConfidenceTimelineDataPoint(DateTime date, ExperimentVariantResultConfidence confidence, Option<List<ExperimentVariantConfidence>> variantConfidences = default)
         {
             Date = date;
             Confidence = confidence;
+            VariantConfidencesOption = variantConfidences;
             OnCreated();
         }
 
@@ -52,10 +54,26 @@ namespace TalonOneSdk.Model
         public DateTime Date { get; set; }
 
         /// <summary>
-        /// Gets or Sets Confidence
+        /// **Deprecated.** Use &#x60;variantConfidences&#x60; instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
         /// </summary>
+        /// <value>**Deprecated.** Use &#x60;variantConfidences&#x60; instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.</value>
         [JsonPropertyName("confidence")]
+        [Obsolete]
         public ExperimentVariantResultConfidence Confidence { get; set; }
+
+        /// <summary>
+        /// Used to track the state of VariantConfidences
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<ExperimentVariantConfidence>> VariantConfidencesOption { get; private set; }
+
+        /// <summary>
+        /// Per-variant confidence relative to the baseline variant (&#x60;order: 0&#x60;), with one entry per test variant. Empty until there is sufficient data for all test variants.
+        /// </summary>
+        /// <value>Per-variant confidence relative to the baseline variant (&#x60;order: 0&#x60;), with one entry per test variant. Empty until there is sufficient data for all test variants.</value>
+        [JsonPropertyName("variantConfidences")]
+        public List<ExperimentVariantConfidence> VariantConfidences { get { return this.VariantConfidencesOption.Value; } set { this.VariantConfidencesOption = new Option<List<ExperimentVariantConfidence>>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -73,6 +91,7 @@ namespace TalonOneSdk.Model
             sb.Append("class ExperimentConfidenceTimelineDataPoint {\n");
             sb.Append("  Date: ").Append(Date).Append("\n");
             sb.Append("  Confidence: ").Append(Confidence).Append("\n");
+            sb.Append("  VariantConfidences: ").Append(VariantConfidences).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -128,6 +147,7 @@ namespace TalonOneSdk.Model
 
             Option<DateTime?> date = default;
             Option<ExperimentVariantResultConfidence> confidence = default;
+            Option<List<ExperimentVariantConfidence>> variantConfidences = default;
 
             while (utf8JsonReader.Read())
             {
@@ -150,6 +170,9 @@ namespace TalonOneSdk.Model
                         case "confidence":
                             confidence = new Option<ExperimentVariantResultConfidence>(JsonSerializer.Deserialize<ExperimentVariantResultConfidence>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "variantConfidences":
+                            variantConfidences = new Option<List<ExperimentVariantConfidence>>(JsonSerializer.Deserialize<List<ExperimentVariantConfidence>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             break;
                     }
@@ -168,7 +191,7 @@ namespace TalonOneSdk.Model
             if (confidence.IsSet && confidence.Value == null)
                 throw new JsonException("Property is not nullable for class ExperimentConfidenceTimelineDataPoint: confidence.");
 
-            return new ExperimentConfidenceTimelineDataPoint(date.Value.Value, confidence.Value);
+            return new ExperimentConfidenceTimelineDataPoint(date.Value.Value, confidence.Value, variantConfidences);
         }
 
         /// <summary>
@@ -200,6 +223,11 @@ namespace TalonOneSdk.Model
 
             writer.WritePropertyName("confidence");
             JsonSerializer.Serialize(writer, experimentConfidenceTimelineDataPoint.Confidence, jsonSerializerOptions);
+            if (experimentConfidenceTimelineDataPoint.VariantConfidencesOption.IsSet)
+            {
+                writer.WritePropertyName("variantConfidences");
+                JsonSerializer.Serialize(writer, experimentConfidenceTimelineDataPoint.VariantConfidences, jsonSerializerOptions);
+            }
         }
     }
 }

@@ -308,6 +308,16 @@ namespace TalonOneSdk.Model
             OnCreated();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Block" /> class.
+        /// </summary>
+        /// <param name="updateTierBlock"></param>
+        public Block(UpdateTierBlock updateTierBlock)
+        {
+            UpdateTierBlock = updateTierBlock;
+            OnCreated();
+        }
+
         partial void OnCreated();
 
         /// <summary>
@@ -451,6 +461,11 @@ namespace TalonOneSdk.Model
         public RedeemLoyaltyPointsBlock RedeemLoyaltyPointsBlock { get; set; }
 
         /// <summary>
+        /// Gets or Sets UpdateTierBlock
+        /// </summary>
+        public UpdateTierBlock UpdateTierBlock { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -550,6 +565,7 @@ namespace TalonOneSdk.Model
             UpdateAudienceMembershipBlock updateAudienceMembershipUpdateAudienceMembershipBlock = null;
             UpdateLoyaltyPointsExpiryBlock updateLoyaltyPointsExpiryUpdateLoyaltyPointsExpiryBlock = null;
             UpdateLoyaltyProgramMembershipBlock updateLoyaltyProgramMembershipUpdateLoyaltyProgramMembershipBlock = null;
+            UpdateTierBlock updateTierUpdateTierBlock = null;
 
             Utf8JsonReader utf8JsonReaderDiscriminator = utf8JsonReader;
             while (utf8JsonReaderDiscriminator.Read())
@@ -707,6 +723,11 @@ namespace TalonOneSdk.Model
                             Utf8JsonReader utf8JsonReaderUpdateLoyaltyProgramMembershipBlock = utf8JsonReader;
                             updateLoyaltyProgramMembershipUpdateLoyaltyProgramMembershipBlock = JsonSerializer.Deserialize<UpdateLoyaltyProgramMembershipBlock>(ref utf8JsonReaderUpdateLoyaltyProgramMembershipBlock, jsonSerializerOptions);
                         }
+                        if (discriminator.Equals("updateTier"))
+                        {
+                            Utf8JsonReader utf8JsonReaderUpdateTierBlock = utf8JsonReader;
+                            updateTierUpdateTierBlock = JsonSerializer.Deserialize<UpdateTierBlock>(ref utf8JsonReaderUpdateTierBlock, jsonSerializerOptions);
+                        }
                     }
                 }
             }
@@ -815,6 +836,9 @@ namespace TalonOneSdk.Model
 
             if (updateLoyaltyProgramMembershipUpdateLoyaltyProgramMembershipBlock != null)
                 return new Block(updateLoyaltyProgramMembershipUpdateLoyaltyProgramMembershipBlock);
+
+            if (updateTierUpdateTierBlock != null)
+                return new Block(updateTierUpdateTierBlock);
 
             throw new JsonException();
         }
@@ -1019,6 +1043,12 @@ namespace TalonOneSdk.Model
             {
                 RedeemLoyaltyPointsBlockJsonConverter redeemLoyaltyPointsBlockJsonConverter = (RedeemLoyaltyPointsBlockJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(block.RedeemLoyaltyPointsBlock.GetType()));
                 redeemLoyaltyPointsBlockJsonConverter.WriteProperties(writer, block.RedeemLoyaltyPointsBlock, jsonSerializerOptions);
+            }
+
+            if (block.UpdateTierBlock != null)
+            {
+                UpdateTierBlockJsonConverter updateTierBlockJsonConverter = (UpdateTierBlockJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(block.UpdateTierBlock.GetType()));
+                updateTierBlockJsonConverter.WriteProperties(writer, block.UpdateTierBlock, jsonSerializerOptions);
             }
         }
     }
