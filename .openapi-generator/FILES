@@ -393,6 +393,7 @@ docs/models/ExperimentSegmentInsightVariant.md
 docs/models/ExperimentSegmentInsights.md
 docs/models/ExperimentVariant.md
 docs/models/ExperimentVariantAllocation.md
+docs/models/ExperimentVariantConfidence.md
 docs/models/ExperimentVariantResult.md
 docs/models/ExperimentVariantResultConfidence.md
 docs/models/ExperimentVerdict.md
@@ -402,6 +403,10 @@ docs/models/ExpiringPointsData.md
 docs/models/Export.md
 docs/models/ExportJob.md
 docs/models/ExportJobDestination.md
+docs/models/ExportJobDestinationCompression.md
+docs/models/ExportJobDestinationFile.md
+docs/models/ExportJobDestinationGCS.md
+docs/models/ExportJobDestinationS3.md
 docs/models/ExportJobLog.md
 docs/models/ExportJobLogResult.md
 docs/models/ExportJobStatus.md
@@ -515,12 +520,16 @@ docs/models/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification
 docs/models/IntegrationHubEventRecord.md
 docs/models/IntegrationHubEventStatusUpdate.md
 docs/models/IntegrationHubEventType.md
+docs/models/IntegrationHubExpiringPointsJobParams.md
 docs/models/IntegrationHubFlow.md
 docs/models/IntegrationHubFlowConfig.md
 docs/models/IntegrationHubFlowConfigResponse.md
 docs/models/IntegrationHubFlowResponse.md
 docs/models/IntegrationHubFlowWithConfig.md
 docs/models/IntegrationHubInstance.md
+docs/models/IntegrationHubJobCreated.md
+docs/models/IntegrationHubJobParams.md
+docs/models/IntegrationHubJobStatus.md
 docs/models/IntegrationHubPaginatedEventPayload.md
 docs/models/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/models/IntegrationProfileEntity.md
@@ -612,6 +621,7 @@ docs/models/LoyaltyProgramLedgers.md
 docs/models/LoyaltyProgramTransaction.md
 docs/models/LoyaltySubLedger.md
 docs/models/LoyaltyTier.md
+docs/models/LoyaltyTransactionReference.md
 docs/models/MCPCompleteOAuthSession.md
 docs/models/MCPKey.md
 docs/models/MCPOAuthClient.md
@@ -687,6 +697,7 @@ docs/models/NewExportJob.md
 docs/models/NewExternalInvitation.md
 docs/models/NewGiveawaysPool.md
 docs/models/NewIntegrationHubCoupons.md
+docs/models/NewIntegrationHubJob.md
 docs/models/NewInternalAudience.md
 docs/models/NewInvitation.md
 docs/models/NewInviteEmail.md
@@ -991,6 +1002,8 @@ docs/models/UpdateRiskNotification.md
 docs/models/UpdateRole.md
 docs/models/UpdateStore.md
 docs/models/UpdateSupportRequest.md
+docs/models/UpdateTierBlock.md
+docs/models/UpdateTierBlock1Program.md
 docs/models/UpdateUser.md
 docs/models/UseRewardEffectProps.md
 docs/models/User.md
@@ -1397,6 +1410,7 @@ src/TalonOneSdk.Test/Model/ExperimentSegmentInsightVariantTests.cs
 src/TalonOneSdk.Test/Model/ExperimentSegmentInsightsTests.cs
 src/TalonOneSdk.Test/Model/ExperimentTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantAllocationTests.cs
+src/TalonOneSdk.Test/Model/ExperimentVariantConfidenceTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantResultConfidenceTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantResultTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVariantTests.cs
@@ -1404,6 +1418,10 @@ src/TalonOneSdk.Test/Model/ExperimentVerdictResponseTests.cs
 src/TalonOneSdk.Test/Model/ExperimentVerdictTests.cs
 src/TalonOneSdk.Test/Model/ExpiringCardPointsDataTests.cs
 src/TalonOneSdk.Test/Model/ExpiringPointsDataTests.cs
+src/TalonOneSdk.Test/Model/ExportJobDestinationCompressionTests.cs
+src/TalonOneSdk.Test/Model/ExportJobDestinationFileTests.cs
+src/TalonOneSdk.Test/Model/ExportJobDestinationGCSTests.cs
+src/TalonOneSdk.Test/Model/ExportJobDestinationS3Tests.cs
 src/TalonOneSdk.Test/Model/ExportJobDestinationTests.cs
 src/TalonOneSdk.Test/Model/ExportJobLogResultTests.cs
 src/TalonOneSdk.Test/Model/ExportJobLogTests.cs
@@ -1520,12 +1538,16 @@ src/TalonOneSdk.Test/Model/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgr
 src/TalonOneSdk.Test/Model/IntegrationHubEventRecordTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubEventStatusUpdateTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubEventTypeTests.cs
+src/TalonOneSdk.Test/Model/IntegrationHubExpiringPointsJobParamsTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubFlowConfigResponseTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubFlowConfigTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubFlowResponseTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubFlowTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubFlowWithConfigTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubInstanceTests.cs
+src/TalonOneSdk.Test/Model/IntegrationHubJobCreatedTests.cs
+src/TalonOneSdk.Test/Model/IntegrationHubJobParamsTests.cs
+src/TalonOneSdk.Test/Model/IntegrationHubJobStatusTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubPaginatedEventPayloadDataInnerTests.cs
 src/TalonOneSdk.Test/Model/IntegrationHubPaginatedEventPayloadTests.cs
 src/TalonOneSdk.Test/Model/IntegrationProfileEntityTests.cs
@@ -1617,6 +1639,7 @@ src/TalonOneSdk.Test/Model/LoyaltyProgramTransactionTests.cs
 src/TalonOneSdk.Test/Model/LoyaltySubLedgerTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyTests.cs
 src/TalonOneSdk.Test/Model/LoyaltyTierTests.cs
+src/TalonOneSdk.Test/Model/LoyaltyTransactionReferenceTests.cs
 src/TalonOneSdk.Test/Model/MCPCompleteOAuthSessionTests.cs
 src/TalonOneSdk.Test/Model/MCPKeyTests.cs
 src/TalonOneSdk.Test/Model/MCPOAuthClientTests.cs
@@ -1692,6 +1715,7 @@ src/TalonOneSdk.Test/Model/NewExportJobTests.cs
 src/TalonOneSdk.Test/Model/NewExternalInvitationTests.cs
 src/TalonOneSdk.Test/Model/NewGiveawaysPoolTests.cs
 src/TalonOneSdk.Test/Model/NewIntegrationHubCouponsTests.cs
+src/TalonOneSdk.Test/Model/NewIntegrationHubJobTests.cs
 src/TalonOneSdk.Test/Model/NewInternalAudienceTests.cs
 src/TalonOneSdk.Test/Model/NewInvitationTests.cs
 src/TalonOneSdk.Test/Model/NewInviteEmailTests.cs
@@ -1996,6 +2020,8 @@ src/TalonOneSdk.Test/Model/UpdateRiskNotificationTests.cs
 src/TalonOneSdk.Test/Model/UpdateRoleTests.cs
 src/TalonOneSdk.Test/Model/UpdateStoreTests.cs
 src/TalonOneSdk.Test/Model/UpdateSupportRequestTests.cs
+src/TalonOneSdk.Test/Model/UpdateTierBlock1ProgramTests.cs
+src/TalonOneSdk.Test/Model/UpdateTierBlockTests.cs
 src/TalonOneSdk.Test/Model/UpdateUserTests.cs
 src/TalonOneSdk.Test/Model/UseRewardEffectPropsTests.cs
 src/TalonOneSdk.Test/Model/UserEntityTests.cs
@@ -2423,6 +2449,7 @@ src/TalonOneSdk/Model/ExperimentSegmentInsightVariant.cs
 src/TalonOneSdk/Model/ExperimentSegmentInsights.cs
 src/TalonOneSdk/Model/ExperimentVariant.cs
 src/TalonOneSdk/Model/ExperimentVariantAllocation.cs
+src/TalonOneSdk/Model/ExperimentVariantConfidence.cs
 src/TalonOneSdk/Model/ExperimentVariantResult.cs
 src/TalonOneSdk/Model/ExperimentVariantResultConfidence.cs
 src/TalonOneSdk/Model/ExperimentVerdict.cs
@@ -2432,6 +2459,10 @@ src/TalonOneSdk/Model/ExpiringPointsData.cs
 src/TalonOneSdk/Model/Export.cs
 src/TalonOneSdk/Model/ExportJob.cs
 src/TalonOneSdk/Model/ExportJobDestination.cs
+src/TalonOneSdk/Model/ExportJobDestinationCompression.cs
+src/TalonOneSdk/Model/ExportJobDestinationFile.cs
+src/TalonOneSdk/Model/ExportJobDestinationGCS.cs
+src/TalonOneSdk/Model/ExportJobDestinationS3.cs
 src/TalonOneSdk/Model/ExportJobLog.cs
 src/TalonOneSdk/Model/ExportJobLogResult.cs
 src/TalonOneSdk/Model/ExportJobStatus.cs
@@ -2545,12 +2576,16 @@ src/TalonOneSdk/Model/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNo
 src/TalonOneSdk/Model/IntegrationHubEventRecord.cs
 src/TalonOneSdk/Model/IntegrationHubEventStatusUpdate.cs
 src/TalonOneSdk/Model/IntegrationHubEventType.cs
+src/TalonOneSdk/Model/IntegrationHubExpiringPointsJobParams.cs
 src/TalonOneSdk/Model/IntegrationHubFlow.cs
 src/TalonOneSdk/Model/IntegrationHubFlowConfig.cs
 src/TalonOneSdk/Model/IntegrationHubFlowConfigResponse.cs
 src/TalonOneSdk/Model/IntegrationHubFlowResponse.cs
 src/TalonOneSdk/Model/IntegrationHubFlowWithConfig.cs
 src/TalonOneSdk/Model/IntegrationHubInstance.cs
+src/TalonOneSdk/Model/IntegrationHubJobCreated.cs
+src/TalonOneSdk/Model/IntegrationHubJobParams.cs
+src/TalonOneSdk/Model/IntegrationHubJobStatus.cs
 src/TalonOneSdk/Model/IntegrationHubPaginatedEventPayload.cs
 src/TalonOneSdk/Model/IntegrationHubPaginatedEventPayloadDataInner.cs
 src/TalonOneSdk/Model/IntegrationProfileEntity.cs
@@ -2642,6 +2677,7 @@ src/TalonOneSdk/Model/LoyaltyProgramLedgers.cs
 src/TalonOneSdk/Model/LoyaltyProgramTransaction.cs
 src/TalonOneSdk/Model/LoyaltySubLedger.cs
 src/TalonOneSdk/Model/LoyaltyTier.cs
+src/TalonOneSdk/Model/LoyaltyTransactionReference.cs
 src/TalonOneSdk/Model/MCPCompleteOAuthSession.cs
 src/TalonOneSdk/Model/MCPKey.cs
 src/TalonOneSdk/Model/MCPOAuthClient.cs
@@ -2717,6 +2753,7 @@ src/TalonOneSdk/Model/NewExportJob.cs
 src/TalonOneSdk/Model/NewExternalInvitation.cs
 src/TalonOneSdk/Model/NewGiveawaysPool.cs
 src/TalonOneSdk/Model/NewIntegrationHubCoupons.cs
+src/TalonOneSdk/Model/NewIntegrationHubJob.cs
 src/TalonOneSdk/Model/NewInternalAudience.cs
 src/TalonOneSdk/Model/NewInvitation.cs
 src/TalonOneSdk/Model/NewInviteEmail.cs
@@ -3021,6 +3058,8 @@ src/TalonOneSdk/Model/UpdateRiskNotification.cs
 src/TalonOneSdk/Model/UpdateRole.cs
 src/TalonOneSdk/Model/UpdateStore.cs
 src/TalonOneSdk/Model/UpdateSupportRequest.cs
+src/TalonOneSdk/Model/UpdateTierBlock.cs
+src/TalonOneSdk/Model/UpdateTierBlock1Program.cs
 src/TalonOneSdk/Model/UpdateUser.cs
 src/TalonOneSdk/Model/UseRewardEffectProps.cs
 src/TalonOneSdk/Model/User.cs

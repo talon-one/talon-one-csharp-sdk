@@ -24,44 +24,62 @@ using TalonOneSdk.Client;
 namespace TalonOneSdk.Model
 {
     /// <summary>
-    /// ExportJobDestination
+    /// Identifies where an export job writes its output. The &#x60;type&#x60; field selects the destination.
     /// </summary>
     public partial class ExportJobDestination : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ExportJobDestination" /> class.
         /// </summary>
-        /// <param name="type">Destination type can be Google Cloud Storage (gcs) or file.</param>
-        /// <param name="compression">Compression applied to the exported file. (default to CompressionEnum.None)</param>
-        /// <param name="path">Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.</param>
-        /// <param name="bucket">GCS bucket name for storage. Absent for file.</param>
-        [JsonConstructor]
-        public ExportJobDestination(TypeEnum type, Option<CompressionEnum?> compression = default, Option<string> path = default, Option<string> bucket = default)
+        /// <param name="exportJobDestinationFile"></param>
+        internal ExportJobDestination(ExportJobDestinationFile exportJobDestinationFile)
         {
-            Type = type;
-            CompressionOption = compression;
-            PathOption = path;
-            BucketOption = bucket;
+            ExportJobDestinationFile = exportJobDestinationFile;
+            OnCreated();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExportJobDestination" /> class.
+        /// </summary>
+        /// <param name="exportJobDestinationGCS"></param>
+        internal ExportJobDestination(ExportJobDestinationGCS exportJobDestinationGCS)
+        {
+            ExportJobDestinationGCS = exportJobDestinationGCS;
+            OnCreated();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExportJobDestination" /> class.
+        /// </summary>
+        /// <param name="exportJobDestinationS3"></param>
+        internal ExportJobDestination(ExportJobDestinationS3 exportJobDestinationS3)
+        {
+            ExportJobDestinationS3 = exportJobDestinationS3;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Destination type can be Google Cloud Storage (gcs) or file.
+        /// Identifies a local file destination.
         /// </summary>
-        /// <value>Destination type can be Google Cloud Storage (gcs) or file.</value>
+        /// <value>Identifies a local file destination.</value>
         public enum TypeEnum
         {
             /// <summary>
-            /// Enum Gcs for value: gcs
-            /// </summary>
-            Gcs = 1,
-
-            /// <summary>
             /// Enum File for value: file
             /// </summary>
-            File = 2
+            File = 1,
+
+            /// <summary>
+            /// Enum Gcs for value: gcs
+            /// </summary>
+            Gcs = 2,
+
+            /// <summary>
+            /// Enum S3 for value: s3
+            /// </summary>
+            S3 = 3
         }
 
         /// <summary>
@@ -72,11 +90,14 @@ namespace TalonOneSdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public static TypeEnum TypeEnumFromString(string value)
         {
+            if (value.Equals("file"))
+                return TypeEnum.File;
+
             if (value.Equals("gcs"))
                 return TypeEnum.Gcs;
 
-            if (value.Equals("file"))
-                return TypeEnum.File;
+            if (value.Equals("s3"))
+                return TypeEnum.S3;
 
             throw new NotImplementedException($"Could not convert value to type TypeEnum: '{value}'");
         }
@@ -88,11 +109,14 @@ namespace TalonOneSdk.Model
         /// <returns></returns>
         public static TypeEnum? TypeEnumFromStringOrDefault(string value)
         {
+            if (value.Equals("file"))
+                return TypeEnum.File;
+
             if (value.Equals("gcs"))
                 return TypeEnum.Gcs;
 
-            if (value.Equals("file"))
-                return TypeEnum.File;
+            if (value.Equals("s3"))
+                return TypeEnum.S3;
 
             return null;
         }
@@ -105,148 +129,32 @@ namespace TalonOneSdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public static string TypeEnumToJsonValue(TypeEnum value)
         {
-            if (value == TypeEnum.Gcs)
-                return "gcs";
-
             if (value == TypeEnum.File)
                 return "file";
 
-            throw new NotImplementedException($"Value could not be handled: '{value}'");
-        }
+            if (value == TypeEnum.Gcs)
+                return "gcs";
 
-        /// <summary>
-        /// Destination type can be Google Cloud Storage (gcs) or file.
-        /// </summary>
-        /// <value>Destination type can be Google Cloud Storage (gcs) or file.</value>
-        /* <example>gcs</example> */
-        [JsonPropertyName("type")]
-        public TypeEnum Type { get; set; }
-
-        /// <summary>
-        /// Compression applied to the exported file.
-        /// </summary>
-        /// <value>Compression applied to the exported file.</value>
-        public enum CompressionEnum
-        {
-            /// <summary>
-            /// Enum Zip for value: zip
-            /// </summary>
-            Zip = 1,
-
-            /// <summary>
-            /// Enum Gzip for value: gzip
-            /// </summary>
-            Gzip = 2,
-
-            /// <summary>
-            /// Enum None for value: none
-            /// </summary>
-            None = 3
-        }
-
-        /// <summary>
-        /// Returns a <see cref="CompressionEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static CompressionEnum CompressionEnumFromString(string value)
-        {
-            if (value.Equals("zip"))
-                return CompressionEnum.Zip;
-
-            if (value.Equals("gzip"))
-                return CompressionEnum.Gzip;
-
-            if (value.Equals("none"))
-                return CompressionEnum.None;
-
-            throw new NotImplementedException($"Could not convert value to type CompressionEnum: '{value}'");
-        }
-
-        /// <summary>
-        /// Returns a <see cref="CompressionEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public static CompressionEnum? CompressionEnumFromStringOrDefault(string value)
-        {
-            if (value.Equals("zip"))
-                return CompressionEnum.Zip;
-
-            if (value.Equals("gzip"))
-                return CompressionEnum.Gzip;
-
-            if (value.Equals("none"))
-                return CompressionEnum.None;
-
-            return null;
-        }
-
-        /// <summary>
-        /// Converts the <see cref="CompressionEnum"/> to the json value
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static string CompressionEnumToJsonValue(CompressionEnum? value)
-        {
-            if (value == CompressionEnum.Zip)
-                return "zip";
-
-            if (value == CompressionEnum.Gzip)
-                return "gzip";
-
-            if (value == CompressionEnum.None)
-                return "none";
+            if (value == TypeEnum.S3)
+                return "s3";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
         /// <summary>
-        /// Used to track the state of Compression
+        /// Gets or Sets ExportJobDestinationFile
         /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<CompressionEnum?> CompressionOption { get; private set; }
+        public ExportJobDestinationFile ExportJobDestinationFile { get; set; }
 
         /// <summary>
-        /// Compression applied to the exported file.
+        /// Gets or Sets ExportJobDestinationGCS
         /// </summary>
-        /// <value>Compression applied to the exported file.</value>
-        /* <example>gzip</example> */
-        [JsonPropertyName("compression")]
-        public CompressionEnum? Compression { get { return this.CompressionOption.Value; } set { this.CompressionOption = new Option<CompressionEnum?>(value); } }
+        public ExportJobDestinationGCS ExportJobDestinationGCS { get; set; }
 
         /// <summary>
-        /// Used to track the state of Path
+        /// Gets or Sets ExportJobDestinationS3
         /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string> PathOption { get; private set; }
-
-        /// <summary>
-        /// Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.
-        /// </summary>
-        /// <value>Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.</value>
-        /* <example>exports/loyalty</example> */
-        [JsonPropertyName("path")]
-        public string Path { get { return this.PathOption.Value; } set { this.PathOption = new Option<string>(value); } }
-
-        /// <summary>
-        /// Used to track the state of Bucket
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string> BucketOption { get; private set; }
-
-        /// <summary>
-        /// GCS bucket name for storage. Absent for file.
-        /// </summary>
-        /// <value>GCS bucket name for storage. Absent for file.</value>
-        /* <example>acme-exports</example> */
-        [JsonPropertyName("bucket")]
-        public string Bucket { get { return this.BucketOption.Value; } set { this.BucketOption = new Option<string>(value); } }
+        public ExportJobDestinationS3 ExportJobDestinationS3 { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -262,10 +170,6 @@ namespace TalonOneSdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExportJobDestination {\n");
-            sb.Append("  Type: ").Append(Type).Append("\n");
-            sb.Append("  Compression: ").Append(Compression).Append("\n");
-            sb.Append("  Path: ").Append(Path).Append("\n");
-            sb.Append("  Bucket: ").Append(Bucket).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -278,32 +182,16 @@ namespace TalonOneSdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Path (string) maxLength
-            if (this.Path != null && this.Path.Length > 255)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Path, length must be less than 255.", new [] { "Path" });
-            }
+            return this.BaseValidate(validationContext);
+        }
 
-            if (this.PathOption.Value != null) {
-                // Path (string) pattern
-                Regex regexPath = new Regex(@"^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$", RegexOptions.CultureInvariant);
-
-                if (this.PathOption.Value != null &&!regexPath.Match(this.PathOption.Value).Success)
-                {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Path, must match a pattern of " + regexPath, new [] { "Path" });
-                }
-            }
-
-            if (this.BucketOption.Value != null) {
-                // Bucket (string) pattern
-                Regex regexBucket = new Regex(@"^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$", RegexOptions.CultureInvariant);
-
-                if (this.BucketOption.Value != null &&!regexBucket.Match(this.BucketOption.Value).Success)
-                {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Bucket, must match a pattern of " + regexBucket, new [] { "Bucket" });
-                }
-            }
-
+        /// <summary>
+        /// To validate all properties of the instance
+        /// </summary>
+        /// <param name="validationContext">Validation context</param>
+        /// <returns>Validation Result</returns>
+        protected IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> BaseValidate(ValidationContext validationContext)
+        {
             yield break;
         }
     }
@@ -340,10 +228,44 @@ namespace TalonOneSdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<ExportJobDestination.TypeEnum?> type = default;
-            Option<ExportJobDestination.CompressionEnum?> compression = default;
-            Option<string> path = default;
-            Option<string> bucket = default;
+            ExportJobDestinationFile fileExportJobDestinationFile = null;
+            ExportJobDestinationGCS gcsExportJobDestinationGCS = null;
+            ExportJobDestinationS3 s3ExportJobDestinationS3 = null;
+
+            Utf8JsonReader utf8JsonReaderDiscriminator = utf8JsonReader;
+            while (utf8JsonReaderDiscriminator.Read())
+            {
+                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderDiscriminator.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderDiscriminator.CurrentDepth)
+                    break;
+
+                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderDiscriminator.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderDiscriminator.CurrentDepth)
+                    break;
+
+                if (utf8JsonReaderDiscriminator.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderDiscriminator.CurrentDepth - 1)
+                {
+                    string localVarJsonPropertyName = utf8JsonReaderDiscriminator.GetString();
+                    utf8JsonReaderDiscriminator.Read();
+                    if (localVarJsonPropertyName.Equals("type"))
+                    {
+                        string discriminator = utf8JsonReaderDiscriminator.GetString();
+                        if (discriminator.Equals("file"))
+                        {
+                            Utf8JsonReader utf8JsonReaderExportJobDestinationFile = utf8JsonReader;
+                            fileExportJobDestinationFile = JsonSerializer.Deserialize<ExportJobDestinationFile>(ref utf8JsonReaderExportJobDestinationFile, jsonSerializerOptions);
+                        }
+                        if (discriminator.Equals("gcs"))
+                        {
+                            Utf8JsonReader utf8JsonReaderExportJobDestinationGCS = utf8JsonReader;
+                            gcsExportJobDestinationGCS = JsonSerializer.Deserialize<ExportJobDestinationGCS>(ref utf8JsonReaderExportJobDestinationGCS, jsonSerializerOptions);
+                        }
+                        if (discriminator.Equals("s3"))
+                        {
+                            Utf8JsonReader utf8JsonReaderExportJobDestinationS3 = utf8JsonReader;
+                            s3ExportJobDestinationS3 = JsonSerializer.Deserialize<ExportJobDestinationS3>(ref utf8JsonReaderExportJobDestinationS3, jsonSerializerOptions);
+                        }
+                    }
+                }
+            }
 
             while (utf8JsonReader.Read())
             {
@@ -360,45 +282,22 @@ namespace TalonOneSdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "type":
-                            string typeRawValue = utf8JsonReader.GetString();
-                            if (typeRawValue != null)
-                            {
-                                ExportJobDestination.TypeEnum? typeValue = ExportJobDestination.TypeEnumFromStringOrDefault(typeRawValue);
-                                if (typeValue == null)
-                                    throw new JsonException();
-                                type = new Option<ExportJobDestination.TypeEnum?>(typeValue);
-                            }
-                            break;
-                        case "compression":
-                            string compressionRawValue = utf8JsonReader.GetString();
-                            if (compressionRawValue != null)
-                            {
-                                ExportJobDestination.CompressionEnum? compressionValue = ExportJobDestination.CompressionEnumFromStringOrDefault(compressionRawValue);
-                                if (compressionValue == null)
-                                    throw new JsonException();
-                                compression = new Option<ExportJobDestination.CompressionEnum?>(compressionValue);
-                            }
-                            break;
-                        case "path":
-                            path = new Option<string>(utf8JsonReader.GetString());
-                            break;
-                        case "bucket":
-                            bucket = new Option<string>(utf8JsonReader.GetString());
-                            break;
                         default:
                             break;
                     }
                 }
             }
 
-            if (!type.IsSet)
-                throw new JsonException("Property is required for class ExportJobDestination: type.");
+            if (fileExportJobDestinationFile != null)
+                return new ExportJobDestination(fileExportJobDestinationFile);
 
-            if (type.IsSet && type.Value == null)
-                throw new JsonException("Property is not nullable for class ExportJobDestination: type.");
+            if (gcsExportJobDestinationGCS != null)
+                return new ExportJobDestination(gcsExportJobDestinationGCS);
 
-            return new ExportJobDestination(type.Value.Value, compression, path, bucket);
+            if (s3ExportJobDestinationS3 != null)
+                return new ExportJobDestination(s3ExportJobDestinationS3);
+
+            throw new JsonException();
         }
 
         /// <summary>
@@ -423,18 +322,23 @@ namespace TalonOneSdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, ExportJobDestination exportJobDestination, JsonSerializerOptions jsonSerializerOptions)
         {
-            var typeRawValue = ExportJobDestination.TypeEnumToJsonValue(exportJobDestination.Type);
-            writer.WriteString("type", typeRawValue);
-            if (exportJobDestination.CompressionOption.IsSet)
+            if (exportJobDestination.ExportJobDestinationFile != null)
             {
-                var compressionRawValue = ExportJobDestination.CompressionEnumToJsonValue(exportJobDestination.CompressionOption.Value);
-                writer.WriteString("compression", compressionRawValue);
+                ExportJobDestinationFileJsonConverter exportJobDestinationFileJsonConverter = (ExportJobDestinationFileJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(exportJobDestination.ExportJobDestinationFile.GetType()));
+                exportJobDestinationFileJsonConverter.WriteProperties(writer, exportJobDestination.ExportJobDestinationFile, jsonSerializerOptions);
             }
-            if (exportJobDestination.PathOption.IsSet)
-                writer.WriteString("path", exportJobDestination.Path);
 
-            if (exportJobDestination.BucketOption.IsSet)
-                writer.WriteString("bucket", exportJobDestination.Bucket);
+            if (exportJobDestination.ExportJobDestinationGCS != null)
+            {
+                ExportJobDestinationGCSJsonConverter exportJobDestinationGCSJsonConverter = (ExportJobDestinationGCSJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(exportJobDestination.ExportJobDestinationGCS.GetType()));
+                exportJobDestinationGCSJsonConverter.WriteProperties(writer, exportJobDestination.ExportJobDestinationGCS, jsonSerializerOptions);
+            }
+
+            if (exportJobDestination.ExportJobDestinationS3 != null)
+            {
+                ExportJobDestinationS3JsonConverter exportJobDestinationS3JsonConverter = (ExportJobDestinationS3JsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(exportJobDestination.ExportJobDestinationS3.GetType()));
+                exportJobDestinationS3JsonConverter.WriteProperties(writer, exportJobDestination.ExportJobDestinationS3, jsonSerializerOptions);
+            }
         }
     }
 }

@@ -48,8 +48,10 @@ namespace TalonOneSdk.Model
         /// <param name="created">The timestamp when the loyalty transaction occurred.</param>
         /// <param name="awaitsActivation">Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.</param>
         /// <param name="validityDuration">The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set. </param>
+        /// <param name="referenceTransactions">The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. </param>
+        /// <param name="negativeAmount">The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points. </param>
         [JsonConstructor]
-        public LoyaltyPointsAddedDeductedNotification(string employeeName, long loyaltyProgramID, NotificationTypeEnum notificationType, string profileIntegrationID, string sessionIntegrationID, string subledgerID, TypeOfChangeEnum typeOfChange, long userID, decimal amount, OperationEnum operation, string reason, Guid transactionUUID, Option<DateTime?> expiryDate = default, Option<DateTime?> startDate = default, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default)
+        public LoyaltyPointsAddedDeductedNotification(string employeeName, long loyaltyProgramID, NotificationTypeEnum notificationType, string profileIntegrationID, string sessionIntegrationID, string subledgerID, TypeOfChangeEnum typeOfChange, long userID, decimal amount, OperationEnum operation, string reason, Guid transactionUUID, Option<DateTime?> expiryDate = default, Option<DateTime?> startDate = default, Option<DateTime?> created = default, Option<bool?> awaitsActivation = default, Option<string> validityDuration = default, Option<List<LoyaltyTransactionReference>> referenceTransactions = default, Option<decimal?> negativeAmount = default)
         {
             EmployeeName = employeeName;
             LoyaltyProgramID = loyaltyProgramID;
@@ -68,6 +70,8 @@ namespace TalonOneSdk.Model
             CreatedOption = created;
             AwaitsActivationOption = awaitsActivation;
             ValidityDurationOption = validityDuration;
+            ReferenceTransactionsOption = referenceTransactions;
+            NegativeAmountOption = negativeAmount;
             OnCreated();
         }
 
@@ -456,6 +460,35 @@ namespace TalonOneSdk.Model
         public string ValidityDuration { get { return this.ValidityDurationOption.Value; } set { this.ValidityDurationOption = new Option<string>(value); } }
 
         /// <summary>
+        /// Used to track the state of ReferenceTransactions
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<LoyaltyTransactionReference>> ReferenceTransactionsOption { get; private set; }
+
+        /// <summary>
+        /// The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. 
+        /// </summary>
+        /// <value>The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. </value>
+        [JsonPropertyName("ReferenceTransactions")]
+        public List<LoyaltyTransactionReference> ReferenceTransactions { get { return this.ReferenceTransactionsOption.Value; } set { this.ReferenceTransactionsOption = new Option<List<LoyaltyTransactionReference>>(value); } }
+
+        /// <summary>
+        /// Used to track the state of NegativeAmount
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> NegativeAmountOption { get; private set; }
+
+        /// <summary>
+        /// The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points. 
+        /// </summary>
+        /// <value>The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points. </value>
+        /* <example>50</example> */
+        [JsonPropertyName("NegativeAmount")]
+        public decimal? NegativeAmount { get { return this.NegativeAmountOption.Value; } set { this.NegativeAmountOption = new Option<decimal?>(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -486,6 +519,8 @@ namespace TalonOneSdk.Model
             sb.Append("  Created: ").Append(Created).Append("\n");
             sb.Append("  AwaitsActivation: ").Append(AwaitsActivation).Append("\n");
             sb.Append("  ValidityDuration: ").Append(ValidityDuration).Append("\n");
+            sb.Append("  ReferenceTransactions: ").Append(ReferenceTransactions).Append("\n");
+            sb.Append("  NegativeAmount: ").Append(NegativeAmount).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -572,6 +607,8 @@ namespace TalonOneSdk.Model
             Option<DateTime?> created = default;
             Option<bool?> awaitsActivation = default;
             Option<string> validityDuration = default;
+            Option<List<LoyaltyTransactionReference>> referenceTransactions = default;
+            Option<decimal?> negativeAmount = default;
 
             while (utf8JsonReader.Read())
             {
@@ -660,6 +697,12 @@ namespace TalonOneSdk.Model
                         case "ValidityDuration":
                             validityDuration = new Option<string>(utf8JsonReader.GetString());
                             break;
+                        case "ReferenceTransactions":
+                            referenceTransactions = new Option<List<LoyaltyTransactionReference>>(JsonSerializer.Deserialize<List<LoyaltyTransactionReference>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "NegativeAmount":
+                            negativeAmount = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
                         default:
                             break;
                     }
@@ -738,7 +781,7 @@ namespace TalonOneSdk.Model
             if (transactionUUID.IsSet && transactionUUID.Value == null)
                 throw new JsonException("Property is not nullable for class LoyaltyPointsAddedDeductedNotification: TransactionUUID.");
 
-            return new LoyaltyPointsAddedDeductedNotification(employeeName.Value, loyaltyProgramID.Value.Value, notificationType.Value.Value, profileIntegrationID.Value, sessionIntegrationID.Value, subledgerID.Value, typeOfChange.Value.Value, userID.Value.Value, amount.Value.Value, operation.Value.Value, reason.Value, transactionUUID.Value.Value, expiryDate, startDate, created, awaitsActivation, validityDuration);
+            return new LoyaltyPointsAddedDeductedNotification(employeeName.Value, loyaltyProgramID.Value.Value, notificationType.Value.Value, profileIntegrationID.Value, sessionIntegrationID.Value, subledgerID.Value, typeOfChange.Value.Value, userID.Value.Value, amount.Value.Value, operation.Value.Value, reason.Value, transactionUUID.Value.Value, expiryDate, startDate, created, awaitsActivation, validityDuration, referenceTransactions, negativeAmount);
         }
 
         /// <summary>
@@ -816,6 +859,14 @@ namespace TalonOneSdk.Model
 
             if (loyaltyPointsAddedDeductedNotification.ValidityDurationOption.IsSet)
                 writer.WriteString("ValidityDuration", loyaltyPointsAddedDeductedNotification.ValidityDuration);
+
+            if (loyaltyPointsAddedDeductedNotification.ReferenceTransactionsOption.IsSet)
+            {
+                writer.WritePropertyName("ReferenceTransactions");
+                JsonSerializer.Serialize(writer, loyaltyPointsAddedDeductedNotification.ReferenceTransactions, jsonSerializerOptions);
+            }
+            if (loyaltyPointsAddedDeductedNotification.NegativeAmountOption.IsSet)
+                writer.WriteNumber("NegativeAmount", loyaltyPointsAddedDeductedNotification.NegativeAmountOption.Value.Value);
         }
     }
 }
