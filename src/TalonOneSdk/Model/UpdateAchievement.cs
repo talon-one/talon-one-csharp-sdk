@@ -31,17 +31,17 @@ namespace TalonOneSdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAchievement" /> class.
         /// </summary>
-        /// <param name="name">The internal name of the achievement used in API requests.  **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. </param>
+        /// <param name="name">The internal name of the achievement used in API requests.   **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. </param>
         /// <param name="title">The display name for the achievement in the Campaign Manager.</param>
         /// <param name="description">A description of the achievement.</param>
-        /// <param name="target">The required number of actions or the transactional milestone to complete the achievement.</param>
-        /// <param name="period">The relative duration after which the achievement ends and resets for a particular customer profile.  **Note**: The &#x60;period&#x60; does not start when the achievement is created.  The period is a **positive real number** followed by one letter indicating the time unit.  Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.  Available units:  - &#x60;s&#x60;: seconds - &#x60;m&#x60;: minutes - &#x60;h&#x60;: hours - &#x60;D&#x60;: days - &#x60;W&#x60;: weeks - &#x60;M&#x60;: months - &#x60;Y&#x60;: years  You can also round certain units down to the beginning of period and up to the end of period.: - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day. Example: &#x60;30D_D&#x60; - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year. Example: &#x60;23W_U&#x60;  **Note**: You can either use the round down and round up option or set an absolute period. </param>
+        /// <param name="target">The required number of actions or the transactional milestone to complete the achievement. </param>
+        /// <param name="period">The relative duration after which the achievement ends and resets for a particular customer profile.   **Note**: The &#x60;period&#x60; does not start when the achievement is created.   The period is a **positive real number** followed by one letter indicating the time unit.   Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.   Available units:   - &#x60;s&#x60;: seconds  - &#x60;m&#x60;: minutes  - &#x60;h&#x60;: hours  - &#x60;D&#x60;: days  - &#x60;W&#x60;: weeks  - &#x60;M&#x60;: months  - &#x60;Y&#x60;: years   You can also round certain units down to the beginning of period and up to the end of period.:  - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day.  Example: &#x60;30D_D&#x60;  - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  Example: &#x60;23W_U&#x60;   **Note**: You can either use the round down and round up option or set an absolute period.  - Required when &#x60;recurrencePolicy&#x60; is &#x60;on_expiration&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;user_action&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. </param>
         /// <param name="periodEndOverride">periodEndOverride</param>
-        /// <param name="recurrencePolicy">The policy that determines if and how the achievement recurs. - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </param>
-        /// <param name="activationPolicy">The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. </param>
-        /// <param name="fixedStartDate">The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  **Note:** It must be an RFC3339 timestamp string. </param>
-        /// <param name="endDate">The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.  **Note:** It must be an RFC3339 timestamp string. </param>
-        /// <param name="allowRollbackAfterCompletion">When &#x60;true&#x60;, customer progress can be rolled back in completed achievements.</param>
+        /// <param name="recurrencePolicy">The policy that determines if and how the achievement recurs.  - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </param>
+        /// <param name="activationPolicy">The policy that determines how the achievement starts, ends, or resets.  - &#x60;user_action&#x60;: The achievement ends or resets relative to when the   customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all   customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. </param>
+        /// <param name="fixedStartDate">The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  - Required when &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;activationPolicy&#x60; is &#x60;user_action&#x60; or   &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be an RFC3339 timestamp string. </param>
+        /// <param name="endDate">The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.   - Required when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and   &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be in the future and, if &#x60;fixedStartDate&#x60; is set, after &#x60;fixedStartDate&#x60;. - Must be an RFC3339 timestamp string. </param>
+        /// <param name="allowRollbackAfterCompletion">When &#x60;true&#x60;, customer progress can be rolled back in completed achievements. Must not be set to &#x60;true&#x60; when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. </param>
         [JsonConstructor]
         public UpdateAchievement(Option<string> name = default, Option<string> title = default, Option<string> description = default, Option<decimal?> target = default, Option<string> period = default, Option<TimePoint> periodEndOverride = default, Option<RecurrencePolicyEnum?> recurrencePolicy = default, Option<ActivationPolicyEnum?> activationPolicy = default, Option<DateTime?> fixedStartDate = default, Option<DateTime?> endDate = default, Option<bool?> allowRollbackAfterCompletion = default)
         {
@@ -62,9 +62,9 @@ namespace TalonOneSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// The policy that determines if and how the achievement recurs. - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. 
+        /// The policy that determines if and how the achievement recurs.  - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. 
         /// </summary>
-        /// <value>The policy that determines if and how the achievement recurs. - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </value>
+        /// <value>The policy that determines if and how the achievement recurs.  - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </value>
         public enum RecurrencePolicyEnum
         {
             /// <summary>
@@ -150,17 +150,17 @@ namespace TalonOneSdk.Model
         public Option<RecurrencePolicyEnum?> RecurrencePolicyOption { get; private set; }
 
         /// <summary>
-        /// The policy that determines if and how the achievement recurs. - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. 
+        /// The policy that determines if and how the achievement recurs.  - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. 
         /// </summary>
-        /// <value>The policy that determines if and how the achievement recurs. - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </value>
+        /// <value>The policy that determines if and how the achievement recurs.  - &#x60;no_recurrence&#x60;: The achievement can be completed only once. - &#x60;on_expiration&#x60;: The achievement resets after it expires and becomes available again. - &#x60;on_completion&#x60;: When the customer progress status reaches &#x60;completed&#x60;, the achievement resets and becomes available again. </value>
         /* <example>no_recurrence</example> */
         [JsonPropertyName("recurrencePolicy")]
         public RecurrencePolicyEnum? RecurrencePolicy { get { return this.RecurrencePolicyOption.Value; } set { this.RecurrencePolicyOption = new Option<RecurrencePolicyEnum?>(value); } }
 
         /// <summary>
-        /// The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. 
+        /// The policy that determines how the achievement starts, ends, or resets.  - &#x60;user_action&#x60;: The achievement ends or resets relative to when the   customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all   customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. 
         /// </summary>
-        /// <value>The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. </value>
+        /// <value>The policy that determines how the achievement starts, ends, or resets.  - &#x60;user_action&#x60;: The achievement ends or resets relative to when the   customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all   customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. </value>
         public enum ActivationPolicyEnum
         {
             /// <summary>
@@ -232,9 +232,9 @@ namespace TalonOneSdk.Model
         public Option<ActivationPolicyEnum?> ActivationPolicyOption { get; private set; }
 
         /// <summary>
-        /// The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. 
+        /// The policy that determines how the achievement starts, ends, or resets.  - &#x60;user_action&#x60;: The achievement ends or resets relative to when the   customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all   customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. 
         /// </summary>
-        /// <value>The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. </value>
+        /// <value>The policy that determines how the achievement starts, ends, or resets.  - &#x60;user_action&#x60;: The achievement ends or resets relative to when the   customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all   customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. </value>
         /* <example>fixed_schedule</example> */
         [JsonPropertyName("activationPolicy")]
         public ActivationPolicyEnum? ActivationPolicy { get { return this.ActivationPolicyOption.Value; } set { this.ActivationPolicyOption = new Option<ActivationPolicyEnum?>(value); } }
@@ -247,9 +247,9 @@ namespace TalonOneSdk.Model
         public Option<string> NameOption { get; private set; }
 
         /// <summary>
-        /// The internal name of the achievement used in API requests.  **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. 
+        /// The internal name of the achievement used in API requests.   **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. 
         /// </summary>
-        /// <value>The internal name of the achievement used in API requests.  **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. </value>
+        /// <value>The internal name of the achievement used in API requests.   **Note**: The name should start with a letter. This cannot be changed after the achievement has been created. </value>
         /* <example>Order50Discount</example> */
         [JsonPropertyName("name")]
         public string Name { get { return this.NameOption.Value; } set { this.NameOption = new Option<string>(value); } }
@@ -292,9 +292,9 @@ namespace TalonOneSdk.Model
         public Option<decimal?> TargetOption { get; private set; }
 
         /// <summary>
-        /// The required number of actions or the transactional milestone to complete the achievement.
+        /// The required number of actions or the transactional milestone to complete the achievement. 
         /// </summary>
-        /// <value>The required number of actions or the transactional milestone to complete the achievement.</value>
+        /// <value>The required number of actions or the transactional milestone to complete the achievement. </value>
         /* <example>50</example> */
         [JsonPropertyName("target")]
         public decimal? Target { get { return this.TargetOption.Value; } set { this.TargetOption = new Option<decimal?>(value); } }
@@ -307,9 +307,9 @@ namespace TalonOneSdk.Model
         public Option<string> PeriodOption { get; private set; }
 
         /// <summary>
-        /// The relative duration after which the achievement ends and resets for a particular customer profile.  **Note**: The &#x60;period&#x60; does not start when the achievement is created.  The period is a **positive real number** followed by one letter indicating the time unit.  Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.  Available units:  - &#x60;s&#x60;: seconds - &#x60;m&#x60;: minutes - &#x60;h&#x60;: hours - &#x60;D&#x60;: days - &#x60;W&#x60;: weeks - &#x60;M&#x60;: months - &#x60;Y&#x60;: years  You can also round certain units down to the beginning of period and up to the end of period.: - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day. Example: &#x60;30D_D&#x60; - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year. Example: &#x60;23W_U&#x60;  **Note**: You can either use the round down and round up option or set an absolute period. 
+        /// The relative duration after which the achievement ends and resets for a particular customer profile.   **Note**: The &#x60;period&#x60; does not start when the achievement is created.   The period is a **positive real number** followed by one letter indicating the time unit.   Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.   Available units:   - &#x60;s&#x60;: seconds  - &#x60;m&#x60;: minutes  - &#x60;h&#x60;: hours  - &#x60;D&#x60;: days  - &#x60;W&#x60;: weeks  - &#x60;M&#x60;: months  - &#x60;Y&#x60;: years   You can also round certain units down to the beginning of period and up to the end of period.:  - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day.  Example: &#x60;30D_D&#x60;  - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  Example: &#x60;23W_U&#x60;   **Note**: You can either use the round down and round up option or set an absolute period.  - Required when &#x60;recurrencePolicy&#x60; is &#x60;on_expiration&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;user_action&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. 
         /// </summary>
-        /// <value>The relative duration after which the achievement ends and resets for a particular customer profile.  **Note**: The &#x60;period&#x60; does not start when the achievement is created.  The period is a **positive real number** followed by one letter indicating the time unit.  Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.  Available units:  - &#x60;s&#x60;: seconds - &#x60;m&#x60;: minutes - &#x60;h&#x60;: hours - &#x60;D&#x60;: days - &#x60;W&#x60;: weeks - &#x60;M&#x60;: months - &#x60;Y&#x60;: years  You can also round certain units down to the beginning of period and up to the end of period.: - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day. Example: &#x60;30D_D&#x60; - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year. Example: &#x60;23W_U&#x60;  **Note**: You can either use the round down and round up option or set an absolute period. </value>
+        /// <value>The relative duration after which the achievement ends and resets for a particular customer profile.   **Note**: The &#x60;period&#x60; does not start when the achievement is created.   The period is a **positive real number** followed by one letter indicating the time unit.   Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.   Available units:   - &#x60;s&#x60;: seconds  - &#x60;m&#x60;: minutes  - &#x60;h&#x60;: hours  - &#x60;D&#x60;: days  - &#x60;W&#x60;: weeks  - &#x60;M&#x60;: months  - &#x60;Y&#x60;: years   You can also round certain units down to the beginning of period and up to the end of period.:  - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day.  Example: &#x60;30D_D&#x60;  - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  Example: &#x60;23W_U&#x60;   **Note**: You can either use the round down and round up option or set an absolute period.  - Required when &#x60;recurrencePolicy&#x60; is &#x60;on_expiration&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;user_action&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. </value>
         /* <example>1Y</example> */
         [JsonPropertyName("period")]
         public string Period { get { return this.PeriodOption.Value; } set { this.PeriodOption = new Option<string>(value); } }
@@ -336,9 +336,9 @@ namespace TalonOneSdk.Model
         public Option<DateTime?> FixedStartDateOption { get; private set; }
 
         /// <summary>
-        /// The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  **Note:** It must be an RFC3339 timestamp string. 
+        /// The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  - Required when &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;activationPolicy&#x60; is &#x60;user_action&#x60; or   &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be an RFC3339 timestamp string. 
         /// </summary>
-        /// <value>The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  **Note:** It must be an RFC3339 timestamp string. </value>
+        /// <value>The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  - Required when &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;activationPolicy&#x60; is &#x60;user_action&#x60; or   &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be an RFC3339 timestamp string. </value>
         /* <example>2024-01-15T15:04:05Z07:00</example> */
         [JsonPropertyName("fixedStartDate")]
         public DateTime? FixedStartDate { get { return this.FixedStartDateOption.Value; } set { this.FixedStartDateOption = new Option<DateTime?>(value); } }
@@ -351,9 +351,9 @@ namespace TalonOneSdk.Model
         public Option<DateTime?> EndDateOption { get; private set; }
 
         /// <summary>
-        /// The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.  **Note:** It must be an RFC3339 timestamp string. 
+        /// The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.   - Required when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and   &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be in the future and, if &#x60;fixedStartDate&#x60; is set, after &#x60;fixedStartDate&#x60;. - Must be an RFC3339 timestamp string. 
         /// </summary>
-        /// <value>The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.  **Note:** It must be an RFC3339 timestamp string. </value>
+        /// <value>The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.   - Required when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and   &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be in the future and, if &#x60;fixedStartDate&#x60; is set, after &#x60;fixedStartDate&#x60;. - Must be an RFC3339 timestamp string. </value>
         /* <example>2024-02-15T15:04:05Z07:00</example> */
         [JsonPropertyName("endDate")]
         public DateTime? EndDate { get { return this.EndDateOption.Value; } set { this.EndDateOption = new Option<DateTime?>(value); } }
@@ -366,9 +366,9 @@ namespace TalonOneSdk.Model
         public Option<bool?> AllowRollbackAfterCompletionOption { get; private set; }
 
         /// <summary>
-        /// When &#x60;true&#x60;, customer progress can be rolled back in completed achievements.
+        /// When &#x60;true&#x60;, customer progress can be rolled back in completed achievements. Must not be set to &#x60;true&#x60; when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. 
         /// </summary>
-        /// <value>When &#x60;true&#x60;, customer progress can be rolled back in completed achievements.</value>
+        /// <value>When &#x60;true&#x60;, customer progress can be rolled back in completed achievements. Must not be set to &#x60;true&#x60; when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. </value>
         /* <example>false</example> */
         [JsonPropertyName("allowRollbackAfterCompletion")]
         public bool? AllowRollbackAfterCompletion { get { return this.AllowRollbackAfterCompletionOption.Value; } set { this.AllowRollbackAfterCompletionOption = new Option<bool?>(value); } }

@@ -35,7 +35,7 @@ namespace TalonOneSdk.Model
         /// <param name="params">params</param>
         /// <param name="batchSize">The number of events processed per batch. (default to 1000)</param>
         [JsonConstructor]
-        public NewIntegrationHubJob(TypeEnum type, IntegrationHubJobParams @params, Option<long?> batchSize = default)
+        public NewIntegrationHubJob(TypeEnum type, IntegrationHubExpiringPointsJobParams @params, Option<long?> batchSize = default)
         {
             Type = type;
             Params = @params;
@@ -110,7 +110,7 @@ namespace TalonOneSdk.Model
         /// Gets or Sets Params
         /// </summary>
         [JsonPropertyName("params")]
-        public IntegrationHubJobParams Params { get; set; }
+        public IntegrationHubExpiringPointsJobParams Params { get; set; }
 
         /// <summary>
         /// Used to track the state of BatchSize
@@ -199,7 +199,7 @@ namespace TalonOneSdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<NewIntegrationHubJob.TypeEnum?> type = default;
-            Option<IntegrationHubJobParams> varParams = default;
+            Option<IntegrationHubExpiringPointsJobParams> varParams = default;
             Option<long?> batchSize = default;
 
             while (utf8JsonReader.Read())
@@ -228,7 +228,7 @@ namespace TalonOneSdk.Model
                             }
                             break;
                         case "params":
-                            varParams = new Option<IntegrationHubJobParams>(JsonSerializer.Deserialize<IntegrationHubJobParams>(ref utf8JsonReader, jsonSerializerOptions));
+                            varParams = new Option<IntegrationHubExpiringPointsJobParams>(JsonSerializer.Deserialize<IntegrationHubExpiringPointsJobParams>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "batchSize":
                             batchSize = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());

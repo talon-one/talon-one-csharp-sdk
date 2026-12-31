@@ -104,6 +104,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new ApplicationSessionJsonConverter());
             _jsonOptions.Converters.Add(new ApplicationSessionEntityJsonConverter());
             _jsonOptions.Converters.Add(new ApplicationStoreEntityJsonConverter());
+            _jsonOptions.Converters.Add(new ArchiveDigitalPassTemplateResponseJsonConverter());
             _jsonOptions.Converters.Add(new AsyncCouponCreationResponseJsonConverter());
             _jsonOptions.Converters.Add(new AsyncCouponDeletionJobResponseJsonConverter());
             _jsonOptions.Converters.Add(new AsyncCouponsCreatedNotificationJsonConverter());
@@ -326,6 +327,8 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new DeleteLoyaltyTransactionsRequestJsonConverter());
             _jsonOptions.Converters.Add(new DeleteUserRequestJsonConverter());
             _jsonOptions.Converters.Add(new DigitalPassJsonConverter());
+            _jsonOptions.Converters.Add(new DigitalPassTemplateJsonConverter());
+            _jsonOptions.Converters.Add(new DigitalPassTemplateIdJsonConverter());
             _jsonOptions.Converters.Add(new DiscardRisksRequestJsonConverter());
             _jsonOptions.Converters.Add(new EffectJsonConverter());
             _jsonOptions.Converters.Add(new EffectAcceptCouponJsonConverter());
@@ -556,8 +559,20 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new IntegrationHubFlowWithConfigJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationHubInstanceJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationHubJobCreatedJsonConverter());
-            _jsonOptions.Converters.Add(new IntegrationHubJobParamsJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationHubJobStatusJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConfigPageJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConfigPageElementJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConfigVariableJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConfigVariableValueJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConfigurationJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConnectionJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConnectionInputJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceConnectionStatusJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceContentJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceCustomerConnectionJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceInputJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceInstanceJsonConverter());
+            _jsonOptions.Converters.Add(new IntegrationHubMarketplaceIntegrationJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationHubPaginatedEventPayloadJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationHubPaginatedEventPayloadDataInnerJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationProfileEntityJsonConverter());
@@ -714,6 +729,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new NewCustomerSessionJsonConverter());
             _jsonOptions.Converters.Add(new NewCustomerSessionV2JsonConverter());
             _jsonOptions.Converters.Add(new NewDigitalPassJsonConverter());
+            _jsonOptions.Converters.Add(new NewDigitalPassTemplateJsonConverter());
             _jsonOptions.Converters.Add(new NewEventJsonConverter());
             _jsonOptions.Converters.Add(new NewEventTypeJsonConverter());
             _jsonOptions.Converters.Add(new NewEventV3EntityJsonConverter());
@@ -726,6 +742,8 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new NewGiveawaysPoolJsonConverter());
             _jsonOptions.Converters.Add(new NewIntegrationHubCouponsJsonConverter());
             _jsonOptions.Converters.Add(new NewIntegrationHubJobJsonConverter());
+            _jsonOptions.Converters.Add(new NewIntegrationHubMarketplaceCustomerConnectionJsonConverter());
+            _jsonOptions.Converters.Add(new NewIntegrationHubMarketplaceInstanceJsonConverter());
             _jsonOptions.Converters.Add(new NewInternalAudienceJsonConverter());
             _jsonOptions.Converters.Add(new NewInvitationJsonConverter());
             _jsonOptions.Converters.Add(new NewInviteEmailJsonConverter());
@@ -866,6 +884,7 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new RiskCriticalityUpdateJsonConverter());
             _jsonOptions.Converters.Add(new RiskDetailJsonConverter());
             _jsonOptions.Converters.Add(new RiskNotificationJsonConverter());
+            _jsonOptions.Converters.Add(new RisksConfigJsonConverter());
             _jsonOptions.Converters.Add(new RoleJsonConverter());
             _jsonOptions.Converters.Add(new RoleAssignJsonConverter());
             _jsonOptions.Converters.Add(new RoleMembershipJsonConverter());
@@ -1012,12 +1031,14 @@ namespace TalonOneSdk.Client
             _jsonOptions.Converters.Add(new UpdateCustomEffectJsonConverter());
             _jsonOptions.Converters.Add(new UpdateCustomerProfileV2409ResponseJsonConverter());
             _jsonOptions.Converters.Add(new UpdateCustomerSessionV2409ResponseJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateDigitalPassTemplateJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExperimentJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExperimentBlueprintJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExperimentVariantJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExperimentVariantArrayJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExperimentVariantNameJsonConverter());
             _jsonOptions.Converters.Add(new UpdateExportJobJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateIntegrationHubMarketplaceConfigurationJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyCardJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyCardRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateLoyaltyPointsExpiryBlockJsonConverter());

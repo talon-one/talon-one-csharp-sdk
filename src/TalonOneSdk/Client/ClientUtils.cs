@@ -200,6 +200,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.ApplicationCampaignAnalytics.CampaignStateEnumToJsonValue(applicationCampaignAnalyticsCampaignStateEnum);
             if (obj is TalonOneSdk.Model.ApplicationSession.StateEnum applicationSessionStateEnum)
                 return TalonOneSdk.Model.ApplicationSession.StateEnumToJsonValue(applicationSessionStateEnum);
+            if (obj is TalonOneSdk.Model.ArchiveDigitalPassTemplateResponse.StatusEnum archiveDigitalPassTemplateResponseStatusEnum)
+                return TalonOneSdk.Model.ArchiveDigitalPassTemplateResponse.StatusEnumToJsonValue(archiveDigitalPassTemplateResponseStatusEnum);
             if (obj is TalonOneSdk.Model.AsyncCouponsCreatedNotification.NotificationTypeEnum asyncCouponsCreatedNotificationNotificationTypeEnum)
                 return TalonOneSdk.Model.AsyncCouponsCreatedNotification.NotificationTypeEnumToJsonValue(asyncCouponsCreatedNotificationNotificationTypeEnum);
             if (obj is TalonOneSdk.Model.Attribute.EntityEnum attributeEntityEnum)
@@ -450,6 +452,10 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.DeleteLoyaltyTransactionsRequest.ScopeEnumToJsonValue(deleteLoyaltyTransactionsRequestScopeEnum);
             if (obj is TalonOneSdk.Model.DigitalPass.StatusEnum digitalPassStatusEnum)
                 return TalonOneSdk.Model.DigitalPass.StatusEnumToJsonValue(digitalPassStatusEnum);
+            if (obj is TalonOneSdk.Model.DigitalPassTemplate.PlatformEnum digitalPassTemplatePlatformEnum)
+                return TalonOneSdk.Model.DigitalPassTemplate.PlatformEnumToJsonValue(digitalPassTemplatePlatformEnum);
+            if (obj is TalonOneSdk.Model.DigitalPassTemplate.StatusEnum digitalPassTemplateStatusEnum)
+                return TalonOneSdk.Model.DigitalPassTemplate.StatusEnumToJsonValue(digitalPassTemplateStatusEnum);
             if (obj is TalonOneSdk.Model.DiscardRisksRequest.ReasonEnum discardRisksRequestReasonEnum)
                 return TalonOneSdk.Model.DiscardRisksRequest.ReasonEnumToJsonValue(discardRisksRequestReasonEnum);
             if (obj is TalonOneSdk.Model.EffectAcceptCoupon.EffectTypeEnum effectAcceptCouponEffectTypeEnum)
@@ -626,6 +632,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.IntegrationHubEventTypeValueConverter.ToJsonValue(integrationHubEventType);
             if (obj is TalonOneSdk.Model.IntegrationHubJobStatus.StatusEnum integrationHubJobStatusStatusEnum)
                 return TalonOneSdk.Model.IntegrationHubJobStatus.StatusEnumToJsonValue(integrationHubJobStatusStatusEnum);
+            if (obj is TalonOneSdk.Model.IntegrationHubMarketplaceInstance.ConfigStateEnum integrationHubMarketplaceInstanceConfigStateEnum)
+                return TalonOneSdk.Model.IntegrationHubMarketplaceInstance.ConfigStateEnumToJsonValue(integrationHubMarketplaceInstanceConfigStateEnum);
             if (obj is TalonOneSdk.Model.IntegrationRequest.ResponseContentEnum integrationRequestResponseContentEnum)
                 return TalonOneSdk.Model.IntegrationRequest.ResponseContentEnumToJsonValue(integrationRequestResponseContentEnum);
             if (obj is TalonOneSdk.Model.IntegrationUnlockRewardRequest.ResponseContentEnum integrationUnlockRewardRequestResponseContentEnum)
@@ -768,6 +776,8 @@ namespace TalonOneSdk.Client
                 return TalonOneSdk.Model.NewCustomerSessionV2.StateEnumToJsonValue(newCustomerSessionV2StateEnum);
             if (obj is TalonOneSdk.Model.NewDigitalPass.PlatformEnum newDigitalPassPlatformEnum)
                 return TalonOneSdk.Model.NewDigitalPass.PlatformEnumToJsonValue(newDigitalPassPlatformEnum);
+            if (obj is TalonOneSdk.Model.NewDigitalPassTemplate.PlatformEnum newDigitalPassTemplatePlatformEnum)
+                return TalonOneSdk.Model.NewDigitalPassTemplate.PlatformEnumToJsonValue(newDigitalPassTemplatePlatformEnum);
             if (obj is TalonOneSdk.Model.NewExperiment.AssignmentTypeEnum newExperimentAssignmentTypeEnum)
                 return TalonOneSdk.Model.NewExperiment.AssignmentTypeEnumToJsonValue(newExperimentAssignmentTypeEnum);
             if (obj is TalonOneSdk.Model.NewExperiment.GoalTypeEnum newExperimentGoalTypeEnum)
